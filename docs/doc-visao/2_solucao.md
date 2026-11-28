@@ -17,7 +17,7 @@ Tendo em vista que são dados pessoais e sensíveis de crianças (ver [3. Interv
 | Autenticação e perfis de acesso | Login com e-mail e senha, autenticação JWT, senhas criptografadas com Bcrypt e dois perfis (Administrador e Secretaria); rotas internas bloqueadas sem sessão ativa. | CP4, [UC01](casos-uso/uc01.md), [UC02](casos-uso/uc02.md), RNF02, [4.4](4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos) |
 | Encerramento de sessão | Sessão encerrada após 30 minutos de inatividade. | RN17 |
 | Rastreabilidade das alterações | Histórico de edições das fichas e confirmação ao salvar. | CP8, RF17, [UC04](casos-uso/uc04.md) |
-| Backup e recuperação | Backup diário do banco de dados via volumes do Docker; verificação de backup e recuperação planejada para a Transição. | RNF12, [4.4](4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos), [Iteração 9](6_cronograma.md) |
+| Backup e recuperação | Backup diário do banco de dados via volumes do Docker; verificação de backup e recuperação planejada para a Iteração 9 (Transição). | RNF12, [4.4](4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos), [Iteração 9](6_cronograma.md) |
 | Privacidade de dados (LGPD) | Requisito transversal aplicado a todos os fluxos do MVP. | RNF01, [10.1](10_backlog.md#102-priorizacao-do-backlog-e-mvp) |
 | Hospedagem | Sistema em nuvem, com login obrigatório. | [2.6](#26-viabilidade-da-proposta) |
 
@@ -126,4 +126,5 @@ Dentre os benefícios previstos para os usuários do sistema, podemos incluir:
 | [2.0](../versoes/v2/2_solucao.md) | 12/10/2026 | Atualização dos OEs, CPs (CP1–CP8) e correções da Unidade 2. | Pedro Luca, Gabriel Octacilio | Equipe SIGMA |
 | [2.1](../versoes/v2_1/2_solucao.md) | 06/11/2026 | Separação dos perfis (secretariado/administrador) e inclusão de viabilidade em nuvem (Issue #22). | Jorge Vásquez | Gabriel Octacilio |
 | [2.2](../versoes/v2_2/2_solucao.md) | 16/11/2026 | Detalhamento das permissões do perfil Administrador e definição de prazo/critérios de hospedagem, custeio e manutenção (Issue #22 / PR #72). | Pedro Luca | Equipe SIGMA |
-| **2.3 (Atual)** | 26/11/2026 | Correções da revisão da Visão: CP5 sem exclusão de documentos, benefícios sem promessas absolutas, transição gradual e papel físico, segurança como conjunto de medidas, perfis alinhados ao UC02, hospedagem (Iteração 8 é Construção) e responsável pela manutenção marcado como não definido. | Equipe SIGMA | A definir |
+| 2.3 | 26/11/2026 | Correções da revisão da Visão: CP5 sem exclusão de documentos, benefícios sem promessas absolutas, transição gradual e papel físico, segurança como conjunto de medidas, perfis alinhados ao UC02, hospedagem (Iteração 8 é Construção) e responsável pela manutenção marcado como não definido. | Equipe SIGMA | A definir |
+| **2.4 (Atual)** | 28/11/2026 | Explicitação, na medida "Backup e recuperação" da seção 2.1, de que a verificação de backup e recuperação está planejada para a Iteração 9 (Transição). | Jorge Vásquez | Equipe SIGMA |
