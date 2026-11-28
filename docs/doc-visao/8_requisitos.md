@@ -225,11 +225,11 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
   </div>
 
   <!-- UC04 -->
-  <div class="catalogo-card" id="uc04" data-mvp="sim">
+  <div class="catalogo-card" id="uc04" data-mvp="parcial">
     <div>
       <div class="catalogo-card__header">
         <h3 class="catalogo-card__title"><a href="../casos-uso/uc04/">UC04 - Gerenciar Fichas de Matrícula</a></h3>
-        <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
+        <span class="badge-mvp badge-mvp--parcial" title="FA02 e FA03 (RF11 e RF12) são Pós-MVP"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Parcial</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP1, CP2, CP8</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1, OE.2, OE.3</a></span>
@@ -319,11 +319,11 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
   </div>
 
   <!-- UC06 -->
-  <div class="catalogo-card" id="uc06" data-mvp="sim">
+  <div class="catalogo-card" id="uc06" data-mvp="parcial">
     <div>
       <div class="catalogo-card__header">
         <h3 class="catalogo-card__title"><a href="../casos-uso/uc06/">UC06 - Gerenciar Estrutura Escolar</a></h3>
-        <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
+        <span class="badge-mvp badge-mvp--parcial" title="FA03 e FA04 (RF20 e RF19) são Pós-MVP"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Parcial</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7 - Turmas e Etapas</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1 - Organização Administrativa</a></span>
