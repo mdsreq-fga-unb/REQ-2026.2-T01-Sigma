@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -24,6 +25,7 @@ type Listagem =
 // UC02 – Gerenciar Usuários Administrativos (RF05, RN19, RN20, RN21)
 export function UsuariosView() {
   const { usuario: logado, isAdmin } = useAuth();
+  const router = useRouter();
   const toast = useToast();
   const [listagem, setListagem] = useState<Listagem>({ status: "carregando" });
   const [novoAberto, setNovoAberto] = useState(false);
@@ -71,7 +73,14 @@ export function UsuariosView() {
       <PageHeader
         title="Usuários"
         subtitle="Pessoas com acesso ao SIGMA e o perfil de cada conta: administrador ou usuário (secretaria)."
-        action={isAdmin && <Button onClick={() => setNovoAberto(true)}>+ Novo usuário</Button>}
+        action={
+          <div className={styles.cabecalhoAcoes}>
+            <Button variant="secondary" onClick={() => router.push("/usuarios/redefinir-senha")}>
+              Redefinir minha senha
+            </Button>
+            {isAdmin && <Button onClick={() => setNovoAberto(true)}>+ Novo usuário</Button>}
+          </div>
+        }
       />
 
       {listagem.status === "carregando" && <UsuariosTableSkeleton isAdmin={isAdmin} />}

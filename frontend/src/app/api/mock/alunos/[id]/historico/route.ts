@@ -51,7 +51,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     total: filtrados.length,
     pagina,
     tamanhoPagina,
-    usuarios: [...new Set(todos.map((h) => h.usuario))].sort((a, b) => a.localeCompare(b, "pt-BR")),
+    usuarios: [...new Set(todos.map((h) => h.usuario))]
+      .sort((a, b) => a.localeCompare(b, "pt-BR"))
+      .map((nome) => ({ id: nome, nome })),
   };
   return NextResponse.json(corpo);
 }

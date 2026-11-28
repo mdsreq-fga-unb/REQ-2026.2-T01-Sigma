@@ -1,11 +1,14 @@
 import type {
   AlunoCard,
   AlunoVisaoGeralResponse,
+  BackendHistoricoResponse,
+  FichaHistorico,
   FiltroAlunos,
   FiltroHistorico,
   ListaAlunos,
   ListaHistorico,
   NovoAlunoPayload,
+  PeriodoHistorico,
   SituacaoFicha,
   TermoAluno,
   TermoCompromisso,
@@ -84,7 +87,7 @@ export function mapTermoImagemBackParaFront(
 export function mapTermoSaidaFrontParaBack(termo: TermoSaida) {
   return {
     responsavel: { nome: termo.nomeResponsavel },
-    periodo: termo.periodo || undefined,
+    periodo: termo.periodo?.trim() || null,
     saida: {
       forma_saida: termo.formaSaida,
       descricao_outros: termo.formaSaida === "OUTROS" ? (termo.descricaoOutros ?? "") : undefined,
@@ -296,24 +299,80 @@ export async function salvarTermo<T extends TermoAluno>(
   return obterAluno(idAluno);
 }
 
+const FICHA_HISTORICO_BACKEND: Record<FichaHistorico, string> = {
+  CARD: "card",
+  REQUERIMENTO: "requerimento",
+  SOCIOECONOMICA: "socioeconomica",
+  USO_IMAGEM: "termo_imagem",
+  SAIDA: "termo_saida",
+  COMPROMISSO: "termo_compromisso",
+  DOCUMENTOS: "documentos",
+};
+
+const FICHA_HISTORICO_DO_BACKEND: Record<string, FichaHistorico> = {
+  "Card do aluno": "CARD",
+  "Requerimento de matrícula": "REQUERIMENTO",
+  "Ficha socioeconômica": "SOCIOECONOMICA",
+  "Termo de autorização de uso de imagem": "USO_IMAGEM",
+  "Termo de autorização de saída do aluno": "SAIDA",
+  "Termo de compromisso escolar": "COMPROMISSO",
+  Documentos: "DOCUMENTOS",
+};
+
+const PERIODO_HISTORICO_BACKEND: Record<PeriodoHistorico, string> = {
+  "7_DIAS": "7d",
+  "30_DIAS": "30d",
+  "90_DIAS": "90d",
+  TODO: "todos",
+};
+
 /**
- * UC04 / RF17 – `GET /alunos/{id}/historico?ficha=&usuario=&periodo=&pagina=&tamanhoPagina=`.
+ * UC04 / RF17 – `GET /alunos/{id}/historico`.
  * Somente leitura. Campos sensíveis chegam sem valores (`sensivel: true`).
  */
 export async function listarHistorico(
   id: string,
   { ficha, usuario, periodo, pagina, tamanhoPagina }: FiltroHistorico = {},
 ): Promise<ListaHistorico> {
-  const { data } = await api.get<ListaHistorico>(`/alunos/${encodeURIComponent(id)}/historico`, {
+  if (usandoApiMock) {
+    const { data } = await api.get<ListaHistorico>(`/alunos/${encodeURIComponent(id)}/historico`, {
+      params: {
+        ficha: ficha || undefined,
+        usuario: usuario || undefined,
+        periodo: periodo || undefined,
+        pagina,
+        tamanhoPagina,
+      },
+    });
+    return data;
+  }
+
+  const { data } = await api.get<BackendHistoricoResponse>(`/alunos/${encodeURIComponent(id)}/historico`, {
     params: {
-      ficha: ficha || undefined,
-      usuario: usuario || undefined,
-      periodo: periodo || undefined,
-      pagina,
-      tamanhoPagina,
+      ficha: ficha ? FICHA_HISTORICO_BACKEND[ficha] : undefined,
+      usuario_id: usuario && /^\d+$/.test(usuario) ? Number(usuario) : undefined,
+      periodo: periodo ? PERIODO_HISTORICO_BACKEND[periodo] : undefined,
+      page: pagina,
+      page_size: tamanhoPagina,
     },
   });
-  return data;
+
+  return {
+    itens: data.items.map((item, idx) => ({
+      id: `${item.data_hora}-${item.usuario_id}-${idx}`,
+      dataHora: item.data_hora,
+      usuario: item.usuario_nome,
+      ficha: FICHA_HISTORICO_DO_BACKEND[item.ficha] ?? (item.ficha as FichaHistorico),
+      campo: item.campo,
+      valorAnterior: item.valor_anterior,
+      valorNovo: item.valor_novo,
+      sensivel: item.sensivel,
+    })),
+    total: data.total,
+    pagina: data.page,
+    tamanhoPagina: data.page_size,
+    usuarios: data.usuarios.map((u) => ({ id: String(u.id), nome: u.nome })),
+  };
 }
 
 export async function inativarAluno(id: string): Promise<AlunoCard> {

@@ -64,6 +64,7 @@ function inicial(card: AlunoCard): Formulario {
 export function TermoUsoImagem() {
   const { card } = useAlunoCard();
   const [form, setForm] = useState<Formulario>(() => inicial(card));
+  const [ultimoSalvo, setUltimoSalvo] = useState<Formulario | null>(null);
   const [erros, setErros] = useState<ErrosCampos>({});
   const [textoAberto, setTextoAberto] = useState(false);
   const [carregando, setCarregando] = useState(usandoBackendReal);
@@ -76,13 +77,15 @@ export function TermoUsoImagem() {
       try {
         const termo = mapTermoImagemBackParaFront(await obterTermoImagem(card.idMatricula));
         if (!ativo || !termo) return;
-        setForm({
+        const carregado: Formulario = {
           ...termo.responsavel,
           cpf: mascaraCpf(termo.responsavel.cpf),
           autoriza: termo.autoriza === null ? null : termo.autoriza ? "SIM" : "NAO",
           local: termo.local,
           data: isoParaData(termo.data),
-        });
+        };
+        setForm(carregado);
+        setUltimoSalvo(carregado);
       } catch (error) {
         if (ativo) setErroCarga(mensagemErroAluno(error, "carregar"));
       } finally {
@@ -103,7 +106,7 @@ export function TermoUsoImagem() {
   }
 
   function cancelar() {
-    setForm(inicial(card));
+    setForm(ultimoSalvo ?? inicial(card));
     setErros({});
   }
 

@@ -13,7 +13,7 @@ import {
   formatarDataHora,
 } from "@/lib/alunos";
 import { listarHistorico } from "@/services/alunos.service";
-import type { FichaHistorico, ListaHistorico, PeriodoHistorico, RegistroHistorico } from "@/types";
+import type { AutorHistorico, FichaHistorico, ListaHistorico, PeriodoHistorico, RegistroHistorico } from "@/types";
 import { mensagemErroAluno } from "../erros";
 import { useAlunoCard } from "./AlunoCardContext";
 import lista from "../AlunosView.module.css";
@@ -47,7 +47,7 @@ export function Historico() {
   const { card } = useAlunoCard();
   const [filtro, setFiltro] = useState<Filtro>(FILTRO_PADRAO);
   const [carga, setCarga] = useState<Carga>({ status: "carregando" });
-  const [usuarios, setUsuarios] = useState<string[]>([]);
+  const [usuarios, setUsuarios] = useState<AutorHistorico[]>([]);
   const [tentativa, setTentativa] = useState(0);
 
   const fichaId = useId();
@@ -117,9 +117,9 @@ export function Historico() {
           <label htmlFor={usuarioId}>Usuário:</label>
           <select id={usuarioId} value={filtro.usuario} onChange={(e) => filtrar({ usuario: e.target.value })}>
             <option value="">Todos</option>
-            {usuarios.map((nome) => (
-              <option key={nome} value={nome}>
-                {nome}
+            {usuarios.map((autor) => (
+              <option key={autor.id} value={autor.id}>
+                {autor.nome}
               </option>
             ))}
           </select>

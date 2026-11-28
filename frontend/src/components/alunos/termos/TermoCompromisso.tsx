@@ -61,6 +61,7 @@ export function TermoCompromisso() {
   const { card } = useAlunoCard();
   const cienteErroId = useId();
   const [form, setForm] = useState<Formulario>(() => inicial(card));
+  const [ultimoSalvo, setUltimoSalvo] = useState<Formulario | null>(null);
   const [erros, setErros] = useState<ErrosCampos>({});
   const [textoAberto, setTextoAberto] = useState(false);
   const [carregando, setCarregando] = useState(usandoBackendReal);
@@ -75,14 +76,16 @@ export function TermoCompromisso() {
       try {
         const termo = await obterTermoCompromisso(card.idMatricula);
         if (!ativo) return;
-        setForm({
+        const carregado: Formulario = {
           nomeResponsavel: termo.nome_responsavel ?? card.resumo.responsavel,
           cpfResponsavel: mascaraCpf(termo.cpf_responsavel ?? ""),
           modalidade: termo.modalidade ?? "",
-          regime: termo.regime ?? "",
+          regime: termo.regime || REGIME_PADRAO,
           ciente: termo.assinatura,
           dataAssinatura: isoParaData(termo.data_assinatura ?? ""),
-        });
+        };
+        setForm(carregado);
+        setUltimoSalvo(carregado);
       } catch (error) {
         if (ativo) setErroCarga(mensagemErroAluno(error, "carregar"));
       } finally {
@@ -103,7 +106,7 @@ export function TermoCompromisso() {
   }
 
   function cancelar() {
-    setForm(inicial(card));
+    setForm(ultimoSalvo ?? inicial(card));
     setErros({});
   }
 

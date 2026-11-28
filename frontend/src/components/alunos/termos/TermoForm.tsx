@@ -63,7 +63,7 @@ export function TermoForm<T extends TermoAluno>({
   const [somenteLeitura, setSomenteLeitura] = useState(false);
 
   const ativo = card.status !== "INATIVO" && !somenteLeitura; // Pendente também pode ser editado
-  const pendente = card.termos[termo] === null;
+  const pendente = usandoBackendReal ? card.fichas[termo] === "PENDENTE" : card.termos[termo] === null;
   const visaoGeral = `/alunos/${encodeURIComponent(card.id)}`;
   const podeExportarPdf = usandoBackendReal;
 

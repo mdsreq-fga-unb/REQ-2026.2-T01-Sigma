@@ -15,6 +15,12 @@ export interface Credenciais {
   senha: string;
 }
 
+export interface RedefinirSenhaPayload {
+  senhaAntiga: string;
+  novaSenha: string;
+  confirmarNovaSenha: string;
+}
+
 export interface NovoUsuarioPayload {
   nome: string;
   email: string;
@@ -548,13 +554,38 @@ export interface FiltroHistorico {
   tamanhoPagina?: number;
 }
 
+export interface AutorHistorico {
+  id: string;
+  nome: string;
+}
+
 export interface ListaHistorico {
   itens: RegistroHistorico[]; // mais recente primeiro
   total: number; // resultados do filtro
   pagina: number;
   tamanhoPagina: number;
   /** Quem já alterou este aluno (todo o histórico, sem filtros): opções do filtro "Usuário". */
-  usuarios: string[];
+  usuarios: AutorHistorico[];
+}
+
+export interface BackendHistoricoItem {
+  data_hora: string;
+  usuario_id: number;
+  usuario_nome: string;
+  ficha: string;
+  campo: string;
+  valor_anterior: string | null;
+  valor_novo: string | null;
+  sensivel: boolean;
+}
+
+export interface BackendHistoricoResponse {
+  items: BackendHistoricoItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  usuarios: { id: number; nome: string }[];
 }
 
 // UC06 / UC08 – Estrutura escolar (turmas e etapas)

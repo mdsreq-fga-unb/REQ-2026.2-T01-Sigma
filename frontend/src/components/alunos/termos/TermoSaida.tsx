@@ -68,6 +68,7 @@ function inicial(card: AlunoCard): Formulario {
 export function TermoSaida() {
   const { card } = useAlunoCard();
   const [form, setForm] = useState<Formulario>(() => inicial(card));
+  const [ultimoSalvo, setUltimoSalvo] = useState<Formulario | null>(null);
   const [erros, setErros] = useState<ErrosCampos>({});
   const [novaPessoa, setNovaPessoa] = useState<PessoaAutorizada>({ nome: "", parentesco: "" });
   const [erroNovaPessoa, setErroNovaPessoa] = useState<{ nome?: string; parentesco?: string }>({});
@@ -81,13 +82,16 @@ export function TermoSaida() {
       try {
         const termo = mapTermoSaidaBackParaFront(await obterTermoSaida(card.idMatricula));
         if (!ativo || !termo) return;
-        setForm({
+        const carregado: Formulario = {
           ...termo,
+          nomeResponsavel: termo.nomeResponsavel || card.resumo.responsavel,
           pessoasAutorizadas: [...termo.pessoasAutorizadas],
           data: isoParaData(termo.data),
           periodo: termo.periodo ?? "",
           descricaoOutros: termo.descricaoOutros ?? "",
-        });
+        };
+        setForm(carregado);
+        setUltimoSalvo(carregado);
       } catch (error) {
         if (ativo) setErroCarga(mensagemErroAluno(error, "carregar"));
       } finally {
@@ -97,12 +101,11 @@ export function TermoSaida() {
     return () => {
       ativo = false;
     };
-  }, [card.idMatricula]);
+  }, [card.idMatricula, card.resumo.responsavel]);
 
   if (carregando) return <p aria-live="polite">Carregando termo de saída...</p>;
   if (erroCarga) return <Alert>{erroCarga}</Alert>;
 
-  const periodo = form.periodo || card.termos.compromisso?.regime || "";
   const exigePessoas = exigePessoasAutorizadas(form.formaSaida);
   const lotado = form.pessoasAutorizadas.length >= MAX_PESSOAS_AUTORIZADAS;
 
@@ -122,7 +125,7 @@ export function TermoSaida() {
   }
 
   function cancelar() {
-    setForm(inicial(card));
+    setForm(ultimoSalvo ?? inicial(card));
     setErros({});
     setNovaPessoa({ nome: "", parentesco: "" });
     setErroNovaPessoa({});
@@ -152,9 +155,9 @@ export function TermoSaida() {
       nomeResponsavel: form.nomeResponsavel.trim(),
       formaSaida: form.formaSaida,
       pessoasAutorizadas: form.pessoasAutorizadas,
-      local: form.local.trim(),
+      local: (form.local || LOCAL_PADRAO).trim(),
       data: dataDigitadaParaIso(form.data),
-      periodo: periodo || undefined,
+      periodo: form.periodo.trim() || undefined,
       descricaoOutros: form.formaSaida === "OUTROS" ? form.descricaoOutros.trim() : undefined,
     };
   }
@@ -169,17 +172,27 @@ export function TermoSaida() {
       onCancelar={cancelar}
     >
       <Secao titulo="Responsável legal">
-        <TextField
-          label="Nome do responsável legal"
-          required
-          placeholder="Digite o nome completo"
-          value={form.nomeResponsavel}
-          onChange={(e) => alterar("nomeResponsavel", e.target.value)}
-          error={erros.nomeResponsavel}
-        />
+        <div className={shared.grid2}>
+          <TextField
+            label="Nome do responsável legal"
+            required
+            placeholder="Digite o nome completo"
+            value={form.nomeResponsavel}
+            onChange={(e) => alterar("nomeResponsavel", e.target.value)}
+            error={erros.nomeResponsavel}
+          />
+          <TextField
+            label="Período"
+            placeholder="Ex.: Integral, Matutino, Vespertino"
+            maxLength={50}
+            value={form.periodo}
+            onChange={(e) => alterar("periodo", e.target.value)}
+            error={erros.periodo}
+          />
+        </div>
       </Secao>
 
-      <DadosAlunoCard extras={periodo ? [{ rotulo: "Período", valor: periodo }] : []} />
+      <DadosAlunoCard />
 
       <Secao titulo="Saída da escola" obrigatorio descricao="Como o aluno sai no horário de encerramento da aula?">
         <div className={shared.campos}>
@@ -308,8 +321,11 @@ export function TermoSaida() {
         <div className={shared.grid2}>
           <TextField
             label="Local"
-            required
+            required={!usandoBackendReal}
             value={form.local}
+            disabled={usandoBackendReal}
+            readOnly={usandoBackendReal}
+            hint={usandoBackendReal ? "Local fixo configurado pelo sistema." : undefined}
             onChange={(e) => alterar("local", e.target.value)}
             error={erros.local}
           />
