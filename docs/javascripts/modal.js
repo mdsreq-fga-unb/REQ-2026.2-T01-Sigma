@@ -775,7 +775,8 @@
         if (filter === 'todos') {
           show = true;
         } else if (filter === 'sim') {
-          show = (cardMvp === 'sim');
+          // Casos de uso parcialmente no MVP também aparecem em "No MVP"
+          show = (cardMvp === 'sim' || cardMvp === 'parcial');
         } else if (filter === 'nao') {
           show = (cardMvp === 'nao');
         }
