@@ -747,4 +747,4 @@ flowchart LR
 | [2.0](../versoes/v2/8_requisitos.md) | 12/10/2026 | Consolidação inicial dos requisitos, regras de negócio e árvore de rastreabilidade (Unidade 2). | Pedro Luca, Gabriel Octacilio | Equipe SIGMA |
 | [2.1](../versoes/v2_1/8_requisitos.md) | 04/11/2026 | Criação do Catálogo Unificado de Requisitos e remoção de declarações duplicadas ([PR #50](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/50)). | Pedro Luca | Gabriel Octacilio |
 | [2.2](../versoes/v2_3/8_requisitos.md) | 11/11/2026 | Inclusão de modais interativos (`modal.js`), filtros de MVP, ajustes de CP7/OE.1 e embed do Miro ([PR #63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63)). | Pedro Luca | Equipe SIGMA |
-| **2.3 (Atual)** | 28/11/2026 | Correções de rastreabilidade: no UC04, substituição do RF23 pela RN15; status "MVP: Parcial" para UC04 e UC06; ajuste de CP1/OE.2 no UC07. | Jorge Vásquez | Equipe SIGMA |
+| **3.0 (Atual)** | 28/11/2026 | Correções de rastreabilidade: no UC04, substituição do RF23 pela RN15; status "MVP: Parcial" para UC04 e UC06; ajuste de CP1/OE.2 no UC07. | Jorge Vásquez | Equipe SIGMA |
