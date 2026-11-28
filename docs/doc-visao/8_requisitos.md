@@ -374,7 +374,7 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
         <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
-        <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7, CP1</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1 - Organização Administrativa</a></span>
+        <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7, CP1</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.2, OE.1 - Organização Administrativa</a></span>
       </div>
       <p class="catalogo-card__desc">
         Alterar a turma de um aluno com matrícula ativa para outra turma existente e ativa, garantindo alocação única. A alocação inicial ocorre no cadastro do card (UC04).
