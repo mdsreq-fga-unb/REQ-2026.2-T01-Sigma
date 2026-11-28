@@ -225,11 +225,11 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
   </div>
 
   <!-- UC04 -->
-  <div class="catalogo-card" id="uc04" data-mvp="sim">
+  <div class="catalogo-card" id="uc04" data-mvp="parcial">
     <div>
       <div class="catalogo-card__header">
         <h3 class="catalogo-card__title"><a href="../casos-uso/uc04/">UC04 - Gerenciar Fichas de Matrícula</a></h3>
-        <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
+        <span class="badge-mvp badge-mvp--parcial" title="FA02 e FA03 (RF11 e RF12) são Pós-MVP"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Parcial</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP1, CP2, CP8</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1, OE.2, OE.3</a></span>
@@ -319,11 +319,11 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
   </div>
 
   <!-- UC06 -->
-  <div class="catalogo-card" id="uc06" data-mvp="sim">
+  <div class="catalogo-card" id="uc06" data-mvp="parcial">
     <div>
       <div class="catalogo-card__header">
         <h3 class="catalogo-card__title"><a href="../casos-uso/uc06/">UC06 - Gerenciar Estrutura Escolar</a></h3>
-        <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
+        <span class="badge-mvp badge-mvp--parcial" title="FA03 e FA04 (RF20 e RF19) são Pós-MVP"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Parcial</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7 - Turmas e Etapas</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1 - Organização Administrativa</a></span>
@@ -374,7 +374,7 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
         <span class="badge-mvp badge-mvp--sim"><a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">MVP: Sim</a></span>
       </div>
       <div class="catalogo-card__hierarchy">
-        <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7, CP1</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1 - Organização Administrativa</a></span>
+        <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7, CP1</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.2, OE.1 - Organização Administrativa</a></span>
       </div>
       <p class="catalogo-card__desc">
         Alterar a turma de um aluno com matrícula ativa para outra turma existente e ativa, garantindo alocação única. A alocação inicial ocorre no cadastro do card (UC04).
@@ -746,4 +746,5 @@ flowchart LR
 |---|---|---|---|---|
 | [2.0](../versoes/v2/8_requisitos.md) | 12/10/2026 | Consolidação inicial dos requisitos, regras de negócio e árvore de rastreabilidade (Unidade 2). | Pedro Luca, Gabriel Octacilio | Equipe SIGMA |
 | [2.1](../versoes/v2_1/8_requisitos.md) | 04/11/2026 | Criação do Catálogo Unificado de Requisitos e remoção de declarações duplicadas ([PR #50](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/50)). | Pedro Luca | Gabriel Octacilio |
-| **2.2 (Atual)** | 11/11/2026 | Inclusão de modais interativos (`modal.js`), filtros de MVP, ajustes de CP7/OE.1 e embed do Miro ([PR #63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63)). | Pedro Luca | Equipe SIGMA |
+| [2.2](../versoes/v2_3/8_requisitos.md) | 11/11/2026 | Inclusão de modais interativos (`modal.js`), filtros de MVP, ajustes de CP7/OE.1 e embed do Miro ([PR #63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63)). | Pedro Luca | Equipe SIGMA |
+| **3.0 (Atual)** | 28/11/2026 | Correções de rastreabilidade: no UC04, substituição do RF23 pela RN15; status "MVP: Parcial" para UC04 e UC06; ajuste de CP1/OE.2 no UC07. | Jorge Vásquez | Equipe SIGMA |

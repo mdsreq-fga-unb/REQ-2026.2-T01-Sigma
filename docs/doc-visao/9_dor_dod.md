@@ -89,6 +89,55 @@ Quando realizada, a homologação deverá ter seu resultado registrado, indicand
 
 Um item somente será considerado tecnicamente concluído quando todos os critérios aplicáveis do DoD estiverem atendidos e suas respectivas evidências estiverem registradas. A aprovação do cliente, quando necessária para a aceitação da entrega, deverá ser acompanhada separadamente.
 
+## 9.3 Identificabilidade das avaliações e evidências
+
+Para que uma conclusão de verificação ou validação seja recuperável, cada registro deve separar o objeto avaliado, a versão correspondente, os participantes, o resultado e o encaminhamento. Referências como PR ou checklist não substituem o registro do resultado; elas precisam apontar para um artefato que contenha os fluxos examinados e os problemas encontrados.
+
+### Verificação dos requisitos e Casos de Uso
+
+Cada revisão de requisito ou Caso de Uso deve ser registrada com:
+
+- versão revisada do documento e data da revisão;
+- revisores ou responsáveis pela avaliação;
+- fluxos e requisitos efetivamente examinados;
+- divergências entre especificação, protótipo e regra de negócio;
+- tratamento adotado ou pendência aberta;
+- referência à ata, PR ou commit que contém a alteração.
+
+As avaliações atuais dos Casos de Uso do MVP estão documentadas em suas respectivas seções de [Aplicação do DoR](casos-uso/index.md), incluindo os pontos que ainda dependem de confirmação da cliente.
+
+| Caso de Uso | Versão revisada | Participantes registrados | Resultado e encaminhamento |
+|---|---|---|---|
+| UC01 — Gerenciar Autenticação | 2.0 | Equipe SIGMA | Ready para o escopo da Iteração 4. Pendente não impeditiva: confirmar a duração de RN16, o vínculo de RNF03 e o valor do timeout. |
+| UC02 — Gerenciar Usuários Administrativos | 2.0 | Equipe SIGMA | Ready apenas para cadastro e cancelamento. Inativação e reativação permanecem fora até detalhar os respectivos fluxos, regras e critérios de aceitação. |
+| UC06 — Gerenciar Estrutura Escolar | 2.0 | Equipe SIGMA | Ready para os fluxos do MVP selecionados. Vinculação separada e inativação foram identificadas como Pós-MVP. |
+
+Essa tabela não transforma pendências em aprovações: itens marcados como Ready podem possuir pendências não impeditivas, que devem permanecer visíveis até seu tratamento.
+
+### Verificação da implementação
+
+O registro de cada incremento deve relacionar:
+
+- Caso de Uso, requisitos e fluxos avaliados;
+- versão da entrega e iteração;
+- PR, commit ou versão implantada correspondentes;
+- cenário, resultado esperado e resultado obtido;
+- responsável pela implementação e revisor independente;
+- pendências encontradas, classificação e encaminhamento.
+
+Os PRs citados nas páginas de [Acompanhamento das Iterações](4_estrategias.md#45-acompanhamento-das-iteracoes) e [Cronograma](6_cronograma.md) identificam as implementações já relacionadas pela equipe. Quando um PR não contém testes ou resultado recuperável, ele deve ser complementado por registro específico no checklist do DoD; o link isoladamente não demonstra aprovação do fluxo.
+
+### Validações com a representante do projeto
+
+Devem permanecer separados os seguintes objetos:
+
+1. **Aprovação do recorte do MVP:** decisão sobre quais requisitos e Casos de Uso fazem parte da entrega.
+2. **Análise de protótipos:** avaliação das telas e fluxos previstos antes ou durante a implementação.
+3. **Avaliação do sistema implementado:** demonstração dos fluxos implementados e registro do resultado do incremento.
+4. **Homologação final:** aceitação formal prevista para a Iteração 9 / Transição.
+
+A validação registrada em 04/11/2026 corresponde à análise da prototipação concluída e não foi uma homologação nem uma avaliação final do sistema implementado. A [ata dessa reunião](../reunioes/ata1.md) e a gravação nela vinculada devem ser usadas como referência; os detalhes de fluxos examinados, comentários e decisões que não constarem da ata precisam ser transcritos ou vinculados diretamente ao registro.
+
 
 ### Situações utilizadas no acompanhamento das iterações
 
