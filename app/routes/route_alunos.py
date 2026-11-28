@@ -6,10 +6,16 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.models.aluno import StatusAluno
 from app.models.user import Usuario
-from app.schemas.aluno import AlunoCardCreate, AlunoVisaoGeralResponse
+from app.schemas.aluno import (
+    AlocacaoAlunoTurma,
+    AlunoCardCreate,
+    AlunosBuscaResponse,
+    AlunoVisaoGeralResponse,
+)
 from app.schemas.historico import FichaHistorico, HistoricoResponse, PeriodoHistorico
-from app.services import service_aluno, service_historico_card
+from app.services import service_aluno, service_alocacao, service_historico_card
 
 router = APIRouter(prefix="/alunos", tags=["Alunos"])
 
@@ -88,3 +94,54 @@ def consultar_historico(
     return service_historico_card.consultar_historico(
         db, id_aluno, ficha=ficha, usuario_id=usuario_id, periodo=periodo, page=page, page_size=page_size
     )
+
+
+@router.get(
+    "",
+    response_model=AlunosBuscaResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Buscar alunos por nome, com filtros e paginação (RF21)",
+    description="Busca por nome completo ou parcial. Filtros opcionais por status do aluno e por turma. "
+    "Sem resultado, devolve 200 com lista vazia.",
+    responses={
+        200: {"description": "Página de alunos (lista vazia se nada combinar com os filtros)."},
+        **_RESPOSTAS_AUTENTICACAO,
+        422: {"description": "Filtro ou paginação inválidos."},
+        503: {"description": "Falha de conexão com o banco de dados."},
+    },
+)
+def buscar_alunos(
+    db: SessaoBanco,
+    _usuario: UsuarioAtual,
+    busca: Annotated[str | None, Query(max_length=100, description="Trecho do nome do aluno.")] = None,
+    status_aluno: Annotated[StatusAluno | None, Query(alias="status", description="Status do aluno.")] = None,
+    id_turma: Annotated[int | None, Query(ge=1, description="Alunos alocados nesta turma.")] = None,
+    pagina: Annotated[int, Query(ge=1)] = 1,
+    tamanho: Annotated[int, Query(ge=1, le=100)] = 20,
+):
+    return service_alocacao.buscar_alunos(db, busca, status_aluno, id_turma, pagina, tamanho)
+
+
+@router.patch(
+    "/{id_aluno}/turma",
+    response_model=AlunoVisaoGeralResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Alocar o aluno em uma turma ou transferi-lo (FP01 / FA02 / RF13)",
+    description="Vincula o aluno a uma turma ativa da mesma etapa da matrícula. Se o aluno já tem turma, "
+    "só troca com `transferir: true`. Tudo roda em uma transação: em caso de falha, nada é alterado.",
+    responses={
+        200: {"description": "Visão geral do card, já com turma, etapa e status recalculados."},
+        **_RESPOSTAS_AUTENTICACAO,
+        404: {"description": "Aluno ou turma não encontrado."},
+        409: {"description": "Card inativo, turma inativa ou aluno já alocado sem `transferir: true`."},
+        422: {"description": "Turma de outra etapa ou corpo inválido (ex.: `id_turma` ausente)."},
+        503: {"description": "Falha de conexão com o banco de dados. Nada foi alterado."},
+    },
+)
+def alocar_aluno_turma(
+    id_aluno: int,
+    dados: AlocacaoAlunoTurma,
+    db: SessaoBanco,
+    _usuario: UsuarioAtual,
+):
+    return service_alocacao.alocar_turma(db, id_aluno, dados.id_turma, dados.transferir)

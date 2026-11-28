@@ -110,7 +110,7 @@ class TurmaInativaError(ErroNegocio):
 
 class TurmaDeOutraEtapaError(ErroNegocio):
     status_code = 422
-    mensagem = "A turma escolhida não pertence á etapa do aluno"
+    mensagem = "A turma escolhida não pertence à etapa do aluno."
 
 
 class AlunoJaAlocadoError(ErroNegocio):
