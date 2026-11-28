@@ -4,13 +4,25 @@ Esta seção reúne os checklists de funcionalidades elaborados pela liderança 
 
 Os PDFs disponíveis registram os fluxos e comportamentos funcionais contemplados na validação de cada Caso de Uso. Eles constituem evidências de validação funcional e de alinhamento do escopo com a cliente. **Não substituem, isoladamente, os demais registros técnicos previstos no DoD**, como evidências de testes, integração, revisão de código, análise de requisitos não funcionais e atualização da documentação.
 
+## Identificação mínima de cada registro
+
+Ao consultar um checklist, o registro deve permitir identificar:
+
+- **Objeto:** qual Caso de Uso e quais fluxos foram apresentados;
+- **Versão:** qual revisão do caso de uso ou qual versão atualizada do checklist;
+- **Participantes:** quem elaborou e quem participou da validação;
+- **Resultado:** quais cenários foram aprovados, rejeitados, alterados ou deixados pendentes;
+- **Encaminhamento:** decisões adotadas, pendências abertas e sua referência para ata, PR ou revisão posterior.
+
+Os PDFs abaixo identificam o objeto e os fluxos descritos. O texto recuperável dos PDFs não registra data, participantes nem resultado individual por cenário. Essas informações, quando confirmadas em ata ou outra gravação, devem ser relacionadas a este registro e não presumidas.
+
 ## Registros disponíveis
 
-| Caso de Uso | Documento | Conteúdo resumido | Acesso |
-|---|---|---|---|
-| **UC01 — Gerenciar Autenticação** | Checklist de funcionalidades | Login, logout, tratamento de credenciais inválidas, acesso não autenticado, falha de conexão, bloqueio temporário e conta inativa. | [Abrir PDF](pdfs/UC01_Gerenciar_Autenticar.pdf) |
-| **UC02 — Gerenciar Usuários Administrativos** | Checklist de funcionalidades | Cadastro, cancelamento, inativação e reativação de usuários, validação de e-mail, campos obrigatórios, senha e conectividade. | [Abrir PDF](pdfs/UC02_Gerenciar_Usuarios_Administrativos.pdf) |
-| **UC06 — Gerenciar Estrutura Escolar** | Checklist de funcionalidades (versão atualizada) | Cadastro de etapas e turmas, cancelamento, fluxos pós-MVP, exceções e requisitos não funcionais de acesso e desempenho. | [Abrir PDF](pdfs/UC06_Gerenciar_Estrutura_Escolar_atualizado.pdf) |
+| Caso de Uso | Objeto avaliado | Versão/documento | Participantes | Resultado recuperável | Pendências / encaminhamento | Acesso |
+|---|---|---|---|---|---|---|
+| **UC01 — Gerenciar Autenticação** | Login, logout, credenciais inválidas, acesso não autenticado, falha de conexão, bloqueio temporário e conta inativa. | Checklist de funcionalidades do UC01, versão do PDF correspondente a UC01 v2.0. | Não registrado no conteúdo do PDF. | Apenas os cenários descritos no checklist são recuperáveis; aprovação/rejeição individual não consta do PDF. | Relacionar ata e gravação, se houver validação desse objeto. | [Abrir PDF](pdfs/UC01_Gerenciar_Autenticar.pdf) |
+| **UC02 — Gerenciar Usuários Administrativos** | Cadastro, cancelamento, inativação e reativação, e-mail, campos obrigatórios, senha e conectividade. | Checklist de funcionalidades do UC02, versão do PDF correspondente a UC02 v2.0. | Não registrado no conteúdo do PDF. | Os fluxos estão descritos; aprovação/rejeição individual não consta do PDF. | Os fluxos inativação/reativação devem permanecer vinculados à especificação do UC02 até serem formalmente revisados. | [Abrir PDF](pdfs/UC02_Gerenciar_Usuarios_Administrativos.pdf) |
+| **UC06 — Gerenciar Estrutura Escolar** | Cadastro de etapas e turmas, cancelamento, operações pós-MVP e requisitos não funcionais. | Checklist atualizado do UC06, versão do PDF atualizada. | Não registrado no conteúdo do PDF. | Os cenários e a separação Pós-MVP estão descritos; aprovação/rejeição individual não consta do PDF. | Vincular os cenários aprovados à ata, à versão do caso de uso e aos testes/PRs correspondentes. | [Abrir PDF](pdfs/UC06_Gerenciar_Estrutura_Escolar_atualizado.pdf) |
 
 ## Visualização dos documentos
 
