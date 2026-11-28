@@ -305,6 +305,14 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Prazo:** meta de entregar o produto funcional até o dia 10.
     - **Canal de comunicação:** Gabriel reforçou que dúvidas sobre desenvolvimento podem ser enviadas no WhatsApp ou no grupo.
 
+    ## Objeto e tipo da validação
+
+    - **Objeto avaliado:** análise da prototipação concluída das telas do sistema, não o sistema implementado.
+    - **Recorte aprovado anteriormente:** o MVP já havia sido aprovado em 06/10/2026 e está registrado em [Validação do MVP](../doc-visao/10_backlog.md).
+    - **Participantes registrados:** Gabriel Vieira Octacilio Pinheiro, Letícia Pretto, Lucas Peixoto Rodrigues, João Gabriel Rolim Veiga e Jorge Vasquez.
+    - **Resultado registrado:** protótipo validado pela cliente.
+    - **Detalhes não recuperáveis desta ata:** a ata não enumera todos os fluxos examinados, comentários individuais ou versões específicas das telas. 
+
     ## Decisões
 
     1. **Backend pode ser iniciado** com base nos tipos de dado já definidos na prototipação.

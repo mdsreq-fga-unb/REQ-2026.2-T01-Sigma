@@ -14,6 +14,10 @@ Este modelo deve ser utilizado quando a equipe receber um novo checklist de func
 | Responsável pela elaboração | A preencher, se registrado |
 | Data do documento | A preencher, se registrada |
 | Validação com a representante | A preencher conforme registro disponível |
+| Participantes da validação | A preencher; não presumir participantes ausentes do registro |
+| Versão da especificação revisada | A preencher |
+| Fluxos examinados | A preencher; listar IDs dos fluxos |
+| Cenários aprovados/rejeitados/pendentes | A preencher |
 | Observações | A preencher, se necessário |
 
 ## 2. Link para o PDF
