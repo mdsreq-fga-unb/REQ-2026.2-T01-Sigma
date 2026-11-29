@@ -123,3 +123,20 @@ class ArquivoIndisponivelError(ErroNegocio):
 
 async def tratar_erro_negocio(request: Request, exc: ErroNegocio) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detalhe})
+
+class TurmaNaoEncontradaError(ErroNegocio):
+    status_code = 404
+    mensagem = "Turma não encontrada."
+
+class TurmaInativaError(ErroNegocio):
+    status_code = 409
+    mensagem = "Não é possível alocar o aluno em uma turma inativa."
+
+class TurmaDeOutraEtapaError(ErroNegocio):
+    status_code = 422
+    mensagem = "A turma escolhida não pertence à etapa do aluno."
+
+
+class AlunoJaAlocadoError(ErroNegocio):
+    status_code = 409
+    mensagem = "O campo 'transferir' precisa estar como true para prosseguir com essa ação"
