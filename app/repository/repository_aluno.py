@@ -167,18 +167,23 @@ def _condicoes_busca_alunos(
     return condicoes
 
 
+def contar_alunos(db: Session) -> int:
+    """Total de cards cadastrados, sem filtros (cabeçalho da lista de alunos)."""
+    return db.scalar(select(func.count(Aluno.id))) or 0
+
+
 def listar_alunos(
     db: Session,
     busca: str | None,
     status: StatusAluno | None,
     id_turma: int | None,
-    pagina: int,
-    tamanho: int,
+    pagina: int | None = None,
+    tamanho: int | None = None,
 ) -> tuple[list[Aluno], int]:
-    """Página de alunos (ordenada por nome e id) e o total com os mesmos filtros.
+    """Alunos (ordenados por nome e id) e o total com os mesmos filtros.
 
-    Carrega o necessário para montar o status do card de cada item. Não valida `pagina` nem
-    `tamanho`: isso é da rota.
+    Carrega o necessário para montar o status do card de cada item. Sem `pagina` e `tamanho`,
+    devolve todos os que combinam com os filtros. Não valida a paginação: isso é da rota.
     """
     condicoes = _condicoes_busca_alunos(busca, status, id_turma, usa_unaccent=_tem_unaccent(db))
 
@@ -188,8 +193,6 @@ def listar_alunos(
         select(Aluno)
         .where(*condicoes)
         .order_by(Aluno.nome, Aluno.id)
-        .offset((pagina - 1) * tamanho)
-        .limit(tamanho)
         .options(
             joinedload(Aluno.turma),
             selectinload(Aluno.matriculas).joinedload(Matricula.etapa),
@@ -206,6 +209,8 @@ def listar_alunos(
             selectinload(Aluno.matriculas).joinedload(Matricula.termo_compromisso),
         )
     )
+    if pagina is not None and tamanho is not None:
+        consulta = consulta.offset((pagina - 1) * tamanho).limit(tamanho)
     alunos = list(db.scalars(consulta).unique().all())
     return alunos, total
 

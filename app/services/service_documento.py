@@ -1,6 +1,7 @@
 """Regras de negócio e armazenamento seguro de documentos digitais em PDF (UC05)."""
 import logging
 import re
+import unicodedata
 import uuid
 from pathlib import Path
 from urllib.parse import quote
@@ -85,14 +86,45 @@ def _sanitizar_nome_arquivo(nome: str | None) -> str:
     return limpo
 
 
+def _normalizar_tipo(texto: str) -> str:
+    """Ignora maiúsculas, acentos, pontuação e espaços extras: "Cartão de Vacina" vira "cartao de vacina"."""
+    sem_acento = unicodedata.normalize("NFKD", texto.replace("×", "x"))
+    sem_acento = "".join(c for c in sem_acento if not unicodedata.combining(c))
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", sem_acento.casefold()).split())
+
+
+# Cada tipo é aceito pelo código (CARTAO_VACINA), pelo nome da tela (Cartão de vacina), pelo
+# nome da tela sem o "(assinado)" (Requerimento de matrícula) ou pelo valor gravado no banco.
+_TIPO_POR_NOME: dict[str, TipoDocumento] = {
+    _normalizar_tipo(nome): tipo
+    for tipo in TipoDocumento
+    for nome in (
+        tipo.name,
+        ROTULOS_TIPO_DOCUMENTO[tipo],
+        re.sub(r"\(.*?\)", "", ROTULOS_TIPO_DOCUMENTO[tipo]),
+        tipo.value,
+    )
+}
+
+
 def _parse_tipo_documento(valor: str) -> TipoDocumento:
-    chave = (valor or "").strip().upper()
-    try:
-        return TipoDocumento[chave]
-    except KeyError as exc:
+    tipo = _TIPO_POR_NOME.get(_normalizar_tipo(valor or ""))
+    if tipo is None:
+        opcoes = "; ".join(ROTULOS_TIPO_DOCUMENTO[t] for t in ORDEM_TIPOS_DOCUMENTO)
         raise DadosInvalidosError([
-            {"type": "value_error", "loc": ["body", "tipo"], "msg": "Tipo de documento inválido."}
-        ]) from exc
+            {"type": "value_error", "loc": ["body", "tipo"], "msg": f"Tipo de documento inválido. Use um destes: {opcoes}."}
+        ])
+    return tipo
+
+
+# Os leitores de PDF aceitam o cabeçalho "%PDF-" em qualquer ponto dos primeiros 1024 bytes.
+# Alguns sistemas que emitem documentos põem bytes antes dele (ex.: BOM ou quebra de linha).
+_JANELA_CABECALHO_PDF = 1024
+
+
+def _eh_pdf(conteudo: bytes) -> bool:
+    """RN05: confere o conteúdo, não a extensão nem o tipo informado pelo navegador."""
+    return b"%PDF-" in conteudo[:_JANELA_CABECALHO_PDF]
 
 
 async def _ler_e_validar_pdf(arquivo: UploadFile) -> tuple[bytes, str]:
@@ -102,7 +134,7 @@ async def _ler_e_validar_pdf(arquivo: UploadFile) -> tuple[bytes, str]:
         raise ArquivoMuitoGrandeError(
             f"O arquivo excede o limite máximo de {settings.max_upload_size_mb} MB."
         )
-    if not conteudo.startswith(b"%PDF-"):
+    if not _eh_pdf(conteudo):
         raise FormatoArquivoInvalidoError()
     return conteudo, _sanitizar_nome_arquivo(arquivo.filename)
 

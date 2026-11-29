@@ -6,13 +6,13 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
-from app.models.aluno import StatusAluno
 from app.models.user import Usuario
 from app.schemas.aluno import (
     AlocacaoAlunoTurma,
     AlunoCardCreate,
     AlunosBuscaResponse,
     AlunoVisaoGeralResponse,
+    StatusCardAluno,
 )
 from app.schemas.historico import FichaHistorico, HistoricoResponse, PeriodoHistorico
 from app.services import service_aluno, service_alocacao, service_historico_card
@@ -100,8 +100,10 @@ def consultar_historico(
     "",
     response_model=AlunosBuscaResponse,
     status_code=status.HTTP_200_OK,
-    summary="Buscar alunos por nome, com filtros e paginação (RF21)",
-    description="Busca por nome completo ou parcial. Filtros opcionais por status do aluno e por turma. "
+    summary="Listar e buscar alunos, com filtros e paginação (UC08 / RF21)",
+    description="Lista os cards de aluno em ordem de nome. Busca opcional por nome completo ou parcial "
+    "e filtros por status do card (ATIVO, PENDENTE ou INATIVO, RN03) e por turma. "
+    "`total` conta os resultados do filtro; `total_cadastrados`, todos os cards. "
     "Sem resultado, devolve 200 com lista vazia.",
     responses={
         200: {"description": "Página de alunos (lista vazia se nada combinar com os filtros)."},
@@ -114,7 +116,9 @@ def buscar_alunos(
     db: SessaoBanco,
     _usuario: UsuarioAtual,
     busca: Annotated[str | None, Query(max_length=100, description="Trecho do nome do aluno.")] = None,
-    status_aluno: Annotated[StatusAluno | None, Query(alias="status", description="Status do aluno.")] = None,
+    status_aluno: Annotated[
+        StatusCardAluno | None, Query(alias="status", description="Status do card: ATIVO, PENDENTE ou INATIVO.")
+    ] = None,
     id_turma: Annotated[int | None, Query(ge=1, description="Alunos alocados nesta turma.")] = None,
     pagina: Annotated[int, Query(ge=1)] = 1,
     tamanho: Annotated[int, Query(ge=1, le=100)] = 20,
