@@ -12,6 +12,14 @@ from app.services import service_documento
 
 router = APIRouter(prefix="/alunos", tags=["Documentos"])
 
+_DESCRICAO_TIPO = (
+    "Tipo do documento: o nome como aparece na tela ou o código, sem diferença de maiúsculas e acentos. "
+    "Opções: " + "; ".join(
+        f"{service_documento.ROTULOS_TIPO_DOCUMENTO[tipo]} ({tipo.name})"
+        for tipo in service_documento.ORDEM_TIPOS_DOCUMENTO
+    ) + "."
+)
+
 SessaoBanco = Annotated[Session, Depends(get_db)]
 UsuarioAtual = Annotated[Usuario, Depends(get_current_user)]
 
@@ -71,7 +79,7 @@ async def anexar_documento(
     id_aluno: int,
     db: SessaoBanco,
     usuario: UsuarioAtual,
-    tipo: Annotated[str, Form(description="Tipo do documento (ex.: CERTIDAO_NASCIMENTO).")],
+    tipo: Annotated[str, Form(description=_DESCRICAO_TIPO, examples=["Certidão de nascimento"])],
     arquivo: Annotated[UploadFile, File(description="Arquivo em formato PDF.")],
 ):
     return await service_documento.anexar_documento(db, id_aluno, tipo, arquivo, usuario)
