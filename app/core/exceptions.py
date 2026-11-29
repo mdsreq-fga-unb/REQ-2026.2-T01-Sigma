@@ -97,5 +97,46 @@ class FalhaGeracaoPdfError(ErroNegocio):
     mensagem = "Não foi possível gerar o PDF. Tente novamente."
 
 
+class DocumentoNaoEncontradoError(ErroNegocio):
+    status_code = 404
+    mensagem = "Documento não encontrado."
+
+
+class FormatoArquivoInvalidoError(ErroNegocio):
+    """RN05 / FE01: somente arquivos PDF válidos são aceitos."""
+
+    status_code = 422
+    mensagem = "formato de arquivo inválido"
+
+
+class ArquivoMuitoGrandeError(ErroNegocio):
+    status_code = 413
+    mensagem = "O arquivo excede o tamanho máximo permitido."
+
+
+class ArquivoIndisponivelError(ErroNegocio):
+    """FE02: arquivo ausente ou inacessível no armazenamento (sem expor caminho interno)."""
+
+    status_code = 503
+    mensagem = "arquivo indisponível no momento, tente novamente"
+
+
 async def tratar_erro_negocio(request: Request, exc: ErroNegocio) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detalhe})
+
+class TurmaNaoEncontradaError(ErroNegocio):
+    status_code = 404
+    mensagem = "Turma não encontrada."
+
+class TurmaInativaError(ErroNegocio):
+    status_code = 409
+    mensagem = "Não é possível alocar o aluno em uma turma inativa."
+
+class TurmaDeOutraEtapaError(ErroNegocio):
+    status_code = 422
+    mensagem = "A turma escolhida não pertence à etapa do aluno."
+
+
+class AlunoJaAlocadoError(ErroNegocio):
+    status_code = 409
+    mensagem = "O campo 'transferir' precisa estar como true para prosseguir com essa ação"

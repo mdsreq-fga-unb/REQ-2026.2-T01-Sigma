@@ -2,10 +2,10 @@
 
 Este módulo não faz `commit`: a transação é controlada pelo service (FE04).
 """
-from sqlalchemy import exists, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
-from app.models.aluno import Aluno
+from app.models.aluno import Aluno, StatusAluno
 from app.models.etapa import Etapa
 from app.models.ficha_socioeco import FichaSocioeconomica
 from app.models.matricula import Matricula
@@ -87,3 +87,99 @@ def buscar_ultima_edicao(db: Session, id_aluno: int) -> tuple[Operacao, Usuario]
     )
     row = db.execute(consulta).first()
     return (row[0], row[1]) if row is not None else None
+
+
+# ---------------------------------------------------------------------------
+# Alocação de alunos em turmas (UC07)
+# ---------------------------------------------------------------------------
+
+
+def buscar_aluno_para_alocacao(db: Session, id_aluno: int) -> Aluno | None:
+    """Aluno com bloqueio de linha (FOR UPDATE), até o commit/rollback do service.
+
+    Sem carregamentos aninhados: o PostgreSQL não aceita FOR UPDATE no lado opcional de um
+    LEFT JOIN, que o joinedload cria. `populate_existing` garante valores atuais após o bloqueio.
+    """
+    if not id_possivel(id_aluno):
+        return None
+    consulta = (
+        select(Aluno)
+        .where(Aluno.id == id_aluno)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    return db.scalars(consulta).first()
+
+
+def buscar_turma_para_alocacao(db: Session, id_turma: int) -> Turma | None:
+    """Turma com bloqueio de linha (FOR UPDATE), para a checagem de status não ficar desatualizada."""
+    if not id_possivel(id_turma):
+        return None
+    consulta = (
+        select(Turma)
+        .where(Turma.id == id_turma)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    return db.scalars(consulta).first()
+
+
+def _condicoes_busca_alunos(
+    busca: str | None,
+    status: StatusAluno | None,
+    id_turma: int | None,
+) -> list:
+    condicoes = []
+    termo = (busca or "").strip()
+    if termo:
+        # Escapa os curingas do LIKE: "%" e "_" digitados pelo usuário são texto comum.
+        escapado = termo.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        condicoes.append(Aluno.nome.ilike(f"%{escapado}%", escape="\\"))
+    if status is not None:
+        condicoes.append(Aluno.status == status)
+    if id_turma is not None:
+        condicoes.append(Aluno.turma_id == id_turma)
+    return condicoes
+
+
+def listar_alunos(
+    db: Session,
+    busca: str | None,
+    status: StatusAluno | None,
+    id_turma: int | None,
+    pagina: int,
+    tamanho: int,
+) -> tuple[list[Aluno], int]:
+    """Página de alunos (ordenada por nome e id) e o total com os mesmos filtros.
+
+    Carrega o necessário para montar o status do card de cada item. Não valida `pagina` nem
+    `tamanho`: isso é da rota.
+    """
+    condicoes = _condicoes_busca_alunos(busca, status, id_turma)
+
+    total = db.scalar(select(func.count(Aluno.id)).where(*condicoes)) or 0
+
+    consulta = (
+        select(Aluno)
+        .where(*condicoes)
+        .order_by(Aluno.nome, Aluno.id)
+        .offset((pagina - 1) * tamanho)
+        .limit(tamanho)
+        .options(
+            joinedload(Aluno.turma),
+            selectinload(Aluno.matriculas).joinedload(Matricula.etapa),
+            selectinload(Aluno.matriculas)
+            .joinedload(Matricula.requerimento)
+            .joinedload(RequerimentoMatricula.saude),
+            selectinload(Aluno.matriculas)
+            .joinedload(Matricula.ficha_socioeconomica)
+            .selectinload(FichaSocioeconomica.familiares),
+            selectinload(Aluno.matriculas).joinedload(Matricula.termo_imagem),
+            selectinload(Aluno.matriculas)
+            .joinedload(Matricula.termo_saida)
+            .selectinload(TermoSaida.pessoas_autorizadas),
+            selectinload(Aluno.matriculas).joinedload(Matricula.termo_compromisso),
+        )
+    )
+    alunos = list(db.scalars(consulta).unique().all())
+    return alunos, total

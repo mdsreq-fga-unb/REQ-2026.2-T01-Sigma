@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     # nem aceito pela API: vem sempre daqui.
     local_termo_saida: str = "Águas Lindas de Goiás"
 
+    # Armazenamento local de documentos digitais (UC05)
+    upload_dir: str = "uploads"
+    max_upload_size_mb: int = 10
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

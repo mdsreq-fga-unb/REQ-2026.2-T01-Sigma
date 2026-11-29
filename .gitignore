@@ -44,3 +44,4 @@ AGENTS.md
 *.pem
 .DS_Store
 Thumbs.db
+uploads/

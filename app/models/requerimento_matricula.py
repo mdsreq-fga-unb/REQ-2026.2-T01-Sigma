@@ -7,7 +7,6 @@ from .mixins import TimestampMixin
 
 if TYPE_CHECKING:
     from .matricula import Matricula
-    from .documento import Documento
     from .saude import Saude
 
 
@@ -34,5 +33,4 @@ class RequerimentoMatricula(TimestampMixin, Base):
     id_matricula: Mapped[int] = mapped_column(ForeignKey("Matricula.id"), unique=True)
 
     matricula: Mapped["Matricula"] = relationship(back_populates="requerimento")
-    documentos: Mapped[list["Documento"]] = relationship(back_populates="rm")
     saude: Mapped["Saude | None"] = relationship(back_populates="rm", uselist=False)

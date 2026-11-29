@@ -6,7 +6,8 @@ Respostas: `AlunoCardCreateResponse` (201) e `AlunoVisaoGeralResponse` (200).
 from collections.abc import Mapping
 from datetime import date, datetime
 from enum import Enum
-from typing import Any, Self
+from operator import gt
+from typing import Any, Self, Literal
 
 from pydantic import (
     BaseModel,
@@ -223,10 +224,15 @@ class AlunoCardCreate(BaseModel):
             levantar_erros(type(self).__name__, erros)
         return self
 
+class AlocacaoAlunoTurma(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id_turma : int = Field(gt=0)
+    transferir:bool = False
 
 # ---------------------------------------------------------------------------
 # Respostas
 # ---------------------------------------------------------------------------
+
 
 
 class TurmaResumoCard(BaseModel):
@@ -234,7 +240,6 @@ class TurmaResumoCard(BaseModel):
     nome: str
     turno: str | None = None
     status: str
-
 
 class FichaStatusItem(BaseModel):
     completa: bool
@@ -302,3 +307,17 @@ class AlunoVisaoGeralResponse(BaseModel):
     resumo: ResumoCardResponse
     documentos: DocumentosChecklistResponse
     ultima_edicao: UltimaEdicaoResponse | None = None
+
+class AlunoBuscaItem(BaseModel):
+    id_aluno: int
+    nome: str
+    data_nasc: date
+    turma: TurmaResumoCard | None = None
+    etapa: EtapaResumo | None = None
+    status: Literal["ATIVO", "PENDENTE", "INATIVO"]
+
+class AlunosBuscaResponse(BaseModel):
+    itens: list[AlunoBuscaItem]
+    total: int
+    pagina: int
+    tamanho: int
