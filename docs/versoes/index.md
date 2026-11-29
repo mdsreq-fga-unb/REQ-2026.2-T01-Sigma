@@ -2,6 +2,48 @@
 
 Esta página centraliza o acesso às versões anteriores dos documentos do projeto SIGMA, permitindo acompanhar a evolução e o amadurecimento dos artefatos ao longo das unidades e iterações sem poluir a barra de navegação principal.
 
+## Versão 3.4 — Alinhamento de diagramas, protótipos e fluxos às decisões vigentes (29/11/2026)
+
+Snapshots anteriores ao alinhamento (Issue #118: Representação — alinhar diagramas, protótipos e fluxos às decisões vigentes):
+
+- [4. Estratégias de Engenharia de Software (v3.3)](v3_3/4_estrategias.md)
+- [Casos de Uso – índice](v3_3/casos-uso.md)
+- [UC01](v3_3/uc01.md), [UC02](v3_3/uc02.md), [UC04](v3_3/uc04.md), [UC05](v3_3/uc05.md), [UC06](v3_3/uc06.md), [UC07](v3_3/uc07.md) e [UC08](v3_3/uc08.md)
+- Diagramas de atividades em PDF de 16/11/2026, substituídos pelos diagramas das páginas: [UC01](v3_3/Diagrama_Atividades_UC01.pdf), [UC02](v3_3/Diagrama_Atividades_UC02.pdf) e [UC06](v3_3/Diagrama_Atividades_UC06.pdf)
+
+### Registro de alterações da versão 3.4
+
+| # | O que mudou | Por que mudou | Onde mudou |
+|---|---|---|---|
+| 1 | Novo diagrama de casos de uso (UML) com os sete casos de uso do MVP, os atores Secretária e Administrador (generalização) e a indicação dos fluxos Pós-MVP de UC04 e UC06 | Pedido da issue: diagrama com todos os casos de uso do MVP | [Casos de Uso](../doc-visao/casos-uso/index.md#diagrama-de-casos-de-uso-do-mvp); `assets/diagramas/casos-uso-mvp.svg` |
+| 2 | UC01: valor do timeout do login registrado (10 segundos, conforme a implementação; era 2 segundos até 25/11) no FA02, no FE03, na tabela de conceitos e no diagrama; DoR atualizado | O diagrama e o fluxo só podiam ser fechados após a definição do timeout, que continuava "não definido" | [UC01](../doc-visao/casos-uso/uc01.md) |
+| 3 | UC02: diagrama de atividades declarado como recorte (tabela de fluxos cobertos) e novo diagrama de inativação e reativação (FA02, FA03, FE05, FE06) | O diagrama cobria só o cadastro e podia ser lido como representação completa | [UC02, 6.1](../doc-visao/casos-uso/uc02.md#61-diagrama-de-atividades) |
+| 4 | UC06: recorte do diagrama declarado (FA03, FA04 e FE05 fora); legendas das Figuras 1, 3 e 4 corrigidas (RF20 e RF19 são Pós-MVP; o modal de nova turma representa o RF24) | Indicar o escopo que cada representação cobre | [UC06](../doc-visao/casos-uso/uc06.md) |
+| 5 | UC04: RF23 substituído pela RN15 no texto alternativo da Figura 12 e na cadeia do DOR03; aviso sobre a situação "Ativo" das Figuras 2, 4 e 10 (o sistema usa "Pendente", RN03) e sobre as figuras Pós-MVP | As legendas ainda citavam um requisito consolidado na RN15, e o protótipo contradiz a RN03 | [UC04, seção 9](../doc-visao/casos-uso/uc04.md#9-prototipo) |
+| 6 | UC02, UC05 e UC08: legendas e avisos sobre diferenças entre o protótipo e as decisões vigentes (regra de senha, arquivo anterior na substituição, situação "Pendente") | Representações devem acompanhar as declarações vigentes | [Protótipos e validação](../doc-visao/casos-uso/index.md#prototipos-e-validacao) |
+| 7 | Nova seção "Protótipos e validação" relacionando as reuniões de 30/10 e 04/11 ao que foi apresentado e aos ajustes; complemento na ata de 04/11; DOR05 de UC01, UC02 e UC04 a UC08 passou a citar a ata e a dizer que ela não lista as telas | Distinguir a existência do protótipo do seu uso para validar o entendimento; os DoR atribuíam a validação "às secretárias" e listavam telas que a ata não registra | [Casos de Uso](../doc-visao/casos-uso/index.md#prototipos-e-validacao); [ata de 04/11](../reunioes/ata1.md) |
+| 8 | Títulos de duas abas das atas corrigidos: 30/10 ("Alinhamento técnico e início do desenvolvimento") e 12/10 ("Ensaio da apresentação da Unidade 2", antes rotulada 11/11) | Os títulos chamavam de "validação do protótipo" reuniões internas, uma delas com data errada | [Atas](../reunioes/ata1.md) |
+| 9 | Pendências da 4.5: resolvidos o timeout e o nome do estado anterior à ativação; incluídas a atualização dos protótipos e a transcrição das telas de 04/11 | Manter a 4.5 coerente com as páginas alteradas | [4.5, Pendências](../doc-visao/4_estrategias.md#pendencias-identificadas) |
+
+## Versão 3.3 — Conciliação do acompanhamento das iterações (29/11/2026)
+
+Snapshots anteriores à conciliação (Issue #113: Processo de ESW — conciliar o acompanhamento das iterações e suas evidências):
+
+- [4. Estratégias de Engenharia de Software (v3.2)](v3_2/4_estrategias.md)
+- [6. Cronograma e Entregas (v3.2)](v3_2/6_cronograma.md)
+
+### Registro de alterações da versão 3.3
+
+| # | O que mudou | Por que mudou | Onde mudou |
+|---|---|---|---|
+| 1 | O cronograma passou a ser a referência dos ciclos (numeração, período, escopo e situação); a 4.5 passou a registrar só resultados, evidências, avaliação e decisões, com a mesma numeração | A 4.5 usava a numeração do plano por Características de Produto de 10/10 e o cronograma a numeração por caso de uso de 16/11, com escopos diferentes para as Iterações 4, 5 e 6 | [4.5](../doc-visao/4_estrategias.md#45-acompanhamento-das-iteracoes); [6. Cronograma](../doc-visao/6_cronograma.md) |
+| 2 | Nova seção Replanejamentos no cronograma, com as mudanças de plano de 10/10, 30/10, 16/11 e 29/11 e a correspondência entre cada Característica de Produto e a iteração em que foi realizada | Tornar consultável o que foi planejado, realizado e replanejado | [6. Cronograma, Replanejamentos](../doc-visao/6_cronograma.md#replanejamentos) |
+| 3 | Situação das Iterações 3, 4, 5, 8 e 9 corrigida no cronograma; "Concluída" trocada por "Escopo entregue" no nível da iteração | Iteração 3 citava validação de protótipos em 04/11, fora do período; Iteração 4 constava como concluída sem nenhum commit no período; Iteração 5 tinha o escopo reescrito a partir do realizado e a ata de 30/10 registra outra meta; Iterações 8 e 9 estavam desatualizadas; o DoD reserva "concluída" à conclusão técnica | [6. Cronograma](../doc-visao/6_cronograma.md) |
+| 4 | 4.5 reescrita por iteração (1 a 9), com PRs, testes, revisões, atas, decisões e "sem registro" onde não há evidência | Relacionar cada ciclo à avaliação interna, aos resultados e às decisões de continuidade | [4.5.1](../doc-visao/4_estrategias.md#451-resultados-por-iteracao) |
+| 5 | Novas subseções 4.5.2 (situação de cada caso de uso do MVP, separando backend, frontend, integração e validação) e 4.5.3 (registros e lacunas de cada etapa do ciclo) | Um PR, uma tabela ou uma tela isolados não comprovam uma capacidade de ponta a ponta | [4.5.2](../doc-visao/4_estrategias.md#452-situacao-de-cada-caso-de-uso-do-mvp-29112026); [4.5.3](../doc-visao/4_estrategias.md#453-registro-das-etapas-do-ciclo) |
+| 6 | Pendências atualizadas: resolvidas as das issues #103, #109, #110, #138 e #141; incluídas as divergências de contrato entre frontend e backend, os testes integrados e a homologação | Refletir o estado da `developer` em 29/11 | [4.5, Pendências](../doc-visao/4_estrategias.md#pendencias-identificadas) |
+| 7 | Restaurada na 4.4 a redação "Contribui para impedir acessos não autorizados" | A alteração da versão 3.2 se perdeu na resolução de um conflito de merge em 28/11 | [4.4](../doc-visao/4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos) |
+
 ## Versão 3.0 — Correções da revisão do DoD e do acompanhamento das iterações (27/11/2026)
 
 Snapshots anteriores às correções (Issue #122: uso de "concluída" no acompanhamento das iterações):
