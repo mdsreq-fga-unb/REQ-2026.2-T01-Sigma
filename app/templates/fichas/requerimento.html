@@ -87,7 +87,8 @@
     <div class="caixa-titulo">DADOS PESSOAIS DO ALUNO</div>
 
     <div class="l">
-      <span class="r">Ano de escolaridade:</span><span class="v f2">{{ matricula.ano_escolaridade }}{% if matricula.turma %} – {{ matricula.turma }}{% endif %}</span>
+      <span class="r">Ano de escolaridade:</span><span class="v f2">{{ matricula.ano_escolaridade }}</span>
+      <span class="r">Turma:</span><span class="v">{{ matricula.turma }}</span>
       <span class="r">Ano letivo:</span><span class="v">{{ ano_letivo }}</span>
       <span class="r">Data da matrícula:</span><span class="v">{{ matricula.data_matricula|data }}</span>
     </div>
@@ -97,7 +98,6 @@
     </div>
     <div class="l">
       <span class="r">Nº do NIS:</span><span class="v">{{ pessoais.nis|nis }}</span>
-      <span class="r">ID:</span><span class="v f2"></span>
       <span class="r">Data de nasc.:</span><span class="v">{{ pessoais.data_nascimento|data }}</span>
     </div>
     <div class="l">
