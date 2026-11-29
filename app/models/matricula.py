@@ -8,6 +8,7 @@ from .mixins import TimestampMixin
 
 if TYPE_CHECKING:
     from .aluno import Aluno
+    from .documento import Documento
     from .etapa import Etapa
     from .requerimento_matricula import RequerimentoMatricula
     from .ficha_socioeco import FichaSocioeconomica
@@ -33,3 +34,4 @@ class Matricula(TimestampMixin, Base):
     termo_saida: Mapped["TermoSaida | None"] = relationship(back_populates="matricula", uselist=False)
     termo_imagem: Mapped["TermoImagem | None"] = relationship(back_populates="matricula", uselist=False)
     termo_compromisso: Mapped["TermoCompromisso | None"] = relationship(back_populates="matricula", uselist=False)
+    documentos: Mapped[list["Documento"]] = relationship(back_populates="matricula")
