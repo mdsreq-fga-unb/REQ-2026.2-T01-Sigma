@@ -23,7 +23,6 @@ from app.schemas.historico import (
 logger = logging.getLogger(__name__)
 
 # Tipos de operação de cada ficha (filtro `ficha`) e o nome usado quando a operação não tem itens.
-# "documentos" ainda não grava histórico: o filtro é aceito e volta vazio.
 FICHAS: dict[FichaHistorico, tuple[str, tuple[Tipo, ...]]] = {
     FichaHistorico.CARD: ("Card do aluno", (Tipo.MATRICULA, Tipo.INATIVACAO)),
     FichaHistorico.REQUERIMENTO: (
@@ -36,7 +35,7 @@ FICHAS: dict[FichaHistorico, tuple[str, tuple[Tipo, ...]]] = {
         "Termo de autorização de saída do aluno", (Tipo.PREENCHIMENTO_TERMO_SAIDA, Tipo.EDICAO_TERMO_SAIDA)),
     FichaHistorico.TERMO_COMPROMISSO: (
         "Termo de compromisso escolar", (Tipo.PREENCHIMENTO_TERMO_COMPROMISSO, Tipo.EDICAO_TERMO_COMPROMISSO)),
-    FichaHistorico.DOCUMENTOS: ("Documentos", ()),
+    FichaHistorico.DOCUMENTOS: ("Documentos", (Tipo.ANEXACAO_DOCUMENTO, Tipo.SUBSTITUICAO_DOCUMENTO)),
 }
 NOME_DA_FICHA_POR_TIPO = {tipo: nome for nome, tipos in FICHAS.values() for tipo in tipos}
 DIAS_DO_PERIODO = {

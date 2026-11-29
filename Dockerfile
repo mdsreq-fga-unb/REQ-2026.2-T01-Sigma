@@ -33,6 +33,7 @@ COPY alembic ./alembic
 COPY app ./app
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod 0555 /usr/local/bin/docker-entrypoint.sh \
+    && mkdir -p /app/uploads \
     && chown -R app:app /app
 
 EXPOSE 8000

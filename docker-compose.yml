@@ -29,6 +29,9 @@ services:
       ADMIN_NAME: ${ADMIN_NAME:-Administrador do Sistema}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Configure ADMIN_EMAIL in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configure ADMIN_PASSWORD in .env}
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - documentos_data:/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -52,3 +55,4 @@ services:
 
 volumes:
   postgres_data:
+  documentos_data:
