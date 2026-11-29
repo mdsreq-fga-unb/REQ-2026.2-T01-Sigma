@@ -1,12 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from typing import Annotated
 from sqlalchemy.exc import SQLAlchemyError
 from app.core.database import get_db
 from app.core.exceptions import EmailJaCadastradoError
-from app.core.exceptions import ErroNegocio
-from app.schemas.schema_usuario import UsuarioCreate, UsuarioResponse, UsuarioListResponse, RedefinirSenhaRequest
-from app.services.service_usuario import _get_utc_now, criar_usuario, redefinir_senha as redefinir_senha_service
+from app.schemas.schema_usuario import RedefinirSenhaRequest, UsuarioCreate, UsuarioResponse, UsuarioListResponse
+from app.services.service_usuario import _get_utc_now, alterar_propria_senha, criar_usuario
 from app.repository import repository_usuario
 from app.core.deps import get_admin_atual, get_current_user
 from app.models.ops import Operacao, Tipo
@@ -88,21 +87,12 @@ def listar_usuarios(
         503: {"description": "Falha de conexão com o banco de dados. A senha não foi alterada."},
     },
 )
-def redefinir_senha(
+def redefinir_propria_senha(
     dados: RedefinirSenhaRequest,
     db: Annotated[Session, Depends(get_db)],
     usuario: Annotated[Usuario, Depends(get_current_user)],
 ):
-    try:
-        redefinir_senha_service(db, usuario, dados.senha_atual, dados.nova_senha)
-    except ErroNegocio:
-        raise
-    except SQLAlchemyError:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Falha de conexão com o banco de dados",
-        )
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    alterar_propria_senha(db, usuario, dados)
 
 
 def _alterar_status_usuario(

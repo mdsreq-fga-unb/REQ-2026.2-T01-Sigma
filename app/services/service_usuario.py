@@ -3,8 +3,13 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.models.user import Usuario
 from app.models.ops import Operacao, Tipo
 from app.repository import repository_usuario
-from app.schemas.schema_usuario import UsuarioCreate
-from app.core.exceptions import EmailJaCadastradoError, SenhaAtualIncorretaError
+from app.schemas.schema_usuario import RedefinirSenhaRequest, UsuarioCreate
+from app.core.exceptions import (
+    EmailJaCadastradoError,
+    FalhaAoSalvarError,
+    NovaSenhaIgualAtualError,
+    SenhaAtualIncorretaError,
+)
 from app.core.security import get_password_hash, verify_password
 from datetime import datetime,timedelta,timezone
 
@@ -45,26 +50,26 @@ def criar_usuario(db:Session,dados:UsuarioCreate, admin:Usuario) -> Usuario:
     return usuario
 
 
-def redefinir_senha(db: Session, usuario: Usuario, senha_atual: str, nova_senha: str) -> None:
-    """RF09 / UC02: troca a senha do próprio usuário autenticado.
+def alterar_propria_senha(db: Session, usuario: Usuario, dados: RedefinirSenhaRequest) -> None:
+    """Troca a senha do usuário logado (issue #136). A senha atual confirma quem está pedindo.
 
-    Confere a senha atual (401 se não conferir) e grava o novo hash junto com a operação de
-    auditoria, na mesma transação.
+    Grava só o novo hash e registra a operação na auditoria, sem nenhuma senha na descrição.
     """
-    if not verify_password(senha_atual, usuario.senha_hash):
+    if not verify_password(dados.senha_atual, usuario.senha_hash):
         raise SenhaAtualIncorretaError()
+    if verify_password(dados.nova_senha, usuario.senha_hash):
+        raise NovaSenhaIgualAtualError()
 
-    usuario.senha_hash = get_password_hash(nova_senha)
+    usuario.senha_hash = get_password_hash(dados.nova_senha)
     db.add(Operacao(
         id_user=usuario.id,
         id_aluno=None,
-        descricao=f"Redefinição de senha do usuário id={usuario.id}",
-        tipo=Tipo.REDEFINICAO_SENHA,
+        tipo=Tipo.ALTERACAO_SENHA,
         data_op=_get_utc_now(),
+        descricao=f"Alteração da própria senha: ID {usuario.id}, Nome: {usuario.nome}",
     ))
     try:
         db.commit()
-    except SQLAlchemyError:
+    except SQLAlchemyError as exc:
         db.rollback()
-        raise
-    db.refresh(usuario)
+        raise FalhaAoSalvarError() from exc

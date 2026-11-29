@@ -298,14 +298,6 @@ class AlunoVisaoGeralResponse(BaseModel):
     id_matricula: int
     nome: str
     data_nasc: date
-    # Dados pessoais do cadastro (o requerimento preenche os demais documentos civis).
-    sexo: str | None = None
-    nis: str | None = None
-    cpf: str | None = None
-    naturalidade: str | None = None
-    uf: str | None = None
-    nacionalidade: str | None = None
-    raca: str | None = None
     status: str
     etapa: EtapaResumo | None = None
     turma: TurmaResumoCard | None = None
@@ -315,6 +307,21 @@ class AlunoVisaoGeralResponse(BaseModel):
     resumo: ResumoCardResponse
     documentos: DocumentosChecklistResponse
     ultima_edicao: UltimaEdicaoResponse | None = None
+
+class StatusCardAluno(str, Enum):
+    """Status do card na lista de alunos (RN03): o filtro usa os mesmos valores dos itens."""
+
+    ATIVO = "ATIVO"
+    PENDENTE = "PENDENTE"
+    INATIVO = "INATIVO"
+
+    @classmethod
+    def _missing_(cls, valor):
+        # Aceita minúsculas ("ativo", "inativo"), formato anterior do filtro.
+        if isinstance(valor, str):
+            return cls.__members__.get(valor.strip().upper())
+        return None
+
 
 class AlunoBuscaItem(BaseModel):
     id_aluno: int
@@ -327,7 +334,6 @@ class AlunoBuscaItem(BaseModel):
 class AlunosBuscaResponse(BaseModel):
     itens: list[AlunoBuscaItem]
     total: int
-    # Total de cards cadastrados, sem filtros (o `total` acima é o resultado da busca).
-    totalCadastrados: int = 0
+    total_cadastrados: int
     pagina: int
     tamanho: int
