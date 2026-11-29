@@ -25,6 +25,7 @@ from app.schemas.aluno import (
     AlunoBuscaItem,
     AlunoVisaoGeralResponse,
     AlunosBuscaResponse,
+    StatusCardAluno,
     TurmaResumoCard,
 )
 from app.schemas.etapa import EtapaResumo
@@ -126,16 +127,35 @@ def _item_busca(aluno: Aluno) -> AlunoBuscaItem:
 def buscar_alunos(
     db: Session,
     busca: str | None,
-    status: StatusAluno | None,
+    status: StatusCardAluno | None,
     id_turma: int | None,
     pagina: int,
     tamanho: int,
 ) -> AlunosBuscaResponse:
-    """Busca paginada de alunos por nome (RF21), com filtros opcionais de status e turma."""
-    alunos, total = repository_aluno.listar_alunos(db, busca, status, id_turma, pagina, tamanho)
+    """Lista paginada de alunos (UC08 / RF21), com busca por nome e filtros de status e turma.
+
+    O filtro de status usa o status do card (RN03), o mesmo dos itens. INATIVO vem direto do
+    banco. ATIVO e PENDENTE dependem das fichas e da turma, então são calculados para os alunos
+    não inativos que combinam com os outros filtros, e a página é montada depois.
+    """
+    try:
+        total_cadastrados = repository_aluno.contar_alunos(db)
+        if status in (StatusCardAluno.ATIVO, StatusCardAluno.PENDENTE):
+            candidatos, _ = repository_aluno.listar_alunos(db, busca, StatusAluno.ATIVO, id_turma)
+            filtrados = [item for item in map(_item_busca, candidatos) if item.status == status.value]
+            inicio = (pagina - 1) * tamanho
+            itens, total = filtrados[inicio : inicio + tamanho], len(filtrados)
+        else:
+            status_registro = StatusAluno.INATIVO if status == StatusCardAluno.INATIVO else None
+            alunos, total = repository_aluno.listar_alunos(db, busca, status_registro, id_turma, pagina, tamanho)
+            itens = [_item_busca(aluno) for aluno in alunos]
+    except SQLAlchemyError as exc:
+        logger.error("Falha ao listar alunos: %s", type(exc).__name__)
+        raise ServidorIndisponivelError() from exc
     return AlunosBuscaResponse(
-        itens=[_item_busca(aluno) for aluno in alunos],
+        itens=itens,
         total=total,
+        total_cadastrados=total_cadastrados,
         pagina=pagina,
         tamanho=tamanho,
     )

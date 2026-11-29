@@ -297,7 +297,7 @@ def test_busca_sem_resultado_retorna_200_com_lista_vazia(client, db_session, tes
     resposta = client.get("/alunos", params={"busca": "zzzz"}, headers=headers)
 
     assert resposta.status_code == 200
-    assert resposta.json() == {"itens": [], "total": 0, "pagina": 1, "tamanho": 20}
+    assert resposta.json() == {"itens": [], "total": 0, "total_cadastrados": 1, "pagina": 1, "tamanho": 20}
 
 
 def test_busca_por_nome_parcial_ignora_maiusculas(client, db_session, test_user):
