@@ -95,6 +95,16 @@ def _parse_tipo_documento(valor: str) -> TipoDocumento:
         ]) from exc
 
 
+# Os leitores de PDF aceitam o cabeçalho "%PDF-" em qualquer ponto dos primeiros 1024 bytes.
+# Alguns sistemas que emitem documentos põem bytes antes dele (ex.: BOM ou quebra de linha).
+_JANELA_CABECALHO_PDF = 1024
+
+
+def _eh_pdf(conteudo: bytes) -> bool:
+    """RN05: confere o conteúdo, não a extensão nem o tipo informado pelo navegador."""
+    return b"%PDF-" in conteudo[:_JANELA_CABECALHO_PDF]
+
+
 async def _ler_e_validar_pdf(arquivo: UploadFile) -> tuple[bytes, str]:
     limite_bytes = settings.max_upload_size_mb * 1024 * 1024
     conteudo = await arquivo.read(limite_bytes + 1)
@@ -102,7 +112,7 @@ async def _ler_e_validar_pdf(arquivo: UploadFile) -> tuple[bytes, str]:
         raise ArquivoMuitoGrandeError(
             f"O arquivo excede o limite máximo de {settings.max_upload_size_mb} MB."
         )
-    if not conteudo.startswith(b"%PDF-"):
+    if not _eh_pdf(conteudo):
         raise FormatoArquivoInvalidoError()
     return conteudo, _sanitizar_nome_arquivo(arquivo.filename)
 
