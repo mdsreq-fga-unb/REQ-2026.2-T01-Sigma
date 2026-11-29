@@ -2,6 +2,25 @@
 
 Esta página centraliza o acesso às versões anteriores dos documentos do projeto SIGMA, permitindo acompanhar a evolução e o amadurecimento dos artefatos ao longo das unidades e iterações sem poluir a barra de navegação principal.
 
+## Versão 3.3 — Conciliação do acompanhamento das iterações (29/11/2026)
+
+Snapshots anteriores à conciliação (Issue #113: Processo de ESW — conciliar o acompanhamento das iterações e suas evidências):
+
+- [4. Estratégias de Engenharia de Software (v3.2)](v3_2/4_estrategias.md)
+- [6. Cronograma e Entregas (v3.2)](v3_2/6_cronograma.md)
+
+### Registro de alterações da versão 3.3
+
+| # | O que mudou | Por que mudou | Onde mudou |
+|---|---|---|---|
+| 1 | O cronograma passou a ser a referência dos ciclos (numeração, período, escopo e situação); a 4.5 passou a registrar só resultados, evidências, avaliação e decisões, com a mesma numeração | A 4.5 usava a numeração do plano por Características de Produto de 10/10 e o cronograma a numeração por caso de uso de 16/11, com escopos diferentes para as Iterações 4, 5 e 6 | [4.5](../doc-visao/4_estrategias.md#45-acompanhamento-das-iteracoes); [6. Cronograma](../doc-visao/6_cronograma.md) |
+| 2 | Nova seção Replanejamentos no cronograma, com as mudanças de plano de 10/10, 30/10, 16/11 e 29/11 e a correspondência entre cada Característica de Produto e a iteração em que foi realizada | Tornar consultável o que foi planejado, realizado e replanejado | [6. Cronograma, Replanejamentos](../doc-visao/6_cronograma.md#replanejamentos) |
+| 3 | Situação das Iterações 3, 4, 5, 8 e 9 corrigida no cronograma; "Concluída" trocada por "Escopo entregue" no nível da iteração | Iteração 3 citava validação de protótipos em 04/11, fora do período; Iteração 4 constava como concluída sem nenhum commit no período; Iteração 5 tinha o escopo reescrito a partir do realizado e a ata de 30/10 registra outra meta; Iterações 8 e 9 estavam desatualizadas; o DoD reserva "concluída" à conclusão técnica | [6. Cronograma](../doc-visao/6_cronograma.md) |
+| 4 | 4.5 reescrita por iteração (1 a 9), com PRs, testes, revisões, atas, decisões e "sem registro" onde não há evidência | Relacionar cada ciclo à avaliação interna, aos resultados e às decisões de continuidade | [4.5.1](../doc-visao/4_estrategias.md#451-resultados-por-iteracao) |
+| 5 | Novas subseções 4.5.2 (situação de cada caso de uso do MVP, separando backend, frontend, integração e validação) e 4.5.3 (registros e lacunas de cada etapa do ciclo) | Um PR, uma tabela ou uma tela isolados não comprovam uma capacidade de ponta a ponta | [4.5.2](../doc-visao/4_estrategias.md#452-situacao-de-cada-caso-de-uso-do-mvp-29112026); [4.5.3](../doc-visao/4_estrategias.md#453-registro-das-etapas-do-ciclo) |
+| 6 | Pendências atualizadas: resolvidas as das issues #103, #109, #110, #138 e #141; incluídas as divergências de contrato entre frontend e backend, os testes integrados e a homologação | Refletir o estado da `developer` em 29/11 | [4.5, Pendências](../doc-visao/4_estrategias.md#pendencias-identificadas) |
+| 7 | Restaurada na 4.4 a redação "Contribui para impedir acessos não autorizados" | A alteração da versão 3.2 se perdeu na resolução de um conflito de merge em 28/11 | [4.4](../doc-visao/4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos) |
+
 ## Versão 3.0 — Correções da revisão do DoD e do acompanhamento das iterações (27/11/2026)
 
 Snapshots anteriores às correções (Issue #122: uso de "concluída" no acompanhamento das iterações):
