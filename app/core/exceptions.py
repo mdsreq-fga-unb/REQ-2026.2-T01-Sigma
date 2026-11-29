@@ -121,6 +121,37 @@ class ArquivoIndisponivelError(ErroNegocio):
     mensagem = "arquivo indisponível no momento, tente novamente"
 
 
+class ErroComCodigo(ErroNegocio):
+    """Erro cujo `detail` leva um código para o frontend: `{"code": ..., "message": ...}`.
+
+    O frontend (`services/api.ts`) usa o código quando ele vem no `detail`, sem depender do
+    status HTTP ou do texto da mensagem.
+    """
+
+    codigo: str = "DADOS_INVALIDOS"
+
+    @property
+    def detalhe(self):
+        return {"code": self.codigo, "message": self.mensagem}
+
+
+class SenhaAtualIncorretaError(ErroComCodigo):
+    """Troca da própria senha: a senha atual não confere.
+
+    Usa 400, e não 401: no frontend, um 401 encerra a sessão e volta para o login.
+    """
+
+    status_code = 400
+    codigo = "CREDENCIAIS_INVALIDAS"
+    mensagem = "Senha atual incorreta."
+
+
+class NovaSenhaIgualAtualError(ErroComCodigo):
+    status_code = 422
+    codigo = "SENHA_IGUAL_ATUAL"
+    mensagem = "A nova senha deve ser diferente da senha atual."
+
+
 async def tratar_erro_negocio(request: Request, exc: ErroNegocio) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detalhe})
 
