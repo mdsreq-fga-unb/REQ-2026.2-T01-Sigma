@@ -75,12 +75,17 @@ def listar_usuarios(
 @router.put(
     "/redefinir-senha",
     status_code=status.HTTP_204_NO_CONTENT,
-    summary="Redefinir a senha do próprio usuário (UC02 / RN20)",
+    summary="Alterar a própria senha (qualquer usuário ativo logado)",
+    description="O usuário informa a senha atual e a nova. A nova segue a RN20 (mínimo de 8 caracteres, "
+    "com letras, números e caracteres especiais) e precisa ser diferente da atual. "
+    "Erros de regra vêm com `detail` no formato `{\"code\", \"message\"}`.",
     responses={
-        204: {"description": "Senha alterada."},
-        401: {"description": "Senha atual incorreta."},
-        422: {"description": "Nova senha fora do padrão (min. 8 caracteres, letras, números e caractere especial)."},
-        503: {"description": "Falha de conexão com o banco de dados."},
+        204: {"description": "Senha alterada. O próximo login já usa a nova senha."},
+        400: {"description": "Senha atual incorreta (`code`: CREDENCIAIS_INVALIDAS)."},
+        401: {"description": "Token ausente, inválido ou expirado."},
+        403: {"description": "Conta inativa."},
+        422: {"description": "Nova senha fora do padrão (RN20) ou igual à atual (`code`: SENHA_IGUAL_ATUAL)."},
+        503: {"description": "Falha de conexão com o banco de dados. A senha não foi alterada."},
     },
 )
 def redefinir_senha(
