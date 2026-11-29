@@ -1,7 +1,7 @@
 Tópico referente às reuniões que aconteceram durante o período da segunda unidade da matéria.
 
 
-=== "18/9/2026 - levantamento de requisitos pt2"
+=== "24/08/2026 - Reunião de levantamento de requisitos"
     # Reunião 1
 
     >24/08/2026 · 19:00–20:30 · Microsoft Teams · Com Cliente
@@ -212,7 +212,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - *Equipe:* *descobrir* o que o professor espera de "mapa" e "itens de trabalho".
     - *Equipe:* *retomar* a reunião depois do almoço, terminar a seção 10 e *gravar* o vídeo de apresentação da entrega.
 
-=== " 30/10/2026 - Reunião de validação do protótipo do sistema "
+=== " 30/10/2026 - Reunião interna: alinhamento técnico e revisão do protótipo "
     # Ata: Alinhamento Técnico e Início do Desenvolvimento (Ciclo 5)
 
     **Tema:** definição de tecnologias (exportação PDF, ORM), modelagem de dados inicial, perfis de acesso e fluxo de desenvolvimento (branches/PRs) para o início da codificação do backend e frontend.
@@ -280,7 +280,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Gabriel:** agendar reunião com a cliente para validação da prototipação e dos casos de uso.
 
 
-=== "04/11/2026 - Reunião de validação do protótipo do sistema"
+=== "04/11/2026 - Reunião de validação do protótipo (telas) com a cliente"
     # Ata: Alinhamento para Início do Desenvolvimento Backend
 
     **Tema:** alinhamento interno sobre prototipação concluída e início do desenvolvimento do backend.  
@@ -334,7 +334,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Equipe:** entregar o produto funcional até o dia 10.
     - **Equipe:** comunicar dúvidas de desenvolvimento no WhatsApp ou no grupo.
 
-=== "11/11/2026 - Reunião de validação do protótipo do sistema"
+=== "12/10/2026 - Ensaio da apresentação da Unidade 2 (gravação)"
 
     # Ata: Ensaio/Apresentação da Unidade 2 — Requisitos, DoR/DoD, Backlog e Casos de Uso
 
