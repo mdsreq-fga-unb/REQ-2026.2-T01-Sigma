@@ -28,6 +28,13 @@ def existe_aluno_com_nis(db: Session, nis: str) -> bool:
     return db.scalar(select(exists().where(Aluno.nis == nis))) or False
 
 
+def buscar_aluno(db: Session, id_aluno: int) -> Aluno | None:
+    """Aluno simples (para inativar/reativar o card)."""
+    if not id_possivel(id_aluno):
+        return None
+    return db.get(Aluno, id_aluno)
+
+
 def buscar_etapa_por_id(db: Session, id_etapa: int) -> Etapa | None:
     if not id_possivel(id_etapa):
         return None
@@ -124,17 +131,35 @@ def buscar_turma_para_alocacao(db: Session, id_turma: int) -> Turma | None:
     return db.scalars(consulta).first()
 
 
+def _tem_unaccent(db: Session) -> bool:
+    """PostgreSQL tem `unaccent` (criado pela migration); o SQLite dos testes não."""
+    try:
+        return db.get_bind().dialect.name == "postgresql"
+    except Exception:  # pragma: no cover - sessão sem bind
+        return False
+
+
 def _condicoes_busca_alunos(
     busca: str | None,
     status: StatusAluno | None,
     id_turma: int | None,
+    usa_unaccent: bool = True,
 ) -> list:
     condicoes = []
     termo = (busca or "").strip()
     if termo:
         # Escapa os curingas do LIKE: "%" e "_" digitados pelo usuário são texto comum.
         escapado = termo.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        condicoes.append(Aluno.nome.ilike(f"%{escapado}%", escape="\\"))
+        # RF21: a busca de alunos ignora maiúsculas, minúsculas e acentos. Comparar nome x termo
+        # normalizados (`unaccent`) em vez de usar `unaccent` no padrão do LIKE mantém o escape
+        # de "%" e "_" funcionando.
+        if usa_unaccent:
+            condicoes.append(
+                func.unaccent(func.lower(Aluno.nome)).like(func.unaccent(f"%{escapado}%"), escape="\\")
+            )
+        else:
+            # Banco sem `unaccent` (SQLite dos testes): ao menos ignora maiúsculas/minúsculas.
+            condicoes.append(Aluno.nome.ilike(f"%{escapado}%", escape="\\"))
     if status is not None:
         condicoes.append(Aluno.status == status)
     if id_turma is not None:
@@ -155,7 +180,7 @@ def listar_alunos(
     Carrega o necessário para montar o status do card de cada item. Não valida `pagina` nem
     `tamanho`: isso é da rota.
     """
-    condicoes = _condicoes_busca_alunos(busca, status, id_turma)
+    condicoes = _condicoes_busca_alunos(busca, status, id_turma, usa_unaccent=_tem_unaccent(db))
 
     total = db.scalar(select(func.count(Aluno.id)).where(*condicoes)) or 0
 
@@ -183,3 +208,8 @@ def listar_alunos(
     )
     alunos = list(db.scalars(consulta).unique().all())
     return alunos, total
+
+
+def contar_alunos(db: Session) -> int:
+    """Quantidade total de cards, sem filtros (subtotal exibido no cabeçalho da lista)."""
+    return db.scalar(select(func.count(Aluno.id))) or 0

@@ -11,6 +11,7 @@ from app.core.exceptions import (
     EtapaNaoEncontradaError,
     FalhaAoSalvarError,
     ServidorIndisponivelError,
+    StatusAlunoInvalidoError,
 )
 from app.models.aluno import Aluno, Raca, StatusAluno
 from app.models.documento import TipoDocumento
@@ -39,6 +40,12 @@ from app.schemas.requerimento import ROTULOS_DOCUMENTO, ROTULOS_RACA, ROTULOS_SE
 from app.services import service_historico, service_status_matricula, service_termo_imagem
 
 logger = logging.getLogger(__name__)
+
+# Rótulos da linha "Status" do histórico ao inativar/reativar o card.
+ROTULO_STATUS_ALUNO: dict[StatusAluno, str] = {
+    StatusAluno.ATIVO: "Ativo",
+    StatusAluno.INATIVO: "Inativo",
+}
 
 MENSAGEM_CPF_ALUNO_DUPLICADO = "Já existe um aluno cadastrado com este CPF."
 MENSAGEM_NIS_ALUNO_DUPLICADO = "Já existe um aluno cadastrado com este NIS."
@@ -121,6 +128,13 @@ def _montar_visao_geral(
         id_matricula=matricula.id,
         nome=aluno.nome,
         data_nasc=aluno.data_nasc,
+        sexo=aluno.sexo.name if aluno.sexo is not None else None,
+        nis=aluno.nis,
+        cpf=aluno.cpf,
+        naturalidade=aluno.naturalidade,
+        uf=aluno.uf,
+        nacionalidade=aluno.nacionalidade,
+        raca=aluno.raca.name if aluno.raca is not None else None,
         status=status_card,
         etapa=etapa_resumo,
         turma=turma_resumo,
@@ -303,3 +317,66 @@ def obter_visao_geral_aluno(db: Session, id_aluno: int) -> AlunoVisaoGeralRespon
     except SQLAlchemyError as exc:
         logger.error("Falha ao consultar visão geral do aluno: %s", type(exc).__name__)
         raise ServidorIndisponivelError() from exc
+
+
+def _alterar_status_aluno(
+    db: Session,
+    id_aluno: int,
+    usuario: Usuario,
+    inativar: bool,
+) -> AlunoVisaoGeralResponse:
+    """FA02 / FA03 do UC04: inativa ou reativa o card (RF11, RF12).
+
+    Os dados nunca são apagados: só o `Aluno.status` mudança, e a operação entra no histórico
+    do card (RF17) como linha "Status".
+    """
+    try:
+        aluno = repository_aluno.buscar_aluno(db, id_aluno)
+        if aluno is None:
+            raise AlunoNaoEncontradoError()
+
+        antes = aluno.status
+        depois = StatusAluno.INATIVO if inativar else StatusAluno.ATIVO
+        if antes == depois:
+            situacao = "inativo" if inativar else "ativo"
+            raise StatusAlunoInvalidoError(f"Este card já está {situacao}.")
+
+        aluno.status = depois
+
+        alteracoes = [
+            {
+                "ficha": "Card do aluno",
+                "campo": "Status",
+                "valor_anterior": ROTULO_STATUS_ALUNO[antes],
+                "valor_novo": ROTULO_STATUS_ALUNO[depois],
+                "sensivel": False,
+            }
+        ]
+        service_historico.registrar(
+            db,
+            usuario,
+            aluno.id,
+            Tipo.INATIVACAO_ALUNO if inativar else Tipo.REATIVACAO_ALUNO,
+            f"Card do aluno {'inativado' if inativar else 'reativado'} pelo usuário.",
+            alteracoes,
+        )
+        db.commit()
+    except (AlunoNaoEncontradoError, StatusAlunoInvalidoError):
+        db.rollback()
+        raise
+    except SQLAlchemyError as exc:
+        db.rollback()
+        logger.error("Falha ao alterar o status do aluno: %s", type(exc).__name__)
+        raise FalhaAoSalvarError() from exc
+
+    return obter_visao_geral_aluno(db, id_aluno)
+
+
+def inativar_card_aluno(db: Session, id_aluno: int, usuario: Usuario) -> AlunoVisaoGeralResponse:
+    """RF11 / FA02: inativa o card do aluno."""
+    return _alterar_status_aluno(db, id_aluno, usuario, inativar=True)
+
+
+def reativar_card_aluno(db: Session, id_aluno: int, usuario: Usuario) -> AlunoVisaoGeralResponse:
+    """RF12 / FA03: reativa o card do aluno."""
+    return _alterar_status_aluno(db, id_aluno, usuario, inativar=False)

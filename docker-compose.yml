@@ -32,6 +32,8 @@ services:
       UPLOAD_DIR: /app/uploads
     volumes:
       - documentos_data:/app/uploads
+    ports:
+      - "8001:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -46,6 +48,8 @@ services:
     environment:
       HOSTNAME: 0.0.0.0
       PORT: 3000
+      # Necessário no runtime: o rewrite de next.config.ts é lido no `next start`.
+      BACKEND_URL: http://backend:8000
       SIGMA_API_MOCK: "false"
     ports:
       - "3000:3000"

@@ -145,3 +145,47 @@ def alocar_aluno_turma(
     _usuario: UsuarioAtual,
 ):
     return service_alocacao.alocar_turma(db, id_aluno, dados.id_turma, dados.transferir)
+
+
+@router.patch(
+    "/{id_aluno}/inativar",
+    response_model=AlunoVisaoGeralResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Inativar o card do aluno (FA02 / RF11)",
+    description="Os dados não são apagados. O card passa a ser somente consulta (RN10).",
+    responses={
+        200: {"description": "Visão geral do card, já com status INATIVO."},
+        **_RESPOSTAS_AUTENTICACAO,
+        404: {"description": "Aluno não encontrado."},
+        409: {"description": "O card já está inativo."},
+        503: {"description": "Falha de conexão com o banco de dados. Nada foi alterado."},
+    },
+)
+def inativar_aluno(
+    id_aluno: int,
+    db: SessaoBanco,
+    usuario: UsuarioAtual,
+):
+    return service_aluno.inativar_card_aluno(db, id_aluno, usuario)
+
+
+@router.patch(
+    "/{id_aluno}/reativar",
+    response_model=AlunoVisaoGeralResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Reativar o card do aluno (FA03 / RF12)",
+    description="O card volta a ficar editável; o status é recalculado pelas fichas e pela turma.",
+    responses={
+        200: {"description": "Visão geral do card, já com o status recalculado."},
+        **_RESPOSTAS_AUTENTICACAO,
+        404: {"description": "Aluno não encontrado."},
+        409: {"description": "O card já está ativo."},
+        503: {"description": "Falha de conexão com o banco de dados. Nada foi alterado."},
+    },
+)
+def reativar_aluno(
+    id_aluno: int,
+    db: SessaoBanco,
+    usuario: UsuarioAtual,
+):
+    return service_aluno.reativar_card_aluno(db, id_aluno, usuario)

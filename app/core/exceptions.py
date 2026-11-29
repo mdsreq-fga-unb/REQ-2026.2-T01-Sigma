@@ -30,6 +30,26 @@ class ErroNegocio(Exception):
         return self.mensagem
 
 
+class ErroNegocioWithCode(ErroNegocio):
+    """Erro de negócio com código estável para a interface.
+
+    O `detail` continua uma string legível (como nos outros erros); o código vai em `code` para
+    o frontend distinguir exceções que compartilham o mesmo status HTTP – ex.: 409 de "matrícula
+    inativa" (MATRICULA_INATIVA) e de "já está inativo" (STATUS_INVALIDO).
+    """
+
+    codigo: str = "DADOS_INVALIDOS"
+
+    def __init__(self, mensagem: str | None = None, codigo: str | None = None):
+        if codigo is not None:
+            self.codigo = codigo
+        super().__init__(mensagem)
+
+    @property
+    def detalhe(self):
+        return {"code": self.codigo, "message": self.mensagem}
+
+
 class MatriculaNaoEncontradaError(ErroNegocio):
     status_code = 404
     mensagem = "Matrícula não encontrada."
@@ -50,6 +70,14 @@ class MatriculaInativaError(ErroNegocio):
 
     status_code = 409
     mensagem = "Matrícula inativa não pode ser editada."
+
+
+class StatusAlunoInvalidoError(ErroNegocioWithCode):
+    """O card já está no status pedido (inativar um card inativo ou reativar um ativo)."""
+
+    status_code = 409
+    mensagem = "Este card já está nesse status."
+    codigo = "STATUS_INVALIDO"
 
 
 class DadosInvalidosError(ErroNegocio):
@@ -76,6 +104,21 @@ class DuplicidadeError(ErroNegocio):
 
     status_code = 409
     mensagem = "Já existe um registro com estes dados."
+
+
+def _codigo_duplicidade(mensagem: str) -> str:
+    texto = mensagem.lower()
+    if "cpf" in texto:
+        return "CPF_EM_USO"
+    if "nis" in texto:
+        return "NIS_EM_USO"
+    if "matrícula" in texto or "matricula" in texto:
+        return "MATRICULA_EM_USO"
+    if "arquivo" in texto or "anexad" in texto:
+        return "DOCUMENTO_JA_ANEXADO"
+    if "já está" in texto or "já esta" in texto:
+        return "STATUS_INVALIDO"
+    return "DADOS_INVALIDOS"
 
 
 class FalhaAoSalvarError(ErroNegocio):
@@ -140,3 +183,11 @@ class TurmaDeOutraEtapaError(ErroNegocio):
 class AlunoJaAlocadoError(ErroNegocio):
     status_code = 409
     mensagem = "O campo 'transferir' precisa estar como true para prosseguir com essa ação"
+
+
+class SenhaAtualIncorretaError(ErroNegocioWithCode):
+    """UC02: a senha atual informada não confere com a senha do usuário autenticado."""
+
+    status_code = 401
+    mensagem = "Senha atual incorreta."
+    codigo = "CREDENCIAIS_INVALIDAS"

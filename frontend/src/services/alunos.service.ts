@@ -1,7 +1,11 @@
 import type {
   AlunoCard,
+  AlunoResumo,
   AlunoVisaoGeralResponse,
+  BackendAlunoBuscaItem,
+  BackendAlunosBuscaResponse,
   BackendHistoricoResponse,
+  CorRaca,
   FichaHistorico,
   FiltroAlunos,
   FiltroHistorico,
@@ -10,6 +14,7 @@ import type {
   NovoAlunoPayload,
   PeriodoHistorico,
   SituacaoFicha,
+  Sexo,
   TermoAluno,
   TermoCompromisso,
   TermoSaida,
@@ -146,14 +151,15 @@ export function mapAlunoVisaoGeral(response: AlunoVisaoGeralResponse): AlunoCard
     aluno: {
       nome: response.nome,
       dataNascimento: response.data_nasc,
-      sexo: null,
-      nis: "",
+      // Sexo, NIS, CPF etc. vêm do cadastro (`AlunoVisaoGeralResponse`).
+      sexo: (response.sexo as Sexo | null | undefined) ?? null,
+      nis: response.nis ?? "",
       rg: "",
-      cpf: "",
-      naturalidade: "",
-      uf: "",
-      nacionalidade: "",
-      corRaca: null,
+      cpf: response.cpf ?? "",
+      naturalidade: response.naturalidade ?? "",
+      uf: response.uf ?? "",
+      nacionalidade: response.nacionalidade ?? "",
+      corRaca: (response.raca as CorRaca | null | undefined) ?? null,
     },
     matricula: { anoLetivo: String(response.ano_letivo), dataMatricula: response.data_matricula },
     etapa: response.etapa
@@ -230,16 +236,44 @@ export async function listarAlunos({ busca, status, turmaId, pagina, tamanhoPagi
       tamanhoPagina: tamanhoPagina ?? 20,
     };
   }
-  const { data } = await api.get<ListaAlunos>("/alunos", {
+  const { data } = await api.get<BackendAlunosBuscaResponse>("/alunos", {
     params: {
       busca: busca?.trim() || undefined,
       status: status || undefined,
-      turmaId: turmaId || undefined,
+      // O backend filtra a turma por `id_turma` (query numérica).
+      id_turma: turmaId && /^\d+$/.test(turmaId) ? Number(turmaId) : undefined,
       pagina,
-      tamanhoPagina,
+      tamanho: tamanhoPagina,
     },
   });
-  return data;
+  return {
+    itens: data.itens.map(mapAlunoBusca),
+    total: data.total,
+    totalCadastrados: data.totalCadastrados,
+    pagina: data.pagina,
+    tamanhoPagina: data.tamanho,
+  };
+}
+
+/** Linha da busca do backend (`AlunoBuscaItem`) convertida para o resumo da lista. */
+function mapAlunoBusca(item: BackendAlunoBuscaItem): AlunoResumo {
+  // A busca não devolve a completude das fichas; o status já resume a regra do card (RN03).
+  const situacao: SituacaoFicha = item.status === "ATIVO" ? "PREENCHIDA" : "PENDENTE";
+  return {
+    id: String(item.id_aluno),
+    nome: item.nome,
+    dataNascimento: item.data_nasc,
+    turma: item.turma ? { id: String(item.turma.id), nome: item.turma.nome } : null,
+    etapa: item.etapa ? { id: String(item.etapa.id), nome: item.etapa.nome } : null,
+    status: item.status,
+    fichas: {
+      requerimento: situacao,
+      socioeconomica: situacao,
+      usoImagem: situacao,
+      saida: situacao,
+      compromisso: situacao,
+    },
+  };
 }
 
 export async function obterAluno(id: string): Promise<AlunoCard> {
@@ -377,18 +411,23 @@ export async function listarHistorico(
 
 export async function inativarAluno(id: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A inativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/inativar`);
-  return data;
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/inativar`);
+  return mapAlunoVisaoGeral(data);
 }
 
 export async function reativarAluno(id: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A reativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/reativar`);
-  return data;
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/reativar`);
+  return mapAlunoVisaoGeral(data);
 }
 
 export async function vincularTurma(id: string, turmaId: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "O vínculo do aluno à turma ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/turma`, { turmaId });
-  return data;
+  // O backend exige `transferir: true` para trocar a turma de um aluno já alocado (RF13).
+  const card = await obterAluno(id);
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/turma`, {
+    id_turma: Number(turmaId),
+    transferir: Boolean(card.turma),
+  });
+  return mapAlunoVisaoGeral(data);
 }

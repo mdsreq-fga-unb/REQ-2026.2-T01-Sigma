@@ -49,6 +49,27 @@ class UsuarioAdminCreate(UsuarioCreate):
     is_Admin:bool
 
 
+class RedefinirSenhaRequest(BaseModel):
+    """Corpo de `PUT /usuarios/redefinir-senha` (UC02 / RN20)."""
+
+    senha_atual: str = Field(min_length=1)
+    nova_senha: str = Field(min_length=8)
+
+    @field_validator("nova_senha")
+    @classmethod
+    def nova_senha_ate_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("A senha deve ter no máximo 72 bytes")
+        return v
+
+    @field_validator("nova_senha")
+    @classmethod
+    def nova_senha_fora_do_padrao(cls, v: str) -> str:
+        if not (re.search(r'[A-Za-z]', v) and re.search(r'\d', v) and re.search(r'[^a-zA-Z0-9]', v)):
+            raise ValueError("A senha deve conter no mínimo 8 caracteres, incluindo letras, números e caracteres especiais.")
+        return v
+
+
 class UsuarioListResponse(BaseModel):
     itens: list[UsuarioResponse]
     total: int

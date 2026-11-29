@@ -136,6 +136,7 @@ def buscar_alunos(
     return AlunosBuscaResponse(
         itens=[_item_busca(aluno) for aluno in alunos],
         total=total,
+        totalCadastrados=repository_aluno.contar_alunos(db),
         pagina=pagina,
         tamanho=tamanho,
     )

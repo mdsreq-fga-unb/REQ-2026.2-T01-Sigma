@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 from typing import Annotated
 from sqlalchemy.exc import SQLAlchemyError
 from app.core.database import get_db
 from app.core.exceptions import EmailJaCadastradoError
-from app.schemas.schema_usuario import UsuarioCreate, UsuarioResponse, UsuarioListResponse
-from app.services.service_usuario import _get_utc_now, criar_usuario
+from app.core.exceptions import ErroNegocio
+from app.schemas.schema_usuario import UsuarioCreate, UsuarioResponse, UsuarioListResponse, RedefinirSenhaRequest
+from app.services.service_usuario import _get_utc_now, criar_usuario, redefinir_senha as redefinir_senha_service
 from app.repository import repository_usuario
-from app.core.deps import get_admin_atual
+from app.core.deps import get_admin_atual, get_current_user
 from app.models.ops import Operacao, Tipo
 from app.models.user import Usuario
 
@@ -69,6 +70,34 @@ def listar_usuarios(
         db, offset=(pagina - 1) * tamanho, limite=tamanho
     )
     return {"itens": itens, "total": total, "pagina": pagina, "tamanho": tamanho}
+
+
+@router.put(
+    "/redefinir-senha",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Redefinir a senha do próprio usuário (UC02 / RN20)",
+    responses={
+        204: {"description": "Senha alterada."},
+        401: {"description": "Senha atual incorreta."},
+        422: {"description": "Nova senha fora do padrão (min. 8 caracteres, letras, números e caractere especial)."},
+        503: {"description": "Falha de conexão com o banco de dados."},
+    },
+)
+def redefinir_senha(
+    dados: RedefinirSenhaRequest,
+    db: Annotated[Session, Depends(get_db)],
+    usuario: Annotated[Usuario, Depends(get_current_user)],
+):
+    try:
+        redefinir_senha_service(db, usuario, dados.senha_atual, dados.nova_senha)
+    except ErroNegocio:
+        raise
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Falha de conexão com o banco de dados",
+        )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 def _alterar_status_usuario(

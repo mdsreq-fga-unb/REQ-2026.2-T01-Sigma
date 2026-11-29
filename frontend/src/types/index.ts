@@ -341,6 +341,14 @@ export interface AlunoVisaoGeralResponse {
   id_matricula: number;
   nome: string;
   data_nasc: string;
+  /** Dados pessoais do cadastro (`Sexo`/`Raca` chegam com o nome do enum). */
+  sexo?: string | null;
+  nis?: string | null;
+  cpf?: string | null;
+  naturalidade?: string | null;
+  uf?: string | null;
+  nacionalidade?: string | null;
+  raca?: string | null;
   status: StatusAluno;
   etapa: { id: number; nome: string } | null;
   turma: { id: number; nome: string; turno?: string | null; status: string } | null;
@@ -513,6 +521,25 @@ export interface ListaAlunos {
   totalCadastrados: number; // todos os cards
   pagina: number;
   tamanhoPagina: number;
+}
+
+/** Item de `GET /alunos?busca=` (RF21). */
+export interface BackendAlunoBuscaItem {
+  id_aluno: number;
+  nome: string;
+  data_nasc: string;
+  turma: { id: number; nome: string; turno?: string | null; status: string } | null;
+  etapa: { id: number; nome: string } | null;
+  status: StatusAluno;
+}
+
+/** Resposta de `GET /alunos` (paginada, `tamanho` em vez de `tamanhoPagina`). */
+export interface BackendAlunosBuscaResponse {
+  itens: BackendAlunoBuscaItem[];
+  total: number;
+  totalCadastrados: number;
+  pagina: number;
+  tamanho: number;
 }
 
 // UC04 – Histórico de edições do card (RF17)
