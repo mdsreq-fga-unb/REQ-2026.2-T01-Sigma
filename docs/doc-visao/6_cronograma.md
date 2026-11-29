@@ -33,7 +33,7 @@ Nas iterações em que houver desenvolvimento de funcionalidades, será adotado 
 - **Construção:** implementação do incremento correspondente aos requisitos priorizados para a iteração.
 - **Verificação:** execução de testes funcionais, testes baseados em requisitos, revisão por pares e demais verificações necessárias.
 - **Validação do incremento:** demonstração da funcionalidade aos stakeholders, coleta de feedback e identificação de ajustes.
-- **Organização e atualização:** atualização dos requisitos, Backlog, matriz de rastreabilidade, decisões e demais artefatos afetados pelo resultado da iteração.
+- **Organização e atualização:** atualização dos requisitos, Backlog, matriz de rastreabilidade, decisões e demais artefatos afetados pelo resultado da iteração. Quando uma alteração afetar requisito, regra de negócio, caso de uso, DoR ou planejamento, seus efeitos devem ser propagados por referências claras e atualização pontual dos registros afetados (reavaliação de DoR nos Casos de Uso, [Acompanhamento das Iterações](4_estrategias.md#45-acompanhamento-das-iteracoes) e cronograma), sem duplicar conteúdo integral entre páginas.
 
 ---
 
@@ -47,4 +47,5 @@ Nas iterações em que houver desenvolvimento de funcionalidades, será adotado 
 | [2.2](../versoes/v2_2/6_cronograma.md) | 16/11/2026 | Atualização dos status reais das Iterações 4 a 7 conforme entregas no repositório ([PR #41](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41) a [PR #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71)) e inclusão do histórico de versões (Issue #23). | Pedro Luca | Equipe SIGMA |
 | [2.3](../versoes/v2_3/6_cronograma.md) | 16/11/2026 | Substituição das CPs pelos Casos de Uso (UC01 a UC08) com base nas datas reais de commits/PRs, conversão da Iteração 8 para Construção (`20/11 a 26/11`) e ajuste da Transição na Iteração 9 para entrega final em `01/12/2026`. | Pedro Luca | Equipe SIGMA |
 | [3.0](../versoes/v3/6_cronograma.md) | 26/11/2026 | Correção da revisão da Visão: remoção da "exclusão" de documentos da Iteração 8 (UC05 cobre anexar, substituir e baixar) e esclarecimento do uso de papel no piloto e na transição. | Equipe SIGMA | A definir |
-| **3.1 (Atual)** | 27/11/2026 | Correção da revisão do DoD: a situação das Iterações 5 a 8 deixou de ser apresentada como "Concluída" ou "Planejada" de forma genérica e passou a indicar o escopo entregue e o que falta; legenda da coluna Situação. | Equipe SIGMA | A definir |
+| 3.1 | 27/11/2026 | Correção da revisão do DoD: a situação das Iterações 5 a 8 deixou de ser apresentada como "Concluída" ou "Planejada" de forma genérica e passou a indicar o escopo entregue e o que falta; legenda da coluna Situação. | Equipe SIGMA | A definir |
+| **3.2 (Atual)** | 29/11/2026 | Inclusão da orientação de propagação de mudanças no ciclo de cada iteração entre requisitos, regras, casos de uso, DoR e planejamento (Issue #120). | Equipe SIGMA | A definir |
