@@ -15,6 +15,12 @@ export interface Credenciais {
   senha: string;
 }
 
+export interface RedefinirSenhaPayload {
+  senhaAntiga: string;
+  novaSenha: string;
+  confirmarNovaSenha: string;
+}
+
 export interface NovoUsuarioPayload {
   nome: string;
   email: string;
@@ -335,6 +341,14 @@ export interface AlunoVisaoGeralResponse {
   id_matricula: number;
   nome: string;
   data_nasc: string;
+  /** Dados pessoais do cadastro (`Sexo`/`Raca` chegam com o nome do enum). */
+  sexo?: string | null;
+  nis?: string | null;
+  cpf?: string | null;
+  naturalidade?: string | null;
+  uf?: string | null;
+  nacionalidade?: string | null;
+  raca?: string | null;
   status: StatusAluno;
   etapa: { id: number; nome: string } | null;
   turma: { id: number; nome: string; turno?: string | null; status: string } | null;
@@ -509,6 +523,25 @@ export interface ListaAlunos {
   tamanhoPagina: number;
 }
 
+/** Item de `GET /alunos?busca=` (RF21). */
+export interface BackendAlunoBuscaItem {
+  id_aluno: number;
+  nome: string;
+  data_nasc: string;
+  turma: { id: number; nome: string; turno?: string | null; status: string } | null;
+  etapa: { id: number; nome: string } | null;
+  status: StatusAluno;
+}
+
+/** Resposta de `GET /alunos` (paginada, `tamanho` em vez de `tamanhoPagina`). */
+export interface BackendAlunosBuscaResponse {
+  itens: BackendAlunoBuscaItem[];
+  total: number;
+  totalCadastrados: number;
+  pagina: number;
+  tamanho: number;
+}
+
 // UC04 – Histórico de edições do card (RF17)
 
 /** Onde a alteração foi feita: no próprio card ou em uma das fichas/termos. */
@@ -548,13 +581,38 @@ export interface FiltroHistorico {
   tamanhoPagina?: number;
 }
 
+export interface AutorHistorico {
+  id: string;
+  nome: string;
+}
+
 export interface ListaHistorico {
   itens: RegistroHistorico[]; // mais recente primeiro
   total: number; // resultados do filtro
   pagina: number;
   tamanhoPagina: number;
   /** Quem já alterou este aluno (todo o histórico, sem filtros): opções do filtro "Usuário". */
-  usuarios: string[];
+  usuarios: AutorHistorico[];
+}
+
+export interface BackendHistoricoItem {
+  data_hora: string;
+  usuario_id: number;
+  usuario_nome: string;
+  ficha: string;
+  campo: string;
+  valor_anterior: string | null;
+  valor_novo: string | null;
+  sensivel: boolean;
+}
+
+export interface BackendHistoricoResponse {
+  items: BackendHistoricoItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  usuarios: { id: number; nome: string }[];
 }
 
 // UC06 / UC08 – Estrutura escolar (turmas e etapas)

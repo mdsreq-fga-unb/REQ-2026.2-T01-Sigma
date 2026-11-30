@@ -122,15 +122,23 @@ function paraApiError(error: AxiosError<CorpoErro>): ApiError {
     if (d.code) return { status, code: d.code, message: d.message, detail };
   }
 
+  // Código estável enviado pelo backend nos erros de negócio novos: `{ detail: { code, message } }`.
+  // (O formato clássico do FastAPI, com `detail` string, continua tratado abaixo.)
+  const codigoDetalhe =
+    detail && typeof detail === "object" && !Array.isArray(detail)
+      ? ((detail as { code?: ApiErrorCode }).code as ApiErrorCode | undefined)
+      : undefined;
+
   // FastAPI padrÃ£o: `detail` Ã© uma string (ou lista de erros de validaÃ§Ã£o no 422).
   const detailString = typeof detail === "string" ? detail : undefined;
   const ehLogin = (config?.url ?? "").includes("/auth/login");
 
-  if (status === 401) return { status, code: ehLogin ? "CREDENCIAIS_INVALIDAS" : "NAO_AUTENTICADO", message: detailString };
+  if (status === 401) return { status, code: codigoDetalhe ?? (ehLogin ? "CREDENCIAIS_INVALIDAS" : "NAO_AUTENTICADO"), message: detailString };
   if (status === 423) return { status, code: "CONTA_BLOQUEADA", message: detailString };
   if (status === 403) return { status, code: ehLogin ? "CONTA_INATIVA" : "SEM_PERMISSAO", message: detailString };
   if (status === 404) return { status, code: "NAO_ENCONTRADO", message: detailString ?? "Registro nÃ£o encontrado." };
   if (status === 409) {
+    if (codigoDetalhe) return { status, code: codigoDetalhe, message: detailString, detail };
     if (/e-?mail/i.test(detailString ?? "")) return { status, code: "EMAIL_EM_USO", message: detailString };
     if (/nis/i.test(detailString ?? "")) return { status, code: "NIS_EM_USO", message: detailString };
     if (/cpf/i.test(detailString ?? "")) return { status, code: "CPF_EM_USO", message: detailString };
@@ -142,7 +150,7 @@ function paraApiError(error: AxiosError<CorpoErro>): ApiError {
     const info = extrair422(detail ?? data);
     return {
       status,
-      code: detalheTexto.includes("senha") ? "SENHA_FORA_PADRAO" : "DADOS_INVALIDOS",
+      code: codigoDetalhe ?? (detalheTexto.includes("senha") ? "SENHA_FORA_PADRAO" : "DADOS_INVALIDOS"),
       message: info.message || detailString,
       campos: info.campos,
       detail,

@@ -73,7 +73,12 @@ export function focarPrimeiroErroApi(form: HTMLFormElement | null, erro: unknown
     ? (erro as { campos?: Record<string, string> }).campos
     : undefined;
   const nome = erros ? Object.keys(erros)[0] : undefined;
-  const campo = nome ? camposComNome.find((item) => item.getAttribute("name") === nome) : undefined;
+  const campo = nome
+    ? camposComNome.find((item) => {
+        const attr = item.getAttribute("name");
+        return attr === nome || attr?.endsWith(`.${nome}`);
+      })
+    : undefined;
   if (campo) {
     campo.focus();
     campo.scrollIntoView?.({ block: "center" });

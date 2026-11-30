@@ -28,7 +28,11 @@ export async function listarTurmas(filtro?: FiltroEstrutura): Promise<Turma[]> {
 }
 
 export async function criarTurma(payload: NovaTurmaPayload): Promise<Turma> {
-  const { data } = await api.post<TurmaBackend>("/turmas", payload);
+  const { data } = await api.post<TurmaBackend>("/turmas", {
+    nome: payload.nome,
+    // TurmaCreate aceita `etapaId` (alias de `id_etapa`), sempre numérico.
+    etapaId: Number(payload.etapaId),
+  });
   return normalizarTurma(data);
 }
 

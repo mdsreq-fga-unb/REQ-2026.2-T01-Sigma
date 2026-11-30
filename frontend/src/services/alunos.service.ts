@@ -1,12 +1,20 @@
 import type {
   AlunoCard,
+  AlunoResumo,
   AlunoVisaoGeralResponse,
+  BackendAlunoBuscaItem,
+  BackendAlunosBuscaResponse,
+  BackendHistoricoResponse,
+  CorRaca,
+  FichaHistorico,
   FiltroAlunos,
   FiltroHistorico,
   ListaAlunos,
   ListaHistorico,
   NovoAlunoPayload,
+  PeriodoHistorico,
   SituacaoFicha,
+  Sexo,
   TermoAluno,
   TermoCompromisso,
   TermoSaida,
@@ -84,7 +92,7 @@ export function mapTermoImagemBackParaFront(
 export function mapTermoSaidaFrontParaBack(termo: TermoSaida) {
   return {
     responsavel: { nome: termo.nomeResponsavel },
-    periodo: termo.periodo || undefined,
+    periodo: termo.periodo?.trim() || null,
     saida: {
       forma_saida: termo.formaSaida,
       descricao_outros: termo.formaSaida === "OUTROS" ? (termo.descricaoOutros ?? "") : undefined,
@@ -143,14 +151,15 @@ export function mapAlunoVisaoGeral(response: AlunoVisaoGeralResponse): AlunoCard
     aluno: {
       nome: response.nome,
       dataNascimento: response.data_nasc,
-      sexo: null,
-      nis: "",
+      // Sexo, NIS, CPF etc. vêm do cadastro (`AlunoVisaoGeralResponse`).
+      sexo: (response.sexo as Sexo | null | undefined) ?? null,
+      nis: response.nis ?? "",
       rg: "",
-      cpf: "",
-      naturalidade: "",
-      uf: "",
-      nacionalidade: "",
-      corRaca: null,
+      cpf: response.cpf ?? "",
+      naturalidade: response.naturalidade ?? "",
+      uf: response.uf ?? "",
+      nacionalidade: response.nacionalidade ?? "",
+      corRaca: (response.raca as CorRaca | null | undefined) ?? null,
     },
     matricula: { anoLetivo: String(response.ano_letivo), dataMatricula: response.data_matricula },
     etapa: response.etapa
@@ -227,16 +236,44 @@ export async function listarAlunos({ busca, status, turmaId, pagina, tamanhoPagi
       tamanhoPagina: tamanhoPagina ?? 20,
     };
   }
-  const { data } = await api.get<ListaAlunos>("/alunos", {
+  const { data } = await api.get<BackendAlunosBuscaResponse>("/alunos", {
     params: {
       busca: busca?.trim() || undefined,
       status: status || undefined,
-      turmaId: turmaId || undefined,
+      // O backend filtra a turma por `id_turma` (query numérica).
+      id_turma: turmaId && /^\d+$/.test(turmaId) ? Number(turmaId) : undefined,
       pagina,
-      tamanhoPagina,
+      tamanho: tamanhoPagina,
     },
   });
-  return data;
+  return {
+    itens: data.itens.map(mapAlunoBusca),
+    total: data.total,
+    totalCadastrados: data.totalCadastrados,
+    pagina: data.pagina,
+    tamanhoPagina: data.tamanho,
+  };
+}
+
+/** Linha da busca do backend (`AlunoBuscaItem`) convertida para o resumo da lista. */
+function mapAlunoBusca(item: BackendAlunoBuscaItem): AlunoResumo {
+  // A busca não devolve a completude das fichas; o status já resume a regra do card (RN03).
+  const situacao: SituacaoFicha = item.status === "ATIVO" ? "PREENCHIDA" : "PENDENTE";
+  return {
+    id: String(item.id_aluno),
+    nome: item.nome,
+    dataNascimento: item.data_nasc,
+    turma: item.turma ? { id: String(item.turma.id), nome: item.turma.nome } : null,
+    etapa: item.etapa ? { id: String(item.etapa.id), nome: item.etapa.nome } : null,
+    status: item.status,
+    fichas: {
+      requerimento: situacao,
+      socioeconomica: situacao,
+      usoImagem: situacao,
+      saida: situacao,
+      compromisso: situacao,
+    },
+  };
 }
 
 export async function obterAluno(id: string): Promise<AlunoCard> {
@@ -296,40 +333,101 @@ export async function salvarTermo<T extends TermoAluno>(
   return obterAluno(idAluno);
 }
 
+const FICHA_HISTORICO_BACKEND: Record<FichaHistorico, string> = {
+  CARD: "card",
+  REQUERIMENTO: "requerimento",
+  SOCIOECONOMICA: "socioeconomica",
+  USO_IMAGEM: "termo_imagem",
+  SAIDA: "termo_saida",
+  COMPROMISSO: "termo_compromisso",
+  DOCUMENTOS: "documentos",
+};
+
+const FICHA_HISTORICO_DO_BACKEND: Record<string, FichaHistorico> = {
+  "Card do aluno": "CARD",
+  "Requerimento de matrícula": "REQUERIMENTO",
+  "Ficha socioeconômica": "SOCIOECONOMICA",
+  "Termo de autorização de uso de imagem": "USO_IMAGEM",
+  "Termo de autorização de saída do aluno": "SAIDA",
+  "Termo de compromisso escolar": "COMPROMISSO",
+  Documentos: "DOCUMENTOS",
+};
+
+const PERIODO_HISTORICO_BACKEND: Record<PeriodoHistorico, string> = {
+  "7_DIAS": "7d",
+  "30_DIAS": "30d",
+  "90_DIAS": "90d",
+  TODO: "todos",
+};
+
 /**
- * UC04 / RF17 – `GET /alunos/{id}/historico?ficha=&usuario=&periodo=&pagina=&tamanhoPagina=`.
+ * UC04 / RF17 – `GET /alunos/{id}/historico`.
  * Somente leitura. Campos sensíveis chegam sem valores (`sensivel: true`).
  */
 export async function listarHistorico(
   id: string,
   { ficha, usuario, periodo, pagina, tamanhoPagina }: FiltroHistorico = {},
 ): Promise<ListaHistorico> {
-  const { data } = await api.get<ListaHistorico>(`/alunos/${encodeURIComponent(id)}/historico`, {
+  if (usandoApiMock) {
+    const { data } = await api.get<ListaHistorico>(`/alunos/${encodeURIComponent(id)}/historico`, {
+      params: {
+        ficha: ficha || undefined,
+        usuario: usuario || undefined,
+        periodo: periodo || undefined,
+        pagina,
+        tamanhoPagina,
+      },
+    });
+    return data;
+  }
+
+  const { data } = await api.get<BackendHistoricoResponse>(`/alunos/${encodeURIComponent(id)}/historico`, {
     params: {
-      ficha: ficha || undefined,
-      usuario: usuario || undefined,
-      periodo: periodo || undefined,
-      pagina,
-      tamanhoPagina,
+      ficha: ficha ? FICHA_HISTORICO_BACKEND[ficha] : undefined,
+      usuario_id: usuario && /^\d+$/.test(usuario) ? Number(usuario) : undefined,
+      periodo: periodo ? PERIODO_HISTORICO_BACKEND[periodo] : undefined,
+      page: pagina,
+      page_size: tamanhoPagina,
     },
   });
-  return data;
+
+  return {
+    itens: data.items.map((item, idx) => ({
+      id: `${item.data_hora}-${item.usuario_id}-${idx}`,
+      dataHora: item.data_hora,
+      usuario: item.usuario_nome,
+      ficha: FICHA_HISTORICO_DO_BACKEND[item.ficha] ?? (item.ficha as FichaHistorico),
+      campo: item.campo,
+      valorAnterior: item.valor_anterior,
+      valorNovo: item.valor_novo,
+      sensivel: item.sensivel,
+    })),
+    total: data.total,
+    pagina: data.page,
+    tamanhoPagina: data.page_size,
+    usuarios: data.usuarios.map((u) => ({ id: String(u.id), nome: u.nome })),
+  };
 }
 
 export async function inativarAluno(id: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A inativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/inativar`);
-  return data;
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/inativar`);
+  return mapAlunoVisaoGeral(data);
 }
 
 export async function reativarAluno(id: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A reativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/reativar`);
-  return data;
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/reativar`);
+  return mapAlunoVisaoGeral(data);
 }
 
 export async function vincularTurma(id: string, turmaId: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "O vínculo do aluno à turma ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoCard>(`/alunos/${encodeURIComponent(id)}/turma`, { turmaId });
-  return data;
+  // O backend exige `transferir: true` para trocar a turma de um aluno já alocado (RF13).
+  const card = await obterAluno(id);
+  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/turma`, {
+    id_turma: Number(turmaId),
+    transferir: Boolean(card.turma),
+  });
+  return mapAlunoVisaoGeral(data);
 }

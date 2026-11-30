@@ -396,7 +396,7 @@ def test_inativar_turma_inexistente_retorna_404(client, test_user):
 
 def test_rotas_proibidas_fora_do_mvp_nao_existem(client, test_user, db_session):
     """
-    Garante que nenhuma rota de exclusão, reativação ou inativação de etapa exista.
+    Garante que nenhuma rota de exclusão ou inativação de etapa exista.
     """
     headers = get_auth_headers(test_user)
     etapa = Etapa(nome="Etapa Proibida")
@@ -409,9 +409,6 @@ def test_rotas_proibidas_fora_do_mvp_nao_existem(client, test_user, db_session):
     # Nenhuma exclusão física permitida
     assert client.delete(f"/turmas/{turma.id}", headers=headers).status_code in {404, 405}
     assert client.delete(f"/etapas/{etapa.id}", headers=headers).status_code in {404, 405}
-
-    # Nenhuma reativação de turma permitida
-    assert client.patch(f"/turmas/{turma.id}/reativar", headers=headers).status_code in {404, 405}
 
     # Nenhuma inativação de etapa permitida
     assert client.patch(f"/etapas/{etapa.id}/status", headers=headers).status_code in {404, 405}

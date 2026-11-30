@@ -306,13 +306,14 @@ export function FichaSocioeconomica() {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setConfirmarSalvar(true);
+    if (card.status !== "INATIVO") setConfirmarSalvar(true);
   }
 
   if (carregando) return <p aria-live="polite">Carregando ficha socioeconômica...</p>;
   if (erro && !form) return <Alert>{erro}</Alert>;
   if (!form || !dados) return <Alert>Não foi possível carregar a ficha socioeconômica.</Alert>;
 
+  const somenteLeitura = card.status === "INATIVO";
   const dp = dados.dados_pessoais;
   const mostraCedido = form.moradia.situacao === "CEDIDO";
   const mostraValorMoradia = form.moradia.situacao === "ALUGADO" || form.moradia.situacao === "FINANCIADO";
@@ -322,6 +323,11 @@ export function FichaSocioeconomica() {
       <h2 className={shared.secaoTitulo}>Ficha socioeconômica</h2>
 
       {erro && <Alert>{erro}</Alert>}
+      {somenteLeitura && (
+        <Alert variant="warning">A matrícula está inativa. A ficha socioeconômica está disponível somente para consulta.</Alert>
+      )}
+
+      <fieldset disabled={somenteLeitura} className={shared.secoes}>
 
       <section className={shared.secao} aria-label="Dados pessoais do aluno">
         <h3 className={shared.secaoSubtitulo}>Dados pessoais (somente leitura)</h3>
@@ -407,6 +413,7 @@ export function FichaSocioeconomica() {
           <TextField label="Data da declaração" name="declaracao.data" type="date" value={form.declaracao.data} onChange={(e) => setCampo("declaracao", { ...form.declaracao, data: e.target.value })} required />
         </div>
       </section>
+      </fieldset>
 
       <div className={shared.acoesForm}>
         <Button type="button" variant="secondary" onClick={() => router.push(`/alunos/${encodeURIComponent(card.id)}`)}>
@@ -415,9 +422,11 @@ export function FichaSocioeconomica() {
         <Button type="button" variant="secondary" onClick={exportarPdf} disabled={exportando}>
           {exportando ? "Exportando..." : "Baixar PDF"}
         </Button>
-        <Button type="submit" disabled={salvando}>
-          {salvando ? "Salvando..." : "Salvar ficha"}
-        </Button>
+        {!somenteLeitura && (
+          <Button type="submit" disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar ficha"}
+          </Button>
+        )}
       </div>
 
       {confirmarSalvar && (
