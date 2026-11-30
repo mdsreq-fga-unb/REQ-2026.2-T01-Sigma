@@ -1235,7 +1235,30 @@
 <li>O sistema identifica o conflito de estado, interrompe a operação e informa que a conta já se encontra no status desejado.</li>
 </ol>
 <h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
-<p>O diagrama a seguir representa o fluxo principal (FP01), o fluxo alternativo de cancelamento (FA01) e os fluxos de exceção do cadastro (FE01 a FE04) deste caso de uso. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
+<p>Os diagramas a seguir representam o caso de uso em duas partes. Cada diagrama é um <strong>recorte</strong> e não representa sozinho o caso de uso completo; juntos, cobrem todos os fluxos das seções 4 a 6:</p>
+<table>
+<thead>
+<tr>
+<th>Diagrama</th>
+<th>Fluxos representados</th>
+<th>Fluxos que não aparecem nele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cadastrar novo usuário</td>
+<td>FP01, FA01 (cancelar o cadastro) e FE01 a FE04 (exceções do cadastro)</td>
+<td>FA02, FA03, FE05 e FE06, que estão no diagrama 2</td>
+</tr>
+<tr>
+<td>2. Inativar e reativar usuário</td>
+<td>FA02, FA03, FE05 e FE06</td>
+<td>FP01, FA01 e FE01 a FE04, que estão no diagrama 1</td>
+</tr>
+</tbody>
+</table>
+<p>Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
+<p><strong>Diagrama 1 – FP01 - Cadastrar Novo Usuário (FA01, FE01 a FE04)</strong></p>
 <pre class="mermaid-caminho"><code>flowchart TD
     inicio(( )) --&gt; a1["Acessar o gerenciamento de usuários (RNF02)"]
     a1 --&gt; a2["Selecionar 'Novo Usuário'"]
@@ -1261,6 +1284,33 @@
     class a1,a2,a3 cls_cp
     class s1,s2,s3 cls_uc
     class fa01,fe01,fe02,fe03,fe04 cls_pos</code></pre>
+<p><strong>Diagrama 2 – FA02 e FA03 - Inativar e Reativar Usuário (FE05 e FE06)</strong></p>
+<pre class="mermaid-caminho"><code>flowchart TD
+    inicio(( )) --&gt; a1["Acessar a listagem de usuários (RNF02)"]
+    a1 --&gt; dop{"Inativar ou&lt;br/&gt;reativar?"}
+    dop -- inativar --&gt; a2["Acionar 'Inativar' em uma&lt;br/&gt;conta com status ativo"]
+    a2 --&gt; s1["Exibir modal de confirmação&lt;br/&gt;da inativação (RN15)"]
+    s1 --&gt; a3["Confirmar a inativação"]
+    a3 --&gt; d1{"É a própria conta&lt;br/&gt;do Administrador?"}
+    d1 -- não --&gt; d2{"A conta ainda&lt;br/&gt;está ativa?"}
+    d2 -- sim --&gt; s2["Alterar o status para inativo sem excluir&lt;br/&gt;o registro (RN21), registrar na auditoria&lt;br/&gt;e bloquear novos acessos (RN18)"]
+    dop -- reativar --&gt; a4["Acionar 'Reativar' em uma&lt;br/&gt;conta com status inativo"]
+    a4 --&gt; s3["Exibir modal de confirmação&lt;br/&gt;da reativação (RN15)"]
+    s3 --&gt; a5["Confirmar a reativação"]
+    a5 --&gt; d3{"A conta ainda&lt;br/&gt;está inativa?"}
+    d3 -- sim --&gt; s4["Alterar o status para ativo, registrar&lt;br/&gt;na auditoria e restabelecer o login (RN18, RN21)"]
+    s2 --&gt; s5["Atualizar a listagem com o novo&lt;br/&gt;status e exibir mensagem de sucesso"]
+    s4 --&gt; s5
+    s5 --&gt; fim((( )))
+    d1 -- sim --&gt; fe05["FE05 - Bloquear: não é possível&lt;br/&gt;inativar a própria conta"]
+    d2 -- não --&gt; fe06a["FE06 - Interromper: a conta&lt;br/&gt;já está inativa"]
+    d3 -- não --&gt; fe06b["FE06 - Interromper: a conta&lt;br/&gt;já está ativa"]
+
+    classDef ponto fill:#1a202c,stroke:#94a3b8
+    class inicio,fim ponto
+    class a1,a2,a3,a4,a5 cls_cp
+    class s1,s2,s3,s4,s5 cls_uc
+    class fe05,fe06a,fe06b cls_pos</code></pre>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
 <thead>
@@ -1326,7 +1376,7 @@
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc02-usuarios-lista.png" target="_blank"><img alt="Protótipo UC02 – Tela de usuários do sistema (RF05)" loading="lazy" src="../../../assets/prototipos/uc02-usuarios-lista.png" /></a>
 <br />
@@ -1335,30 +1385,31 @@
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc02-modal-novo-usuario.png" target="_blank"><img alt="Protótipo UC02 – Modal de cadastro de novo usuário (RF05)" loading="lazy" src="../../../assets/prototipos/uc02-modal-novo-usuario.png" /></a>
 <br />
-<figcaption>Figura 2 – Modal de cadastro de novo usuário (RF05)</figcaption>
+<figcaption>Figura 2 – Modal de cadastro de novo usuário (RF05). O texto de ajuda da senha cita só letras e números; a regra vigente (RN20), já aplicada no sistema, exige também caracteres especiais.</figcaption>
 </figure>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc02-modal-inativar-usuario.png" target="_blank"><img alt="Protótipo UC02 – Modal de inativação de usuário" loading="lazy" src="../../../assets/prototipos/uc02-modal-inativar-usuario.png" /></a>
 <br />
-<figcaption>Figura 3 – Modal de inativação de usuário</figcaption>
+<figcaption>Figura 3 – Modal de inativação de usuário (FA02, RN15)</figcaption>
 </figure>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc02-modal-reativar-usuario.png" target="_blank"><img alt="Protótipo UC02 – Modal de reativação de usuário" loading="lazy" src="../../../assets/prototipos/uc02-modal-reativar-usuario.png" /></a>
 <br />
-<figcaption>Figura 4 – Modal de reativação de usuário</figcaption>
+<figcaption>Figura 4 – Modal de reativação de usuário (FA03, RN15)</figcaption>
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
-<h3 id="identificacao-e-delimitacao-da-avaliacao">Identificação e delimitação da avaliação</h3>
+<h3 id="identificacao-e-delimitacao-da-avaliacao-registro-historico-e-reavaliacao">Identificação e delimitação da avaliação (Registro histórico e reavaliação)</h3>
 <ul>
 <li><strong>Caso de Uso:</strong> UC02 — Gerenciar Usuários Administrativos</li>
-<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
-<li><strong>Iteração planejada:</strong> Iteração 4 - Construção (20/10 a 29/10)</li>
+<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração; atualizada com <code>FA02</code>/<code>FA03</code>/<code>FE05</code>/<code>FE06</code> e pré-condição de Administrador em 29/11/2026)</li>
+<li><strong>Iteração planejada / executada:</strong> Planejada inicialmente para a Iteração 4 - Construção (20/10 a 29/10); conforme o <a href="../../6_cronograma/">Cronograma</a> e o <a href="../../4_estrategias/#45-acompanhamento-das-iteracoes">Acompanhamento das Iterações</a>, o frontend inicial (telas com mocks) foi entregue na <strong>Iteração 5</strong> (30/10 a 05/11) e o backend e a integração na <strong>Iteração 6</strong> (06/11 a 12/11).</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 19/10/2026 (pré-Iteração 4, após validação do MVP em 06/10/2026 e montagem dos UCs em 11/10/2026; protótipos revalidados em 04/11/2026)</li>
+<li><strong>Data da avaliação histórica:</strong> 19/10/2026 (pré-Iteração 4, após validação do MVP em 06/10/2026 e consolidação dos UCs em 11/10/2026)</li>
+<li><strong>Data das reavaliações:</strong> 05/11/2026 (pré-Iteração 6, após decisões técnicas de 30/10 e análise da prototipação em 04/11/2026) e 29/11/2026 (detalhamento de <code>FA02</code>, <code>FA03</code>, <code>FE05</code>, <code>FE06</code> e pré-condição de Administrador)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
-<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Cadastrar Novo Usuário - RF05), FA01 (Cancelar Cadastro), FE01, FE02, FE03 e FE04</li>
-<li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Operações de inativação e reativação de conta (ilustradas nos protótipos da Seção 9, porém ainda sem fluxos textuais e regras detalhadas) ficaram fora desta iteração até refinamento completo da especificação.</li>
+<li><strong>Fluxos selecionados na avaliação inicial:</strong> FP01 (Cadastrar Novo Usuário - RF05), FA01 (Cancelar Cadastro), FE01, FE02, FE03 e FE04</li>
+<li><strong>Fluxos excluídos na avaliação inicial e justificativa:</strong> Operações de inativação e reativação de conta (ilustradas nos protótipos da Seção 9, porém ainda sem fluxos textuais e regras detalhadas à época) ficaram fora da seleção inicial até refinamento completo da especificação.</li>
 <li><strong>Objetivo(s) específico(s) e característica(s) do produto (OE/CP):</strong> OE.3 - Segurança / CP4 - Controle de Acesso</li>
 <li><strong>Requisitos funcionais relacionados:</strong> RF05</li>
 <li><strong>Requisitos não funcionais relacionados:</strong> RNF01, RNF02</li>
@@ -1371,7 +1422,7 @@
 <tr>
 <th>ID</th>
 <th>Critério de verificação</th>
-<th>Situação</th>
+<th>Situação (estado atual)</th>
 <th>Evidência / referência</th>
 <th>Observações e pendências</th>
 </tr>
@@ -1381,15 +1432,15 @@
 <td>DOR01</td>
 <td>O Caso de Uso está formalmente descrito, com atores, objetivo, pré-condições, pós-condições e fluxos principais, alternativos e de exceção aplicáveis claros e sem ambiguidades?</td>
 <td>☑ Atendido</td>
-<td>Seções 1 a 6 deste arquivo (<code>uc02.md</code>) para <code>FP01</code>, <code>FA01</code> e <code>FE01</code>–<code>FE04</code>.</td>
-<td>Implementado em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>. Fluxos de inativação/reativação ainda precisam ser descritos para iteração futura.</td>
+<td>Seções 1 a 6 deste arquivo (<code>uc02.md</code>) para <code>FP01</code>, <code>FA01</code>–<code>FA03</code> e <code>FE01</code>–<code>FE06</code>.</td>
+<td><strong>Registro histórico (19/10/2026):</strong> apenas <code>FP01</code>, <code>FA01</code> e <code>FE01</code>–<code>FE04</code> estavam descritos na v2.0. Execução posterior na Iteração 6: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>. <strong>Reavaliação (29/11/2026):</strong> fluxos de inativação (<code>FA02</code>, <code>FE05</code>) e reativação (<code>FA03</code>, <code>FE06</code>) detalhados na especificação.</td>
 </tr>
 <tr>
 <td>DOR02</td>
 <td>Os fluxos selecionados para a iteração estão identificados e delimitados, com indicação do que será desenvolvido agora e do que ficará para depois?</td>
 <td>☑ Atendido</td>
-<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a> (Iteração 4).</td>
-<td>Escopo da iteração restrito ao cadastro de usuários (<code>RF05</code>).</td>
+<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a>.</td>
+<td>Na avaliação inicial (19/10), o escopo restringiu-se ao cadastro (<code>RF05</code>), com telas na Iteração 5 e backend na Iteração 6. Na reavaliação atual (29/11), todo o <code>UC02</code> (<code>FP01</code>, <code>FA01</code>–<code>FA03</code>) encontra-se delimitado.</td>
 </tr>
 <tr>
 <td>DOR03</td>
@@ -1402,44 +1453,47 @@
 <td>DOR04</td>
 <td>As regras de negócio necessárias foram compreendidas, registradas e verificadas quanto a contradições ou decisões essenciais em aberto?</td>
 <td>☑ Atendido</td>
-<td>Seção 7 deste arquivo e <a href="../../8_requisitos/">Catálogo Unificado de Requisitos</a>.</td>
-<td>Pendente apenas explicitar o perfil autorizado na pré-condição de gerenciamento (não impeditivo para <code>FP01</code>, tratado com <code>RN18</code>).</td>
+<td>Seção 3 (Pré-condição 1), Seção 7 deste arquivo e <a href="../../8_requisitos/">Catálogo Unificado de Requisitos</a>.</td>
+<td><strong>Registro histórico (19/10/2026):</strong> faltava explicitar o perfil autorizado na pré-condição. <strong>Reavaliação (29/11/2026):</strong> Pré-condição 1 explicita o perfil <strong>Administrador</strong> com status <strong>Ativo</strong> (<code>RN18</code>).</td>
 </tr>
 <tr>
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 a 4 — Figma) e validação com as secretárias em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Telas de cadastro e listagem validadas.</td>
+<td>Seção 9 deste arquivo (Figuras 1 a 4 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (protótipos ainda não concluídos nem validados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> após a análise da prototipação em 04/11, observando que a ata não lista as telas individuais (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>). O campo de perfil ("Administrador: Sim/Não"), pedido em 30/10, aparece na Figura 2.</td>
 </tr>
 <tr>
 <td>DOR06</td>
 <td>As dependências técnicas, riscos, impactos arquiteturais e viabilidade de implementação foram analisados para o escopo selecionado?</td>
 <td>☑ Atendido</td>
-<td>Migrações de usuários (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41">PR #41</a>), backend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>) e integração Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>).</td>
-<td>Viabilidade confirmada e entregue na Iteração 4.</td>
+<td>Decisões arquiteturais registradas na <a href="../../../reunioes/ata1/">ata de 30/10/2026</a> (entidade <code>Usuario</code>, dois perfis de acesso, SQLAlchemy/Alembic).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (ambiente e decisões técnicas ainda não formalizados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> com as decisões de 30/10; viabilidade confirmada posteriormente na Iteração 6 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41">PR #41</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>).</td>
 </tr>
 <tr>
 <td>DOR07</td>
 <td>A representante do projeto validou o entendimento e a adequação do escopo às necessidades e ao contexto de uso da Creche Estação Vida?</td>
 <td>☑ Atendido</td>
 <td><a href="../../../reunioes/ata1/">Ata de Reunião (06/10/2026)</a> e <a href="../../10_backlog/#103-validacao-do-mvp-com-o-stakeholder">MVP</a>.</td>
-<td>Escopo aprovado pela diretora Cirlene Sena.</td>
+<td>Escopo aprovado pela diretora Cirlene Sena em 06/10/2026.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
-<li>O objetivo menciona criar contas e gerenciar o status de acesso, e há protótipos de inativação e reativação; entretanto, os fluxos textuais apresentados descrevem o cadastro e seu cancelamento, mas não detalham inativação ou reativação. Se essas operações entrarem na iteração, documentar seus fluxos, regras e critérios de aceitação antes de aprovar o DoR.</li>
-<li>Verificar se a autorização para cadastrar ou gerenciar usuários está delimitada por perfil. A pré-condição atual exige autenticação, mas não explicita um perfil autorizado específico.</li>
+<li><strong>Registro histórico (19/10/2026):</strong> na avaliação inicial pré-Iteração 4, os protótipos ainda não estavam validados (<code>DOR05</code>), o ambiente e a análise técnica não estavam formalizados (<code>DOR06</code>), os fluxos textuais de inativação e reativação não estavam detalhados e a pré-condição de autorização não explicitava o perfil administrador.</li>
+<li><strong>Reavaliação (05/11/2026 — pré-Iteração 6):</strong> com as decisões técnicas de 30/10 e a análise da prototipação em 04/11, o recorte de cadastro e cancelamento (<code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE04</code>) atingiu prontidão e foi implementado na Iteração 6.</li>
+<li><strong>Estado atual (reavaliado em 29/11/2026):</strong> os fluxos <code>FA02</code> (Inativar Usuário), <code>FA03</code> (Reativar Usuário), <code>FE05</code> e <code>FE06</code> foram incorporados às Seções 5 e 6, e a Pré-condição 1 (Seção 3) passou a exigir explicitamente autenticação com perfil <strong>Administrador</strong> e status <strong>Ativo</strong> (<code>RN18</code>). As pendências anteriores de especificação estão resolvidas.</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
-<li><strong>Resultado:</strong> ☑ Ready (para o escopo selecionado: <code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE04</code>)</li>
-<li><strong>Pendências impeditivas:</strong> Nenhuma para <code>FP01</code> (cadastro de usuários). Para futuras iterações que incluam inativação/reativação, é obrigatório detalhar os respectivos fluxos e atualizar <code>RF05</code>.</li>
-<li><strong>Pendências não impeditivas:</strong> Explicitar o perfil administrador na pré-condição de autorização do <code>UC02</code>.</li>
+<li><strong>Resultado histórico (19/10/2026 — pré-Iteração 4):</strong> ☑ Not Ready (pendências à época: protótipos não validados em <code>DOR05</code>, análise técnica/ambiente em <code>DOR06</code>, além de inativação/reativação e perfil administrador fora do recorte).</li>
+<li><strong>Resultado da reavaliação (05/11/2026 — pré-Iteração 6):</strong> ☑ Ready apenas para <code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE04</code> (cadastro e cancelamento).</li>
+<li><strong>Resultado atual (Reavaliação em 29/11/2026):</strong> ☑ Ready para todo o escopo do <code>UC02</code> (<code>FP01</code>, <code>FA01</code>–<code>FA03</code>, <code>FE01</code>–<code>FE06</code>).</li>
+<li><strong>Pendências impeditivas:</strong> Nenhuma.</li>
+<li><strong>Pendências não impeditivas:</strong> Nenhuma (as pendências anteriores de documentação dos fluxos <code>FA02</code>/<code>FA03</code> e da pré-condição de perfil Administrador foram sanadas).</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Antes da iteração que contemplar inativação/reativação de contas</li>
+<li><strong>Data da reavaliação:</strong> 05/11/2026 e 29/11/2026 (próxima reavaliação apenas em caso de alteração de escopo ou regras de <code>RF05</code>)</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado

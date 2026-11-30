@@ -1247,11 +1247,53 @@
 
 <h1 id="2-solucao-proposta">2. Solução Proposta</h1>
 <h2 id="21-objetivo-geral-do-produto">2.1 Objetivo Geral do Produto</h2>
-<p>O objetivo geral do produto é melhorar o sistema atual de organização e recuperação das informações das fichas, substituindo o processo atualmente realizado de forma manual e predominantemente física através de um sistema digital de gerenciamento de cards de matrícula da Creche Estação Vida, centralizando o cadastro, armazenamento, consulta e atualização de informações.</p>
+<p>O objetivo geral do produto é melhorar o sistema atual de organização e recuperação das informações das fichas, substituindo, de forma gradual e a partir das fichas de 2026, o processo atualmente realizado de forma manual e predominantemente física por um sistema digital de gerenciamento de cards de matrícula da Creche Estação Vida, centralizando o cadastro, armazenamento, consulta e atualização de informações.</p>
 <p>A solução busca facilitar exclusivamente o trabalho da equipe responsável pela secretaria, tornando o acesso e a manutenção dos dados mais rápidos, organizados e seguros. Com isso, espera-se reduzir a dependência de documentos físicos, diminuir os riscos de perda ou deterioração das fichas e melhorar a eficiência dos processos administrativos da instituição, proporcionando uma gestão mais adequada das informações dos alunos.</p>
-<p>A solução atende uma demanda única, exclusiva e interna do secretariado da Creche Estação Vida, ainda que a instituição use de sistemas da prefeitura para prestar contas e cuidar de outras áreas da creche. Portanto, o nosso projeto/produto de software não depende de qualquer tipo de aprovação municipal, tendo em vista que o cliente vai ser a logística interna da creche, onde as principais usuárias seriam a diretora, coodenadora e as secretárias da instituição. Dessa forma, nossa solução apresenta dois tipos de perfil definidos, o perfil de secretariado, o qual permitirá realizar o cadastro, consulta, atualização e organização das informações dos alunos, e o perfil de administrador, que terá acesso às mesmas funcionalidades do secretariado e com a capacidade adicional de cadastrar novas secretárias no sistema.</p>
+<p>A solução atende uma demanda única, exclusiva e interna do secretariado da Creche Estação Vida, ainda que a instituição use de sistemas da prefeitura para prestar contas e cuidar de outras áreas da creche. Portanto, o nosso projeto/produto de software não depende de qualquer tipo de aprovação municipal, tendo em vista que o cliente vai ser a logística interna da creche, onde as principais usuárias seriam a diretora, coodenadora e as secretárias da instituição. Dessa forma, nossa solução apresenta dois tipos de perfil definidos, o perfil de secretariado, o qual permitirá realizar o cadastro, consulta, atualização e organização das informações dos alunos, e o perfil de administrador, que terá acesso às mesmas funcionalidades do secretariado e com a capacidade adicional de gerenciar as contas de acesso da equipe (cadastrar novos usuários e inativar ou reativar contas existentes, conforme o <a href="../casos-uso/uc02/">UC02</a>).</p>
 <p>Os dados armazenados e mantidos pelo nosso sistema serão consumidos exclusivamente pela creche, não tendo vínculo nenhum com a prefeitura, uma vez que a mesma já tem um sistema próprio. Com isso em vista, o vínculo da instituição com a prefeitura não nos limita em nenhum ponto quanto à infraestrutura, uma vez que o sistema funcionará independentemente do sistema da prefeitura.</p>
-<p>Tendo em vista que são dados sensíveis de crianças, a nossa solução pretende ter privacidade de dados e retenção segura. Com isso, o sistema vai manter a privacidade dos dados pessoais restringindo sua visualização apenas a usuários autenticados, apoiando a segurança da informação exigida pela LGPD.</p>
+<p>Tendo em vista que são dados pessoais e sensíveis de crianças (ver <a href="../3_intervencao/">3. Intervenção Social</a>), a solução não depende de uma única medida. A restrição de acesso a usuários autenticados é a primeira barreira, mas, isoladamente, não demonstra que todas as necessidades de privacidade e proteção estejam atendidas. Por isso ela é apresentada como parte de um conjunto de medidas que apoia o atendimento à LGPD:</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>O que está assumido pela equipe</th>
+<th>Referências</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autenticação e perfis de acesso</td>
+<td>Login com e-mail e senha, autenticação JWT, senhas criptografadas com Bcrypt e dois perfis (Administrador e Secretaria); rotas internas bloqueadas sem sessão ativa.</td>
+<td>CP4, <a href="../casos-uso/uc01/">UC01</a>, <a href="../casos-uso/uc02/">UC02</a>, RNF02, <a href="../4_estrategias/#44-decisoes-de-arquitetura-seguranca-e-riscos">4.4</a></td>
+</tr>
+<tr>
+<td>Encerramento de sessão</td>
+<td>Sessão encerrada após 30 minutos de inatividade.</td>
+<td>RN17</td>
+</tr>
+<tr>
+<td>Rastreabilidade das alterações</td>
+<td>Histórico de edições das fichas e confirmação ao salvar.</td>
+<td>CP8, RF17, <a href="../casos-uso/uc04/">UC04</a></td>
+</tr>
+<tr>
+<td>Backup e recuperação</td>
+<td>Backup diário do banco de dados via volumes do Docker; verificação de backup e recuperação planejada para a Iteração 9 (Transição).</td>
+<td>RNF12, <a href="../4_estrategias/#44-decisoes-de-arquitetura-seguranca-e-riscos">4.4</a>, <a href="../6_cronograma/">Iteração 9</a></td>
+</tr>
+<tr>
+<td>Privacidade de dados (LGPD)</td>
+<td>Requisito transversal aplicado a todos os fluxos do MVP.</td>
+<td>RNF01, <a href="../10_backlog/#102-priorizacao-do-backlog-e-mvp">10.1</a></td>
+</tr>
+<tr>
+<td>Hospedagem</td>
+<td>Sistema em nuvem, com login obrigatório.</td>
+<td><a href="#26-viabilidade-da-proposta">2.6</a></td>
+</tr>
+</tbody>
+</table>
+<p>Esta página não afirma que as necessidades de privacidade e proteção dos dados já estejam plenamente atendidas: as verificações de segurança, backup e recuperação estão previstas para a Iteração 9 (Transição).</p>
 <h2 id="22-objetivos-especificos-oe-do-produto">2.2 Objetivos Específicos (OE) do Produto</h2>
 <ul>
 <li><strong>OE.1:</strong> Facilitar e agilizar a organização e a continuidade do processo administrativo.</li>
@@ -1297,15 +1339,15 @@
 <td>CP4</td>
 <td>OE.3</td>
 <td>Controle de acesso de usuários</td>
-<td>Permitir o cadastro de dois tipos de perfil disponíveis: o de Administrador, que possui acesso às mesmas funcionalidades do secretariado com a capacidade adicional de cadastrar novas secretárias no sistema, e o de secretariado, que ativa funções de cadastro, consulta, atualização e organização das informações dos alunos.</td>
+<td>Permitir o cadastro de dois tipos de perfil disponíveis: o de Administrador, que possui acesso às mesmas funcionalidades do secretariado com a capacidade adicional de gerenciar as contas de acesso da equipe (cadastrar novos usuários e inativar ou reativar contas existentes, conforme o <a href="../casos-uso/uc02/">UC02</a>), e o de secretariado, que ativa funções de cadastro, consulta, atualização e organização das informações dos alunos.</td>
 <td>Controla o acesso ao sistema, proporcionando segurança e confiabilidade de informações.</td>
 </tr>
 <tr>
 <td>CP5</td>
 <td>OE.2</td>
 <td>Gerenciamento de documentos</td>
-<td>Anexação ou deleção de documentos vinculados aos cards de matrículas.</td>
-<td>Permite a anexação de documentos fixados aos cards de matrícula.</td>
+<td>Anexação, substituição e download de documentos vinculados aos cards de matrículas. A exclusão de documentos não faz parte do escopo do MVP (ver nota abaixo).</td>
+<td>Permite manter os documentos digitalizados vinculados ao card de matrícula, com correção por substituição e consulta por download.</td>
 </tr>
 <tr>
 <td>CP6</td>
@@ -1337,6 +1379,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Nota sobre CP5 (exclusão de documentos):</strong> versões anteriores desta página citavam a "deleção" de documentos. O <a href="../casos-uso/uc05/">UC05</a>, o <a href="../8_requisitos/">Catálogo Unificado de Requisitos</a> (RF14 a RF16) e o recorte do MVP tratam apenas de anexar, substituir e baixar documentos; não há requisito de exclusão. Portanto, <strong>a exclusão de documentos não está no escopo do MVP</strong>, e um documento anexado por engano é corrigido por substituição (RF15). O tratamento do arquivo anterior na substituição continua como decisão pendente registrada no UC05. Se a cliente solicitar a exclusão, ela deve entrar como novo requisito, com perfil autorizado, confirmação e regra de preservação das informações definidos antes de ser planejada.</p>
 <h2 id="24-tecnologias-a-serem-utilizadas">2.4 Tecnologias a Serem Utilizadas</h2>
 <table>
 <thead>
@@ -1372,7 +1415,7 @@
 </tr>
 <tr>
 <td>Hospedagem</td>
-<td>Em definição até a Iteração 8 (suporte a Docker/PostgreSQL, até 20 GB e ~US$ 5/mês)</td>
+<td>Nuvem (decisão de 06/10/2026); provedor a definir na Iteração 8 (Construção, 20/11 a 26/11), quando o ambiente de pré-produção é provisionado (suporte a Docker/PostgreSQL, até 20 GB e ~US$ 5/mês)</td>
 </tr>
 </tbody>
 </table>
@@ -1388,8 +1431,46 @@ A proposta se diferencia por ser uma solução enxuta e desenvolvida de acordo c
 <h2 id="26-viabilidade-da-proposta">2.6 Viabilidade da Proposta</h2>
 <p>Após a análise inicial, o cliente apresentou informações suficientes para o levantamento inicial de requisitos e para a definição de uma proposta de solução viável no contexto da disciplina. A equipe possui conhecimento técnico suficiente para desenvolver as principais funcionalidades previstas dentro do prazo estipulado, utilizando tecnologias compatíveis com sua capacidade técnica. Ademais, o acesso ao cliente é viável ao longo do período de desenvolvimento do projeto, possibilitando esclarecimento de dúvidas e validação das entregas.</p>
 <p>A infraestrutura da instituição também não é um impedimento para o uso do nosso produto, tendo em vista que é um lugar com conectividade estável e conta com um acervo de computadores disponível maior do que o necessário. Sobre o nível de conhecimento tecnológico das secretárias, por já terem usado sistemas digitais antes, tais profissionais não declararam ser uma dificuldade usar o nosso produto. A digitalização do acervo é plenamente concebível: a cliente declarou que não espera que todas as fichas sejam digitalizadas para o sistema, e que planeja começar a usar o produto no primeiro semestre de 2027, o que faz com que nosso sistema seja usado paralelamente com as fichas antigas, substituindo-as pouco a pouco.</p>
-<p>Com relação ao serviço de hospedagem em nuvem, a equipe teve uma reunião com a secretária Letícia Pretto na data de 06/10/2026 abordando o tema, onde foram apresentadas as opções de manter um servidor local ou serviço na nuvem. Levando em conta que a cliente realiza viagens para São Paulo em certos períodos, um serviço na nuvem que permite o acesso em qualquer lugar oferece mais valor neste contexto, tendo sido avaliado um valor estimado de US$ 5/mês e plano de até 20 GB. A decisão definitiva da plataforma de hospedagem será realizada na <strong>Iteração 8 (Transição)</strong>, utilizando como critérios de escolha o suporte à arquitetura conteinerizada do sistema (Docker, Next.js, FastAPI e PostgreSQL), armazenamento mínimo de 20 GB, facilidade de backup e adequação ao orçamento de até US$ 5/mês.</p>
-<p>Quanto ao custeio e à manutenção da infraestrutura, durante a fase de testes, homologação e piloto (até o encerramento da disciplina), serão utilizados planos gratuitos ou créditos estudantis; a partir do início da operação em produção, a Creche Estação Vida passará a arcar com os custos mensais da assinatura em nuvem. Para garantir a continuidade e a manutenção do sistema após a entrega, a equipe disponibilizará toda a documentação técnica necessária para uma futura equipe de TI, destacando-se ainda que a instituição está visando contratar o integrante <strong>Gabriel Octacilio</strong> para assumir essa manutenção.</p>
+<h3 id="transicao-gradual-e-uso-do-papel">Transição gradual e uso do papel</h3>
+<p>A solução reduz a dependência do papel de forma gradual; o MVP não elimina o uso de documentos físicos. O tratamento assumido para cada situação é:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Tratamento</th>
+<th>Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fichas anteriores a 2026 (acervo e "arquivo morto")</td>
+<td>Fora do escopo de migração; permanecem em papel, arquivadas como hoje.</td>
+<td><a href="../1_cenarioAtual/">1.5</a>, ata (decisão 3)</td>
+</tr>
+<tr>
+<td>Piloto (Iteração 9, até 01/12/2026)</td>
+<td>5 fichas selecionadas são digitalizadas e digitadas no sistema e conferidas com as secretárias; os documentos físicos de origem permanecem arquivados, pois servem de base para a conferência.</td>
+<td><a href="../6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>Fichas de 2026 fora do piloto, até a operação em larga escala</td>
+<td>Continuam em papel; sistema e fichas antigas são usados em paralelo.</td>
+<td>2.6, <a href="../6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>Operação em larga escala (início de uso planejado pela cliente para o 1º semestre de 2027, com as novas turmas)</td>
+<td>Fichas novas passam a ser cadastradas no sistema; o papel é substituído gradualmente, sem garantia de substituição total.</td>
+<td>2.6, <a href="../6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>Documentos que continuarem fora do sistema</td>
+<td>Mantidos em papel e guardados pela secretaria; o procedimento de guarda e consulta, e a convivência com o sistema, devem ser combinados com a cliente durante a homologação.</td>
+<td><a href="../4_estrategias/">4.1.3</a></td>
+</tr>
+</tbody>
+</table>
+<p>Com relação ao serviço de hospedagem em nuvem, a equipe teve uma reunião com a secretária Letícia Pretto na data de 06/10/2026 abordando o tema, onde foram apresentadas as opções de manter um servidor local ou serviço na nuvem. Levando em conta que a cliente realiza viagens para São Paulo em certos períodos, um serviço na nuvem que permite o acesso em qualquer lugar oferece mais valor neste contexto, tendo sido avaliado um valor estimado de US$ 5/mês e plano de até 20 GB. A decisão definitiva da plataforma de hospedagem será realizada na <strong>Iteração 8 (Construção)</strong>, quando o ambiente de pré-produção será provisionado (<a href="../6_cronograma/">6. Cronograma</a>), utilizando como critérios de escolha o suporte à arquitetura conteinerizada do sistema (Docker, Next.js, FastAPI e PostgreSQL), armazenamento mínimo de 20 GB, facilidade de backup e adequação ao orçamento de até US$ 5/mês.</p>
+<p>Quanto ao custeio e à manutenção da infraestrutura, durante a fase de testes, homologação e piloto (até o encerramento da disciplina), serão utilizados planos gratuitos ou créditos estudantis; a partir do início da operação em produção, a Creche Estação Vida passará a arcar com os custos mensais da assinatura em nuvem. Para garantir a continuidade e a manutenção do sistema após a entrega, a equipe disponibilizará toda a documentação técnica necessária para uma futura equipe de TI. O responsável pela manutenção após o encerramento da disciplina <strong>ainda não está formalmente definido</strong>: quem assumirá correções, atualizações e suporte deve ser confirmado com a cliente e registrado até a Iteração 9 (aceite), e este ponto segue como risco em <a href="../3_intervencao/">3. Intervenção Social</a>.</p>
 <p>Dado o prazo estabelecido, conhecimento técnico disponível e a proximidade com o cliente, considera-se viável a entrega de um MVP funcional, cobrindo as principais funcionalidades estabelecidas. Portanto, a proposta é técnica e operacionalmente viável dentro do contexto da disciplina.</p>
 <h2 id="27-beneficios-esperados">2.7 Benefícios Esperados</h2>
 <h3 id="271-beneficios-para-o-cliente">2.7.1 Benefícios para o Cliente</h3>
@@ -1397,14 +1478,15 @@ A proposta se diferencia por ser uma solução enxuta e desenvolvida de acordo c
 <ul>
 <li>Facilidade na gestão das matrículas dos alunos da instituição, dado o maior controle operacional que a solução visa implementar;</li>
 <li>Redução do custo da emissão de matrículas devido ao processo integrado e digital;</li>
-<li>Outras metas que estão relacionadas à implementação do sistema são a diminuição do tempo para localizar uma ficha criada desde 2026 e eliminar definitivamente a perda e deterioração das fichas de matricula que estejam armazenadas no banco de dados;</li>
+<li>Diminuição do tempo para localizar uma ficha criada desde 2026 (referência relatada pelas funcionárias: de 4 a 10 minutos com fichas em papel);</li>
+<li>Redução do risco de perda e deterioração das fichas cadastradas no sistema, em comparação com o papel (referência relatada: 4 a 6 fichas perdidas ou deterioradas por ano). É um benefício esperado, e não uma garantia: o armazenamento digital também apresenta riscos (falhas, perda de acesso, backup e recuperação), e a redução depende de condições como o backup diário do banco, a verificação de backup e restauração na Transição (RNF12), o controle de acesso e as fichas estarem de fato cadastradas (no piloto, apenas 5 fichas);</li>
 </ul>
 <h3 id="272-beneficios-para-os-usuarios">2.7.2 Benefícios para os Usuários</h3>
 <p>Dentre os benefícios previstos para os usuários do sistema, podemos incluir:</p>
 <ul>
 <li>Facilidade no preenchimento de matrículas, exigindo menos esforço e aumentando a praticidade;</li>
 <li>Praticidade na busca por informações com um banco de dados integrado;</li>
-<li>Maior segurança e confiabilidade das informações dos alunos matriculados.</li>
+<li>Informações dos alunos mais protegidas e confiáveis, por meio das medidas descritas em 2.1 (controle de acesso, rastreabilidade das alterações e backup).</li>
 </ul>
 <hr />
 <h2 id="historico-de-versoes">Histórico de Versões</h2>
@@ -1441,10 +1523,24 @@ A proposta se diferencia por ser uma solução enxuta e desenvolvida de acordo c
 <td>Gabriel Octacilio</td>
 </tr>
 <tr>
-<td><strong>2.2 (Atual)</strong></td>
+<td><a href="../../versoes/v2_2/2_solucao/">2.2</a></td>
 <td>16/11/2026</td>
 <td>Detalhamento das permissões do perfil Administrador e definição de prazo/critérios de hospedagem, custeio e manutenção (Issue #22 / PR #72).</td>
 <td>Pedro Luca</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>26/11/2026</td>
+<td>Correções da revisão da Visão: CP5 sem exclusão de documentos, benefícios sem promessas absolutas, transição gradual e papel físico, segurança como conjunto de medidas, perfis alinhados ao UC02, hospedagem (Iteração 8 é Construção) e responsável pela manutenção marcado como não definido.</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><strong>3.1 (Atual)</strong></td>
+<td>28/11/2026</td>
+<td>Explicitação, na medida "Backup e recuperação" da seção 2.1, de que a verificação de backup e recuperação está planejada para a Iteração 9 (Transição).</td>
+<td>Jorge Vásquez</td>
 <td>Equipe SIGMA</td>
 </tr>
 </tbody>

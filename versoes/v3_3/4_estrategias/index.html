@@ -1,0 +1,1811 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação de requisitos de software para o projeto SIGMA">
+      
+      
+        <meta name="author" content="Equipe SIGMA">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>4 estrategias - SIGMA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-estrategias-de-engenharia-de-software" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../.." title="SIGMA" class="md-header__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SIGMA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4 estrategias
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="SIGMA" class="md-nav__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    SIGMA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e Projeto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão do Produto e Projeto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/1_cenarioAtual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Cenário Atual do Cliente e do Negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/2_solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Solução Proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/3_intervencao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Intervenção Social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/4_estrategias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Estratégias de engenharia de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/5_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/6_cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Cronograma e entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/7_interacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Interação entre Equipe e Cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/8_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 Catálogo Unificado de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/9_dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 DoR & DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/10_backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/11_licoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 Lições Aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/registros-dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 Registros de DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    atividade 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/ata1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião unidade 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Especificação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/casos-uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Casos de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../videos/entrega-videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega de vídeos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-estrategia-priorizada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Estratégia Priorizada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-comparacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Comparação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-justificativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Justificativa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-escala-e-maturidade-da-equipe-e-dos-stakeholders-do-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Escala e maturidade da equipe e dos stakeholders do cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-um-metodo-de-trabalho-estabelecido-que-oferece-flexibilidade-para-mudancas-iterativas-no-processo-de-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Um método de trabalho estabelecido que oferece flexibilidade para mudanças iterativas no processo de desenvolvimento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-a-estrutura-abrangente-para-a-engenharia-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A estrutura abrangente para a engenharia de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-as-semelhancas-e-diferencas-tanto-com-relacoes-gerenciais-quanto-com-praticas-de-documentacao-do-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. As semelhanças e diferenças tanto com relações gerenciais quanto com práticas de documentação do UP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-decisoes-de-arquitetura-seguranca-e-riscos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Decisões de Arquitetura, Segurança e Riscos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-acompanhamento-das-iteracoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Acompanhamento das Iterações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#historico-de-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Histórico de Versões
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="admonition info">
+<p class="admonition-title">Versão Arquivada (v3.3 — 29/11/2026)</p>
+<p>Esta é uma cópia histórica anterior ao alinhamento de diagramas, protótipos e fluxos às decisões vigentes (Issue #118). <a href="../../../doc-visao/4_estrategias/">Acessar a versão atual</a>.</p>
+</div>
+<h1 id="4-estrategias-de-engenharia-de-software">4 ESTRATÉGIAS DE ENGENHARIA DE SOFTWARE</h1>
+<h2 id="41-estrategia-priorizada">4.1 Estratégia Priorizada</h2>
+<p><strong>Abordagem:</strong> A equipe optou pela abordagem híbrida. De acordo com essa prática, aspectos ágeis como a importância do produto funcionando e de o cliente estar disponível para comentários também são aplicados. As dimensões de uma abordagem centrada em planos, como fases e marcos, também são preservadas. Essas escolhas surgiram da suposição da equipe de que o cliente estará disponível para comentários durante todo o desenvolvimento do projeto e quererá alterações, mas também dos desafios representados pelo processamento de quantidades substanciais de dados, pela infraestrutura física da instituição de caridade e pelas questões relacionadas à segurança.</p>
+<p><strong>Ciclo de vida:</strong> Como mencionado anteriormente, a abordagem escolhida inclui a incorporação de aspectos iterativos e incrementais ao processo de desenvolvimento do software. Isso significa que, durante todo o ciclo de vida, alguns aspectos do sistema serão priorizados, planejados aprofundadamente, construídos e colocados em produção. Ao mesmo tempo, o escopo do produto a ser desenvolvido crescerá ciclicamente de acordo com os resultados dessas etapas e os feedbacks do cliente (a secretária, a coordenação e a direção da Creche Estação Vida).</p>
+<p><strong>Processo:</strong> Para implementar a estratégia e o ciclo de vida escolhidos, a equipe precisa de um método específico, que, neste caso, é o OpenUP. Esse processo é essencialmente uma variação mais leve do UP original e, como tal, é bem-sucedido em equipes menores e com escopo em transformação. Ele possui os benefícios tanto de uma abordagem centrada em planos quanto de uma abordagem ágil, e a quantidade total de documentação necessária para ele é minimizada sem sacrificar a qualidade.</p>
+<h3 id="411-adaptacao-do-openup-ao-projeto">4.1.1 Adaptação do OpenUP ao Projeto</h3>
+<p>Quando se escolhe um método, ele não é, nem de longe, seguido como um conjunto rígido de regras e regulamentos. A equipe escolheu algumas das opções oferecidas como úteis para o projeto atual, conforme descrito abaixo.</p>
+<p><strong>Fases:</strong></p>
+<p>As fases que serão seguidas são apresentadas na tabela abaixo, juntamente com suas justificativas.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concepção</td>
+<td>Compreensão do problema, determinação de requisitos iniciais, conceituação do MVP e delimitação de riscos significativos (segurança, migração e infraestrutura).</td>
+</tr>
+<tr>
+<td>Elaboração</td>
+<td>Refinação dos requisitos significativos, modelagem de casos de uso, prototipagem de interfaces e construção das primeiras definições de arquiteturas de controle de acesso e armazenamento.</td>
+</tr>
+<tr>
+<td>Construção</td>
+<td>Desenvolvimento das funcionalidades priorizadas em uma base iterativa e incremental, com demonstração a partes interessadas e testes de validade.</td>
+</tr>
+<tr>
+<td>Transição</td>
+<td>Validação final com partes interessadas, testes de aceitação, registro de alterações e definição de especificações futuras.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Papéis</strong></p>
+<table>
+<thead>
+<tr>
+<th>Abordagem adaptada</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analista</td>
+<td>Responsável por elicitação, análise e formulação de requisitos; de fato, distribuídos entre os membros da equipe.</td>
+</tr>
+<tr>
+<td>Desenvolvedor</td>
+<td>Responsável por implementação e testes unitários</td>
+</tr>
+<tr>
+<td>Testador</td>
+<td>Responsável por testes de integração e validação com partes interessadas; possivelmente acumulado com o papel de Desenvolvedor</td>
+</tr>
+<tr>
+<td>Gerente de Projeto</td>
+<td>Responsável por planejamento e priorização do backlog, comunicação com o cliente</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Evidência de execução dos papéis:</strong> A atuação efetiva de cada integrante nas atividades de análise, revisão, decisão e desenvolvimento é rastreada por meio da seção <strong>Histórico de Versões</strong> ao final de cada página do Documento de Visão (com autor e revisor), do registro de iterações na seção <strong>4.5</strong> e do <a href="../../">repositório de versões arquivadas</a>.</p>
+</blockquote>
+<p><strong>Artefatos:</strong></p>
+<p>Assim como no nível das fases e dos papéis, os artefatos não são seguidos de forma rígida. Em vez disso, aqueles que ajudam a alcançar as metas do projeto são empregados, conforme mostrado na tabela abaixo.</p>
+<table>
+<thead>
+<tr>
+<th>Artefato</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visão</td>
+<td>Documentação do problema, dos objetivos e do escopo do projeto</td>
+</tr>
+<tr>
+<td>Lista de Requisitos (backlog)</td>
+<td>Registro e priorização de requisitos</td>
+</tr>
+<tr>
+<td>Casos de Uso (leves e detalhados)</td>
+<td>Descrição do sistema de acordo com suas entidades e ações</td>
+</tr>
+<tr>
+<td>Protótipos</td>
+<td>Validação da arquitetura gráfica antes da construção real</td>
+</tr>
+<tr>
+<td>Especificações Suplementares</td>
+<td>Documentação de requisitos funcionais e não funcionais</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Práticas</strong></p>
+<p>Igualmente conforme descrito acima, algumas das práticas sugeridas pelo OpenUP foram identificadas como úteis para este projeto. Elas incluem os seguintes aspectos do processamento iterativo e incremental.</p>
+<ul>
+<li>Iterações curtas e baseadas em releases;</li>
+<li>Priorização baseada no valor e nos riscos;</li>
+<li>Validação constante com partes interessadas após cada iteração;</li>
+<li>Documentação leve e em transformação;</li>
+<li>Gestão de mudanças leve e de transformação.</li>
+</ul>
+<h3 id="412-relacao-entre-os-artefatos">4.1.2 Relação entre os Artefatos</h3>
+<p>Como adaptação do OpenUP ao contexto do projeto, a equipe decidiu <strong>não adotar Histórias de Usuário</strong>, centralizando toda a especificação funcional e a organização do backlog nos <strong>Casos de Uso</strong> integrados ao Catálogo Unificado de Requisitos (RFs, RNFs e RNs). Essa escolha evita a duplicação de artefatos, garante rastreabilidade direta entre objetivos, requisitos e fluxos do sistema e mantém o foco na interação entre atores e sistema.</p>
+<h3 id="413-direcao-dos-riscos">4.1.3 Direção dos Riscos</h3>
+<p>Como mencionado anteriormente, o OpenUP tem sido amplamente orientado por riscos desde seu surgimento. Assim, quando se trata desse projeto, a equipe precisa abordar os riscos significativos que se aplicam a ele primeiro, com aqueles que são menos prováveis sendo abordados posteriormente ou ignorados completamente. Os riscos significativos identificados para este projeto são apresentados na tabela abaixo, juntamente com as formas como eles serão enfrentados.</p>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Maneira de Enfrentar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Segurança</td>
+<td>Garantir a confidencialidade e a proteção de informações pessoais; controlar quem tem acesso às informações e ao sistema como um todo</td>
+</tr>
+<tr>
+<td>Migração</td>
+<td>Nem todos os documentos físicos serão convertidos: apenas as fichas de 2026 serão migradas (piloto com 5 fichas até 01/12/2026; larga escala em 2027), e o acervo anterior e as fichas não migradas continuam em papel, guardados pela secretaria. O procedimento de guarda e consulta desses documentos e a convivência com o sistema devem ser combinados com a cliente na homologação (ver 2.6 da Solução Proposta).</td>
+</tr>
+<tr>
+<td>Infraestrutura</td>
+<td>Ensinar e treinar os membros da equipe sobre tecnologias que estejam alinhadas às capacidades da Creche Estação Vida</td>
+</tr>
+<tr>
+<td>Arquitetura de Armazenamento</td>
+<td>Definir esse aspecto em uma base iterativa e incremental, em vez de concentrá-lo em uma única etapa, considerando o tamanho e a natureza do projeto.</td>
+</tr>
+<tr>
+<td>Controle de Acesso</td>
+<td>Definir os tipos de permissão para diferentes indivíduos/entidades.</td>
+</tr>
+<tr>
+<td>Recuperação de Dados</td>
+<td>Garantir que a equipe esteja ciente de backup e restauração em caso de perda de dados.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-comparacao">4.2 Comparação</h2>
+<p>A comparação de dois processos de desenvolvimento de software potenciais é apresentada abaixo. Eles são o OpenUP (a escolha da equipe) e o UP (Unified Process).</p>
+<table>
+<thead>
+<tr>
+<th>Critérios</th>
+<th>OpenUP</th>
+<th>UP (Unified Process)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo</strong></td>
+<td>Processo de desenvolvimento de software (versão leve do UP)</td>
+<td>Processo de desenvolvimento de software (abrangente)</td>
+</tr>
+<tr>
+<td><strong>Abordagem</strong></td>
+<td>Abordagem híbrida (combina estrutura do UP com agilidade)</td>
+<td>Abordagem dirigida por plano, com ênfase em disciplina e documentação</td>
+</tr>
+<tr>
+<td><strong>Ciclo de vida</strong></td>
+<td>Iterativo e incremental, com fases (Concepção, Elaboração, Construção, Transição)</td>
+<td>Iterativo e incremental, com as mesmas fases, porém com mais formalidade entre elas</td>
+</tr>
+<tr>
+<td><strong>Documentação</strong></td>
+<td>Documentação enxuta, com artefatos mínimos (Visão, Lista de Requisitos, Casos de Uso simplificados)</td>
+<td>Documentação extensa e detalhada, com múltiplos artefatos formais</td>
+</tr>
+<tr>
+<td><strong>Papéis</strong></td>
+<td>Analista, Desenvolvedor, Testador, Gerente de Projeto, com flexibilidade para adaptação</td>
+<td>Papéis bem definidos e especializados (Analista, Arquiteto, Designer, Testador, Gerente, etc.)</td>
+</tr>
+<tr>
+<td><strong>Requisitos</strong></td>
+<td>Elicitação gradual, foco em casos de uso leves e orientação por riscos</td>
+<td>Elicitação formal e abrangente, com documentação detalhada de requisitos e casos de uso completos</td>
+</tr>
+<tr>
+<td><strong>Validação</strong></td>
+<td>Validação contínua e incremental (revisões e demonstrações ao final de cada iteração)</td>
+<td>Validação formal em marcos definidos (revisões formais e aprovações)</td>
+</tr>
+<tr>
+<td><strong>Adaptabilidade</strong></td>
+<td>Moderadamente alta, com flexibilidade para ajustes entre iterações</td>
+<td>Moderada, com maior rigidez no controle de mudanças</td>
+</tr>
+<tr>
+<td><strong>Vantagens</strong></td>
+<td>Equilíbrio entre estrutura e agilidade; adequado para equipes pequenas e projetos com escopo bem definido; documentação suficiente sem sobrecarga; introdução suave ao estilo ágil</td>
+<td>Processo maduro e amplamente documentado; rastreabilidade robusta; adequado para projetos grandes e críticos; forte ênfase em arquitetura</td>
+</tr>
+<tr>
+<td><strong>Desvantagens</strong></td>
+<td>Exige compreensão prévia dos conceitos centrais do UP; menos indicado para sistemas de grande escala ou criticidade elevada</td>
+<td>Processo pesado e burocrático para projetos pequenos; excesso de documentação; curva de aprendizado acentuada; pouco adaptável a mudanças frequentes</td>
+</tr>
+<tr>
+<td><strong>Foco</strong></td>
+<td>Projetos pequenos a médios, equipes pequenas, documentação leve</td>
+<td>Projetos médios a grandes, equipes maiores, ambientes regulados ou críticos</td>
+</tr>
+<tr>
+<td><strong>Conclusão</strong></td>
+<td>Adequado ao projeto: o OpenUP oferece estrutura suficiente para orientar a equipe, com documentação enxuta que atende às necessidades do cliente, e flexibilidade para acomodar refinamentos durante o desenvolvimento.</td>
+<td>Não adequado ao projeto: o UP seria excessivamente pesado e burocrático para a realidade da Creche Estação Vida, que demanda agilidade, documentação enxuta e adaptabilidade a refinamentos contínuos.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="43-justificativa">4.3 Justificativa</h2>
+<p>Os motivos para escolher o OpenUP basearam-se nos seguintes fatores:</p>
+<h2 id="1-escala-e-maturidade-da-equipe-e-dos-stakeholders-do-cliente">1. Escala e maturidade da equipe e dos stakeholders do cliente</h2>
+<p>Tanto o OpenUP quanto o UP têm sido utilizados em projetos envolvendo equipes reduzidas, como neste caso, e oferecem uma abordagem estruturada ao ciclo de vida do projeto, à estrutura gerencial e ao conjunto de artefatos. Isso é particularmente relevante neste projeto, considerando as limitações da nossa equipe de estudantes e a falta de experiência gerencial dos stakeholders do cliente. Embora o UP exija uma quantidade significativa de documentos de apoio e especificações gerenciais detalhadas, esses documentos não são essenciais para um conjunto menor de regras e objetivos bem definidos, como os previstos para este projeto específico.</p>
+<h2 id="2-um-metodo-de-trabalho-estabelecido-que-oferece-flexibilidade-para-mudancas-iterativas-no-processo-de-desenvolvimento">2. Um método de trabalho estabelecido que oferece flexibilidade para mudanças iterativas no processo de desenvolvimento</h2>
+<p>Além de fornecer um conjunto consistente de documentos para implementar as diretrizes gerenciais básicas, a estrutura operacional iterativa do OpenUP oferece flexibilidade, conforme mencionado acima, em relação aos modelos de trabalho tradicionais do UP. Essa flexibilidade é valiosa para o projeto atual, pois permite o envolvimento dos stakeholders do cliente na maioria das etapas por meio do feedback contínuo, da análise e da revisão. Por exemplo, enquanto os requisitos gerais do projeto foram identificados com precisão durante a etapa de planejamento, novas exigências ainda podem surgir e ser incluídas conforme os stakeholders do cliente intervierem e ajustarem a direção do projeto. Da mesma forma, embora a estrutura de riscos do OpenUP permita que questões relacionadas a migração, segurança de dados e arquitetura recebam atenção durante as fases de conceituação e elaboração, isso não precisa ocorrer apenas uma vez, em uma fase específica.</p>
+<h2 id="3-a-estrutura-abrangente-para-a-engenharia-de-requisitos">3. A estrutura abrangente para a engenharia de requisitos</h2>
+<p>Como o OpenUP tem sido utilizado para definir uma abordagem bem-sucedida para as melhores práticas de engenharia de requisitos, ele serve como modelo de referência para aplicar a metodologia de engenharia de requisitos discutida nesta aula do curso. Dessa forma, a etapa de elicitação e descoberta, que utiliza entrevistas individuais e coletivas e a análise de documentação existente, pode ser combinada com as avaliações de análise e consenso, que enfatizam a importância da priorização. Depois disso, as atividades de declaração de requisitos podem ser integradas ao processo iterativo de negociação com os stakeholders do cliente. Em seguida, a descrição detalhada da relação entre casos de uso e usuários ajuda a evitar possíveis confusões e divergências entre os vários documentos. No geral, a descrição do OpenUP fornece uma compreensão detalhada de como os requisitos devem ser elaborados, apresentados e comunicados aos stakeholders do cliente. Da mesma forma, a definição transparente dos tipos de entradas e requisitos, de modo que os documentos sejam distintos, ajuda a diferenciar requisitos funcionais, não funcionais e de negócio, assim como requisitos de implementação e de arquitetura.</p>
+<h2 id="4-as-semelhancas-e-diferencas-tanto-com-relacoes-gerenciais-quanto-com-praticas-de-documentacao-do-up">4. As semelhanças e diferenças tanto com relações gerenciais quanto com práticas de documentação do UP</h2>
+<p>A principal diferença entre o OpenUP e o UP reside nos objetivos para os quais ambos foram originalmente desenvolvidos. Enquanto o UP visa proporcionar uma estrutura abrangente para atividades de governança e gestão de projetos na implementação de projetos de grande escala, a abordagem OpenUP visa oferecer métodos ágeis e mais leves para o mesmo objetivo. Assim, apesar de a estrutura de documentação e gerenciamento do UP ser extremamente rigorosa e poderosa, ela não se tornaria economicamente viável para um projeto conduzido por uma equipe reduzida de estudantes. No geral, no que diz respeito ao projeto para a Creche Estação Vida, a decisão de seguir o OpenUP se mostrou apropriada, pois oferece uma abordagem razoavelmente simples e ágil para o mesmo escopo e estrutura gerencial do UP.</p>
+<h2 id="44-decisoes-de-arquitetura-seguranca-e-riscos">4.4 Decisões de Arquitetura, Segurança e Riscos</h2>
+<p>Durante a fase de Elaboração, a equipe analisou os riscos técnicos e definiu as seguintes soluções para a arquitetura e infraestrutura do SIGMA, garantindo o embasamento técnico necessário para a etapa de Construção:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Categoria</th>
+<th style="text-align: left;">Decisão Tomada</th>
+<th style="text-align: left;">Risco Mitigado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Arquitetura</strong></td>
+<td style="text-align: left;">Backend em FastAPI (Python) e Frontend em Next.js, comunicando-se via API REST.</td>
+<td style="text-align: left;">Facilita a separação de responsabilidades e a manutenção.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Banco de Dados</strong></td>
+<td style="text-align: left;">PostgreSQL (relacional).</td>
+<td style="text-align: left;">Garante integridade dos dados e suporta consultas complexas (RN02).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Segurança</strong></td>
+<td style="text-align: left;">Autenticação via JWT e senhas criptografadas com Bcrypt.</td>
+<td style="text-align: left;">Contribui para impedir acessos não autorizados (RNF01, RNF02) e vazamento de senhas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Controle de acesso</strong></td>
+<td style="text-align: left;">Dois perfis (Administrador e Secretaria), bloqueio de rotas internas sem sessão ativa, bloqueio de contas inativas e bloqueio temporário após 5 tentativas de login inválidas.</td>
+<td style="text-align: left;">Limita quem acessa e altera os dados (RNF02, RN16, RN18).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sessão</strong></td>
+<td style="text-align: left;">Encerramento da sessão após 30 minutos de inatividade.</td>
+<td style="text-align: left;">Reduz a exposição de dados em terminal abandonado (RN17).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rastreabilidade</strong></td>
+<td style="text-align: left;">Histórico de edições e confirmação ao salvar.</td>
+<td style="text-align: left;">Permite identificar alterações indevidas (RF17, CP8).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Backup</strong></td>
+<td style="text-align: left;">Rotina de backup diário do banco de dados via volumes do Docker.</td>
+<td style="text-align: left;">Mitiga a perda de dados em caso de falha no servidor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hospedagem</strong></td>
+<td style="text-align: left;">Conteinerização com Docker.</td>
+<td style="text-align: left;">Garante que o sistema rode de forma idêntica em qualquer ambiente.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="45-acompanhamento-das-iteracoes">4.5 Acompanhamento das Iterações</h2>
+<p>Esta seção registra o <strong>resultado</strong> de cada iteração. A numeração, o período, a fase e o escopo planejado são os do <a href="../../../doc-visao/6_cronograma/">6. Cronograma e Entregas</a>, que é a referência dos ciclos; as mudanças de plano estão em <a href="../../../doc-visao/6_cronograma/#replanejamentos">Replanejamentos</a>. Para cada iteração, a tabela informa o que foi realizado, as evidências de construção e verificação, a avaliação interna e a validação registradas e a decisão de continuidade ou de replanejamento.</p>
+<p>A situação das funcionalidades segue as <a href="../../../doc-visao/9_dor_dod/#situacoes-utilizadas-no-acompanhamento-das-iteracoes">situações definidas no DoD (9.2)</a>. Quando uma etapa do ciclo não tem registro (ata, teste, revisão), a tabela diz <strong>sem registro</strong>, em vez de presumir que ela ocorreu. Levantamento feito em 29/11/2026 a partir do repositório (branches <code>developer</code> e <code>docs</code>), das issues e das <a href="../../../reunioes/ata1/">atas de reunião</a>.</p>
+<h3 id="451-resultados-por-iteracao">4.5.1 Resultados por iteração</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Iteração</th>
+<th style="text-align: left;">Resultado (situação conforme o DoD)</th>
+<th style="text-align: left;">Evidências de construção e verificação</th>
+<th style="text-align: left;">Avaliação interna e validação</th>
+<th style="text-align: left;">Decisão de continuidade / replanejamento</th>
+<th style="text-align: left;">Responsáveis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1</strong> (13/08 a 08/09)</td>
+<td style="text-align: left;">Documento de Visão e Rich Picture entregues em 07/09.</td>
+<td style="text-align: left;"><a href="../../">Versões arquivadas v1</a>.</td>
+<td style="text-align: left;">Reunião de levantamento com a diretora em 24/08 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td style="text-align: left;">Sem decisão registrada; a Iteração 2 seguiu o cronograma.</td>
+<td style="text-align: left;">Gabriel Octacilio, João Rolim, Jorge Vásquez, Bryan, Pedro Luca</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2</strong> (09/09 a 29/09)</td>
+<td style="text-align: left;">Requisitos documentados (v2.0, 24/09) e matriz de priorização.</td>
+<td style="text-align: left;"><a href="../../v2/8_requisitos/">Requisitos v2.0</a>, <a href="../../../atividades/atividade_2/">Atividade 2</a>.</td>
+<td style="text-align: left;">Reunião interna de priorização com o monitor em 23/09 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td style="text-align: left;">Matriz de priorização ajustada após feedback (ajustes publicados em 12/10); proposta de MVP levada à cliente na Iteração 3.</td>
+<td style="text-align: left;">Equipe SIGMA</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3</strong> (30/09 a 19/10)</td>
+<td style="text-align: left;">MVP validado com a diretora em 06/10; backlog, priorização e casos de uso da Unidade 2 publicados em 12/10. Protótipos e modelo de dados <strong>não concluídos</strong> no período.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/20">PR #20</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/21">PR #21</a>; <a href="../../../doc-visao/10_backlog/#103-validacao-do-mvp-com-o-stakeholder">10.3</a>.</td>
+<td style="text-align: left;">Validação do recorte do MVP com a diretora em 06/10; reuniões internas de casos de uso e backlog em 11/10 e 12/10 (<a href="../../../reunioes/ata1/">atas</a>).</td>
+<td style="text-align: left;">UC03 fora do MVP (06/10). Protótipos passaram para as Iterações 4 e 5 e o modelo de dados para a Iteração 6.</td>
+<td style="text-align: left;">Equipe SIGMA</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4</strong> (20/10 a 29/10)</td>
+<td style="text-align: left;"><strong>Sem registro no repositório</strong> (nenhum commit entre 13/10 e 29/10). O trabalho do período foi apresentado em 30/10: primeira versão dos protótipos (Figma), solução de exportação em PDF (Jinja2 + WeasyPrint) e diagrama do banco em andamento.</td>
+<td style="text-align: left;">Apresentações registradas na <a href="../../../reunioes/ata1/">ata de 30/10</a>.</td>
+<td style="text-align: left;">A reunião interna de 30/10 avaliou esses resultados e planejou o ciclo seguinte.</td>
+<td style="text-align: left;">Decisões de 30/10: dois perfis de acesso, entidade <code>Usuario</code>, SQLAlchemy com migrações, branches e PRs para a <code>developer</code>, testes com Pytest obrigatórios no backend. A preparação do ambiente passou para a Iteração 5.</td>
+<td style="text-align: left;">Jorge Vásquez (protótipos), Gabriel Octacilio (PDF), João Rolim (banco)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5</strong> (30/10 a 05/11)</td>
+<td style="text-align: left;">Estrutura do repositório e dos testes: <strong>estrutura criada</strong>. UC01 e UC02: <strong>interface iniciada</strong> (telas com mocks). Catálogo Unificado publicado. Backend de UC01, UC02 e UC04 (meta do ciclo) e adiantamento do backend de UC06: <strong>não iniciados</strong> no período.</td>
+<td style="text-align: left;">Commits <code>6b12574</code>, <code>ea24ba0</code> (30/10), <code>09a5f3e</code>, <code>3ba3173</code>, <code>85b737f</code>, <code>11edec2</code>, <code>108f8ac</code> (02/11), <code>0bad795</code> (04/11); telas integradas depois pelo <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>.</td>
+<td style="text-align: left;">Planejamento do ciclo em 30/10; <strong>análise dos protótipos</strong> com a representante da creche em 04/11, com resultado "protótipo validado" (<a href="../../../reunioes/ata1/">ata de 04/11</a>).</td>
+<td style="text-align: left;">Em 04/11: iniciar o backend (Lucas Peixoto e Pedro Luca) com meta de produto funcional até 10/11. O backend de UC01, UC02 e UC06 passou para a Iteração 6; o do UC04 teve a estrutura de banco nas Iterações 6 e 7 e foi implementado na Iteração 8.</td>
+<td style="text-align: left;">Gabriel Octacilio, Jorge Vásquez, Pedro Luca</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6</strong> (06/11 a 12/11)</td>
+<td style="text-align: left;">UC01, UC02 e UC06: <strong>implementada</strong> (backend e telas). Banco inicial: <strong>estrutura criada</strong>. UC04 e UC08: <strong>interface iniciada</strong>. A meta de produto funcional até 10/11 não foi atingida para UC04, UC05, UC07 e UC08.</td>
+<td style="text-align: left;">Migrações (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41">PR #41</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/54">PR #54</a>); backend UC01 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a>), UC02 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>) e UC06 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/57">PR #57</a>), todos com testes Pytest; telas (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/43">PR #43</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>); integração via Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>). Revisão aprovada no GitHub só em #57 e #65.</td>
+<td style="text-align: left;"><strong>Sem ata.</strong> Checklists funcionais de UC01, UC02 e UC06 validados com a representante (<a href="../../../doc-visao/registros-dod/">registros de DoD</a>; PDFs publicados em 16/11, data da validação não registrada).</td>
+<td style="text-align: left;">Sem decisão registrada; endpoints de UC04 e telas restantes seguiram para a Iteração 7.</td>
+<td style="text-align: left;">Pedro Luca, Gabriel Octacilio, João Rolim, Bryan, Jorge Vásquez</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7</strong> (13/11 a 19/11)</td>
+<td style="text-align: left;">UC04 e UC05: <strong>estrutura criada</strong> (tabelas de fichas, termos, histórico e documentos). UC04, UC07 e UC08: <strong>interface iniciada</strong>. Endpoints não implementados no período.</td>
+<td style="text-align: left;">Tabelas (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>, com teste); telas de cadastro, termos, busca e vínculo com turma (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>) e das fichas socioeconômica e de requerimento (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/78">PR #78</a>).</td>
+<td style="text-align: left;"><strong>Sem ata.</strong> Revisão da documentação em 16/11 (cronograma v2.3).</td>
+<td style="text-align: left;">Em 16/11: endpoints e integração passaram para a Iteração 8, que virou Construção; a Transição ficou na Iteração 9 (<a href="../../../doc-visao/6_cronograma/#replanejamentos">Replanejamentos</a>).</td>
+<td style="text-align: left;">Gabriel Octacilio, João Rolim, Jorge Vásquez, Bryan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8</strong> (20/11 a 26/11)</td>
+<td style="text-align: left;">UC04: <strong>implementada</strong> no backend (banco ajustado, termos, requerimento, ficha socioeconômica, card e ativação, termo de compromisso, histórico estruturado e consulta do histórico); telas de requerimento, ficha socioeconômica e termos de imagem e de saída ligadas às rotas reais (PR #127, 25/11). UC08: telas de lista e busca, sem o endpoint. UC05, UC07, pré-produção e testes integrados e de regressão: <strong>não entregues</strong> até o code freeze.</td>
+<td style="text-align: left;">Planejamento nas issues #100 a #110 (23 e 24/11). Backend: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/93">PR #93</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/94">#94</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/97">#97</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/98">#98</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/99">#99</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/111">#111</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/128">#128</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/130">#130</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/133">#133</a>, com testes Pytest (exceto #98, só o schema). Telas: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/95">#95</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/96">#96</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/106">#106</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/127">#127</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/129">#129</a>.</td>
+<td style="text-align: left;"><strong>Sem ata.</strong> Revisão de código sem aprovação registrada no GitHub (PRs integrados pelo líder). Sem registro de testes de integração ou de regressão.</td>
+<td style="text-align: left;">O desenvolvimento continuou depois do code freeze: UC05, UC07 e a busca do UC08 entraram em 27 e 28/11 (Iteração 9). A reavaliação do tempo de integração e homologação é tratada na Issue #125.</td>
+<td style="text-align: left;">Gabriel Octacilio, Lucas Peixoto, Pedro Luca, Jorge Vásquez, Bryan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9</strong> (27/11 a 01/12)</td>
+<td style="text-align: left;"><strong>Em andamento.</strong> Até 29/11: UC05 <strong>implementada</strong> (backend e tela); UC07 e busca do UC08 <strong>implementadas</strong> no backend; tela do histórico de edições, ligação do termo de compromisso e do cadastro de alunos às rotas reais. Homologação, migração piloto, backup e implantação: <strong>sem registro</strong>.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/140">#140</a> (27/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">#142</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">#148</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">#149</a> (28/11), com testes Pytest nos PRs de backend; issues #138, #139 e #141.</td>
+<td style="text-align: left;">Sem registro até 29/11.</td>
+<td style="text-align: left;">Corrigir as divergências de contrato e registrar os testes antes da homologação (ver pendências).</td>
+<td style="text-align: left;">Jorge Vásquez, Gabriel Octacilio, Bryan, Pedro Luca</td>
+</tr>
+</tbody>
+</table>
+<h3 id="452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2 Situação de cada caso de uso do MVP (29/11/2026)</h3>
+<p>Um PR, uma tabela ou uma tela mostram avanço, mas não comprovam sozinhos que a capacidade de negócio funciona de ponta a ponta. Por isso a tabela separa backend, frontend, integração e validação. Nenhum caso de uso tem registro de testes de integração ou de regressão, portanto nenhum chegou a "integrada e verificada".</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caso de uso</th>
+<th style="text-align: left;">Backend</th>
+<th style="text-align: left;">Frontend</th>
+<th style="text-align: left;">Integração e verificação</th>
+<th style="text-align: left;">Validação com a representante</th>
+<th style="text-align: left;">Situação (DoD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc01/">UC01</a> — Autenticação</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a>, com testes</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/43">PR #43</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
+<td style="text-align: left;">Integração via Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>); sem registro de teste integrado</td>
+<td style="text-align: left;">Checklist funcional (<a href="../../../doc-visao/registros-dod/">registros de DoD</a>)</td>
+<td style="text-align: left;">Implementada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc02/">UC02</a> — Usuários</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>, com testes</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
+<td style="text-align: left;">Sem registro de teste integrado</td>
+<td style="text-align: left;">Checklist funcional</td>
+<td style="text-align: left;">Implementada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc04/">UC04</a> — Fichas de matrícula</td>
+<td style="text-align: left;">PRs #93, #94, #97, #98, #99, #111, #128, #130 e #133, com testes</td>
+<td style="text-align: left;">PRs #43, #71, #78, #95, #96, #106, #127, #135 e #140</td>
+<td style="text-align: left;">Termos e fichas ligados às rotas reais. <strong>Histórico de edições com divergência de contrato</strong> (tela do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a> × rota do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/133">PR #133</a>)</td>
+<td style="text-align: left;">Protótipo analisado em 04/11; sistema implementado ainda não avaliado</td>
+<td style="text-align: left;">Implementada; integração do histórico pendente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc05/">UC05</a> — Documentos digitais</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>, com testes</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">PR #142</a></td>
+<td style="text-align: left;">A tela usa as rotas do backend; sem registro de teste integrado</td>
+<td style="text-align: left;">Não avaliado</td>
+<td style="text-align: left;">Implementada (após o code freeze)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc06/">UC06</a> — Estrutura escolar</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/57">PR #57</a>, com testes e revisão aprovada</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
+<td style="text-align: left;">Sem registro de teste integrado</td>
+<td style="text-align: left;">Checklist funcional</td>
+<td style="text-align: left;">Implementada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc07/">UC07</a> — Alocação em turmas</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>, com testes</td>
+<td style="text-align: left;">Modal de vínculo (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>)</td>
+<td style="text-align: left;"><strong>Divergência de contrato</strong>: a tela envia <code>turmaId</code> e a rota exige <code>id_turma</code></td>
+<td style="text-align: left;">Não avaliado</td>
+<td style="text-align: left;">Implementada no backend; integração pendente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../../doc-visao/casos-uso/uc08/">UC08</a> — Consulta</td>
+<td style="text-align: left;">Busca no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>, com testes</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/129">PR #129</a></td>
+<td style="text-align: left;">Busca por nome e status compatível; <strong>filtro por turma diverge</strong> (<code>turmaId</code> × <code>id_turma</code>)</td>
+<td style="text-align: left;">Não avaliado</td>
+<td style="text-align: left;">Implementada; integração parcial</td>
+</tr>
+</tbody>
+</table>
+<p>As divergências de contrato foram identificadas em 29/11 pela leitura do código da <code>developer</code> (serviços do frontend e rotas do backend). Elas precisam ser confirmadas e corrigidas com um teste do fluxo completo.</p>
+<h3 id="453-registro-das-etapas-do-ciclo">4.5.3 Registro das etapas do ciclo</h3>
+<p>O <a href="../../../doc-visao/6_cronograma/#ciclo-de-cada-iteracao">ciclo de cada iteração</a> e a <a href="../../../doc-visao/7_interacao/">seção 7</a> preveem planejamento, avaliação interna e validação ao final das iterações. Os registros existentes são:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Etapa</th>
+<th style="text-align: left;">Registros existentes</th>
+<th style="text-align: left;">Lacuna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Planejamento</td>
+<td style="text-align: left;">Ata de 30/10 (Ciclo 5); issues do GitHub a partir de 23/11 (#100 a #110, #138, #139 e #141).</td>
+<td style="text-align: left;">Iterações 6 e 7 sem registro de planejamento.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Avaliação interna</td>
+<td style="text-align: left;">Atas de 23/09, 11/10, 12/10 e 30/10.</td>
+<td style="text-align: left;">Nenhuma ata de avaliação interna a partir de 05/11 (Iterações 5 a 8).</td>
+</tr>
+<tr>
+<td style="text-align: left;">Revisão de código</td>
+<td style="text-align: left;">Aprovação registrada no GitHub nos PRs #57 e #65.</td>
+<td style="text-align: left;">Os demais PRs foram integrados pelo líder sem aprovação registrada.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testes</td>
+<td style="text-align: left;">Testes Pytest nos PRs de backend a partir do PR #55.</td>
+<td style="text-align: left;">Frontend sem testes automatizados; nenhum registro de teste de integração ou de regressão.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Validação com a cliente</td>
+<td style="text-align: left;">Levantamento (24/08), recorte do MVP (06/10), análise dos protótipos (04/11) e checklists de UC01, UC02 e UC06.</td>
+<td style="text-align: left;">Nenhuma avaliação do sistema implementado registrada; homologação prevista na Iteração 9.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pendencias-identificadas">Pendências identificadas</h3>
+<p>A classificação abaixo é uma proposta, a ser confirmada pela equipe. Pendências impeditivas permanecem visíveis até serem resolvidas.</p>
+<table>
+<thead>
+<tr>
+<th>Pendência</th>
+<th>Classificação</th>
+<th>Encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testes integrados e de regressão do MVP (nenhum registro)</td>
+<td>Impeditiva para "integrada e verificada" e para a homologação</td>
+<td>Iteração 9, antes da homologação</td>
+</tr>
+<tr>
+<td>Divergências de contrato entre frontend e backend: histórico de edições (PR #135 × PR #133), alocação (PR #71 × PR #148) e filtro por turma da busca (PR #129 × PR #148)</td>
+<td>Impeditiva: RF17 e a alocação são fluxos essenciais do MVP</td>
+<td>Corrigir na Iteração 9 e registrar o teste de cada fluxo</td>
+</tr>
+<tr>
+<td>Registros de DoD de UC04, UC05, UC07 e UC08 (não existem) e evidências complementares de UC01, UC02 e UC06 (testes, integração, revisão e RNFs)</td>
+<td>Impeditiva para a conclusão técnica</td>
+<td>Preencher os <a href="../../../doc-visao/registros-dod/">registros de DoD</a></td>
+</tr>
+<tr>
+<td>Homologação com a representante, migração piloto (5 fichas) e verificação de backup e restauração</td>
+<td>Impeditiva para a Transição</td>
+<td>Iteração 9 (até 01/12); tempo disponível reavaliado na Issue #125</td>
+</tr>
+<tr>
+<td>Tratamento do arquivo anterior na substituição de documentos (UC05, RF15)</td>
+<td>Não impeditiva para anexar e baixar; define o comportamento final de RF15</td>
+<td>Decisão da creche (ver <a href="../../../doc-visao/casos-uso/uc05/">UC05</a>)</td>
+</tr>
+<tr>
+<td>Valor do timeout do login (UC01)</td>
+<td>Não impeditiva</td>
+<td>Registrar o valor; consta no DoR do UC01</td>
+</tr>
+<tr>
+<td>Nome do estado de matrícula anterior à ativação e atualização do protótipo "Card do aluno" (UC04)</td>
+<td>Não impeditiva</td>
+<td>Consta no DoR do UC04</td>
+</tr>
+</tbody>
+</table>
+<p>Resolvidas desde a versão anterior: backend e tela do histórico de edições (issues #103 e #109; PRs #133 e #135), integração das fichas do UC04 (issue #110; PR #140) e implementação de anexar, substituir e baixar documentos (issues #138 e #141; PRs #149 e #142). A verificação integrada dessas entregas continua nas pendências acima.</p>
+<hr />
+<h2 id="historico-de-versoes">Histórico de Versões</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Data</th>
+<th>Descrição da Alteração</th>
+<th>Autor(es)</th>
+<th>Revisor(es)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../v1/4_estrategias/">1.0</a></td>
+<td>07/09/2026</td>
+<td>Criação inicial da seção de estratégias e escolha do OpenUP (Unidade 1).</td>
+<td>Gabriel Octacilio</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td><a href="../../v2/4_estrategias/">2.0</a></td>
+<td>12/10/2026</td>
+<td>Refinamento da adaptação do OpenUP, papéis e riscos (Unidade 2).</td>
+<td>Bryan</td>
+<td>Gabriel Octacilio</td>
+</tr>
+<tr>
+<td><a href="../../v2_1/4_estrategias/">2.1</a></td>
+<td>08/11/2026</td>
+<td>Inclusão das seções 4.1.2, 4.4 (decisões de arquitetura) e 4.5 (acompanhamento das iterações) (Issue #23).</td>
+<td>Bryan</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>16/11/2026</td>
+<td>Atualização das Iterações 4 a 7 no acompanhamento, registro de responsáveis/evidências e histórico de versões (Issue #23 / <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/73">PR #73</a>).</td>
+<td>Pedro Luca</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td><a href="../../v2_3/4_estrategias/">2.3</a></td>
+<td>16/11/2026</td>
+<td>Remoção de Histórias de Usuário da lista de artefatos e explicitação da adoção exclusiva de Casos de Uso (Issue #23).</td>
+<td>Pedro Luca</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td><a href="../../v3/4_estrategias/">3.0</a></td>
+<td>26/11/2026</td>
+<td>Correção da revisão da Visão: decisão sobre documentos físicos que continuam fora do sistema (risco de Migração) e medidas de controle de acesso, sessão e rastreabilidade na tabela 4.4.</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td>27/11/2026</td>
+<td>Correção da revisão do DoD: o acompanhamento das iterações (4.5) passou a informar a situação conforme o DoD (estrutura criada, interface iniciada, implementada etc.) em vez de "concluída", incluiu a Iteração 8 e a tabela de pendências classificadas.</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><a href="../../v3_2/4_estrategias/">3.2</a></td>
+<td>28/11/2026</td>
+<td>Correção de termos na categoria Segurança da seção 4.4 (Decisões de Arquitetura): JWT e Bcrypt compõem a solução, mas evitar tratá-las como garantia suficiente por si só, agora passam a ser descritos como medidas que contribuem para impedir acessos não autorizados e vazamento de senhas.</td>
+<td>Jorge Vásquez</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td><strong>3.3 (Atual)</strong></td>
+<td>29/11/2026</td>
+<td>Conciliação do Acompanhamento das Iterações (4.5) com o cronograma: mesma numeração e períodos do cronograma; 4.5 passa a registrar resultados, evidências (PRs, testes, revisões e atas), avaliação e decisões de cada iteração; novas subseções com a situação de cada caso de uso do MVP e o registro das etapas do ciclo; pendências atualizadas. Restaurada na 4.4 a redação da versão 3.2 sobre Segurança, perdida na resolução de um conflito de merge (Issue #113).</td>
+<td>Lucas Peixoto</td>
+<td>A definir</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/modal.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-caminho.js"></script>
+      
+    
+  </body>
+</html>

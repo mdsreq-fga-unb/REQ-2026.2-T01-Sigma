@@ -1,0 +1,1339 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação de requisitos de software para o projeto SIGMA">
+      
+      
+        <meta name="author" content="Equipe SIGMA">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>10 backlog - SIGMA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-minimo-produto-viavel-mvp" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../.." title="SIGMA" class="md-header__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SIGMA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10 backlog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="SIGMA" class="md-nav__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    SIGMA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e Projeto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão do Produto e Projeto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/1_cenarioAtual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Cenário Atual do Cliente e do Negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/2_solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Solução Proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/3_intervencao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Intervenção Social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/4_estrategias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Estratégias de engenharia de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/5_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/6_cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Cronograma e entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/7_interacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Interação entre Equipe e Cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/8_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 Catálogo Unificado de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/9_dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 DoR & DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/10_backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/11_licoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 Lições Aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/registros-dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 Registros de DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../atividades/atividade_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    atividade 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/ata1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião unidade 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Especificação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc-visao/casos-uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Casos de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../videos/entrega-videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega de vídeos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#101-criterios-e-regras-de-priorizacao-do-mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Critérios e Regras de Priorização do MVP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-integracao-com-o-catalogo-unificado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Integração com o Catálogo Unificado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103-validacao-do-mvp-com-o-stakeholder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Validação do MVP com o Stakeholder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#historico-de-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Histórico de Versões
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="admonition info">
+<p class="admonition-title">Versão Arquivada (v2.4 — 29/11/2026)</p>
+<p>Esta é uma cópia histórica anterior à apresentação do incremento disponível do MVP (Issue #124). <a href="../../../doc-visao/10_backlog/">Acessar a versão atual</a>.</p>
+</div>
+<h1 id="10-minimo-produto-viavel-mvp">10. Mínimo Produto Viável (MVP)</h1>
+<p>O escopo do <strong>Mínimo Produto Viável (MVP)</strong> do sistema <strong>SIGMA</strong> foi estruturado a partir do <a href="../../../doc-visao/8_requisitos/">Catálogo Unificado de Requisitos</a>, tendo os <strong>Casos de Uso (UC)</strong> como representação oficial das necessidades operacionais da Creche Estação Vida.</p>
+<p>Esta página documenta as <strong>regras e critérios de priorização</strong> adotados para definir o recorte do produto, justificando os itens selecionados para a primeira entrega operacional e os itens planejados para versões posteriores.</p>
+<hr />
+<p><span id="102-priorizacao-do-backlog-e-mvp"></span>
+<span id="criterios-priorizacao"></span></p>
+<h2 id="101-criterios-e-regras-de-priorizacao-do-mvp">10.1 Critérios e Regras de Priorização do MVP</h2>
+<p>A seleção dos componentes do MVP baseou-se na ponderação conjunta entre o <strong>Valor de Negócio</strong> (demandado pela creche) e o <strong>Esforço Técnico</strong> (avaliado pela equipe de engenharia), complementada por diretrizes de conformidade regulatória.</p>
+<h3 id="1-regra-de-valor-de-negocio-cliente-e-usuarios">1. Regra de Valor de Negócio (Cliente e Usuários)</h3>
+<p>O valor de cada necessidade funcional foi qualificado em reuniões participativas com a diretoria e a secretaria da Creche Estação Vida, aplicando os seguintes parâmetros:</p>
+<ul>
+<li>
+<p><strong>Escala de Impacto no Negócio (1 a 4):</strong></p>
+<ul>
+<li><strong>Nível 4 (Crítico):</strong> Resolve o gargalo mais severo da instituição (redução da dependência de fichas em papel, prevenção de perda de dados de crianças, proteção de acesso). Sem este item, o sistema é inoperável.</li>
+<li><strong>Nível 3 (Alto):</strong> Agrega eficiência expressiva ao fluxo diário (edição segura de fichas, upload/download de comprovantes em PDF, agilidade de busca).</li>
+<li><strong>Nível 2 (Médio):</strong> Funcionalidades de conveniência ou processos secundários (quadro de avisos interno, relatórios complementares).</li>
+<li><strong>Nível 1 (Baixo):</strong> Ajustes cosméticos ou demandas dispensáveis na fase inicial.</li>
+</ul>
+</li>
+<li>
+<p><strong>Classificação MoSCoW:</strong></p>
+<ul>
+<li><strong>Must Have (Obrigatório):</strong> Essencial para o ciclo de matrículas e gestão escolar básica. Compõe o núcleo do MVP.</li>
+<li><strong>Should Have (Importante):</strong> Requisitos altamente recomendados, mantidos no MVP quando não comprometem o cronograma principal.</li>
+<li><strong>Could Have (Desejável):</strong> Recursos agregadores de conveniência, incorporados apenas mediante folga técnica.</li>
+<li><strong>Won't Have (Pós-MVP):</strong> Funcionalidades explicitamente acordadas com o cliente como escopo futuro.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="2-regra-de-esforco-tecnico-e-capacidade-de-engenharia">2. Regra de Esforço Técnico e Capacidade de Engenharia</h3>
+<p>O esforço para concretização de cada requisito foi estimado pela equipe técnica considerando três dimensões (escala 1 a 4):</p>
+<ol>
+<li><strong>Esforço de Desenvolvimento ($E$):</strong> Volume estimado de horas de codificação e escrita de testes.</li>
+<li><strong>Complexidade Algorítmica e de Integração ($C$):</strong> Grau de incerteza da lógica de negócio, persistência de arquivos sensíveis e relacionamentos de dados.</li>
+<li><strong>Lacuna de Competência da Equipe ($L$):</strong> Necessidade de curva de aprendizado nas tecnologias e ferramentas empregadas.</li>
+</ol>
+<p>O <strong>Esforço Consolidado</strong> resulta da média ponderada dessas dimensões, servindo de base para o cálculo de custo-benefício.</p>
+<hr />
+<h3 id="3-relacao-custo-beneficio-valor-vs-esforco">3. Relação Custo-Benefício (Valor vs. Esforço)</h3>
+<p>A priorização do MVP busca maximizar a entrega de valor com a menor complexidade de execução no menor ciclo de tempo:</p>
+<p>$$\text{Razão de Prioridade} = \frac{\text{Valor de Negócio Médio}}{\text{Esforço Técnico Consolidado}}$$</p>
+<p>Itens com razão $\ge 2.0$ e classificados como <em>Must Have</em> receberam prioridade imediata para integrar o MVP. Itens com menor razão ou de caráter acessório foram alocados para o backlog pós-MVP.</p>
+<h4 id="resumo-do-calculo-vigente-e-excecoes-referencia-v21">Resumo do cálculo vigente e exceções (referência: <a href="../../v2_1/10_backlog/#consolidacao-das-avaliacoes">v2.1</a>)</h4>
+<p>A tabela completa com os valores individuais de <strong>Valor de Negócio</strong> e <strong>Esforço Técnico Consolidado</strong> por requisito encontra-se registrada na <a href="../../v2_1/10_backlog/#consolidacao-das-avaliacoes">Consolidação das Avaliações (v2.1)</a>. Aplicando $\text{Razão} = \text{Valor} / \text{Esforço}$ sobre aqueles valores:</p>
+<ul>
+<li><strong>No MVP com razão $\ge 2{,}0$:</strong> <code>RF05</code> ($4 / 1{,}3 = 3{,}08$), <code>RF06</code> e <code>RF07</code> ($4 / 1{,}6 = 2{,}50$), <code>RF13</code> ($4 / 1{,}3 = 3{,}08$), <code>RF14</code> ($4 / 1{,}6 = 2{,}50$), <code>RF15</code> ($3 / 1{,}3 = 2{,}31$), <code>RF18</code>, <code>RF21</code>, <code>RF22</code> e <code>RF24</code> ($4 / 1{,}0 = 4{,}00$), além de <code>RF23</code> ($3 / 1{,}0 = 3{,}00$, consolidado posteriormente na <code>RN15</code>).</li>
+<li><strong>Exceções incluídas no MVP com razão $&lt; 2{,}0$ (dependência e valor para a jornada):</strong> <code>RF08</code> ($4 / 2{,}6 = 1{,}54$), <code>RF09</code> ($4 / 2{,}6 = 1{,}54$), <code>RF10</code> ($3 / 2{,}6 = 1{,}15$), <code>RF16</code> ($3 / 2{,}3 = 1{,}30$) e <code>RF17</code> ($3 / 2{,}0 = 1{,}50$) ficaram abaixo do limiar por exigirem maior esforço técnico e integração de fichas/PDFs, mas foram mantidos no MVP por serem <em>Must Have</em> e indispensáveis ao ciclo de matrícula.</li>
+<li><strong>Exceções adiadas para Pós-MVP com razão $\ge 2{,}0$ (acordo de escopo):</strong> <code>RF11</code>, <code>RF12</code> e <code>RF19</code> atingiram razão $2{,}00$ ($2 / 1{,}0$) pelo baixo esforço estimado, mas foram adiados para o Pós-MVP (<em>Won't Have</em>) na validação de 06/10/2026 por não serem essenciais à operação inicial de 2026. Já <code>RF01</code>–<code>RF04</code> ($2 / 2{,}0 = 1{,}00$) e <code>RF20</code> ($2 / 1{,}3 = 1{,}54$) ficaram abaixo do limiar e permanecem no Pós-MVP.</li>
+</ul>
+<hr />
+<h3 id="4-requisitos-nao-funcionais-transversais-obrigatorios">4. Requisitos Não Funcionais Transversais Obrigatórios</h3>
+<p>Diferente das capacidades funcionais que foram modularizadas em casos de uso, certos requisitos não funcionais constituem <strong>condições de conformidade transversal indispensável</strong> em todos os fluxos do MVP:</p>
+<ul>
+<li><strong>Proteção e Privacidade de Dados (LGPD):</strong> Obrigação legal absoluta no manuseio de dados de menores e responsáveis vulneráveis.</li>
+<li><strong>Segurança de Acesso e Autenticação:</strong> Restrição de acessos não autenticados aos registros da creche. Essa restrição é uma das medidas do conjunto descrito em <a href="../../../doc-visao/2_solucao/#21-objetivo-geral-do-produto">2.1 da Solução Proposta</a> e, isoladamente, não demonstra que todas as necessidades de privacidade e proteção dos dados estejam atendidas.</li>
+</ul>
+<hr />
+<h2 id="102-integracao-com-o-catalogo-unificado">10.2 Integração com o Catálogo Unificado</h2>
+<p>A indicação individual do recorte de cada Caso de Uso no MVP está consolidada diretamente nos cards do <strong><a href="../../../doc-visao/8_requisitos/">Catálogo Unificado de Requisitos</a></strong>, identificada visualmente por badges de status e acessível através do filtro de MVP da página.</p>
+<p>Para consultar a especificação completa, capacidades funcionais, requisitos de qualidade e regras de negócio de cada item, utilize os modais interativos e as opções de filtragem disponíveis no catálogo unificado. Nos casos de uso com recorte parcial (<strong>UC04</strong> e <strong>UC06</strong>), o catálogo identifica explicitamente os requisitos de Pós-MVP.</p>
+<h3 id="1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues">10.2.1 Ordem de execução, recorte por fluxos e relação com issues</h3>
+<p>A tabela abaixo explicita a separação entre fluxos do <strong>MVP</strong> e do <strong>Pós-MVP</strong>, a ordem de dependência técnica adotada na Construção e a relação com as issues de implementação abertas durante o ciclo (especialmente <code>#100</code>–<code>#103</code> e <code>#108</code>–<code>#110</code>, criadas em 24/11 e já encerradas nas Iterações 8 e 9). A situação detalhada de DoD de cada item é acompanhada em <a href="../../../doc-visao/4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Caso de Uso / Recorte</th>
+<th>Fluxos e RFs no MVP</th>
+<th>Fluxos e RFs Pós-MVP</th>
+<th>Dependências</th>
+<th>Issues relacionadas e estado (29/11/2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="../../../doc-visao/casos-uso/uc01/">UC01 — Gerenciar Autenticação</a></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE05</code> (<code>RF06</code>, <code>RF07</code>)</td>
+<td>Nenhum</td>
+<td>Base do sistema</td>
+<td><strong>Implementada</strong> (Iteração 6; <code>PR #55</code>, <code>PR #60</code>).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../../../doc-visao/casos-uso/uc02/">UC02 — Gerenciar Usuários Administrativos</a></td>
+<td><code>FP01</code>, <code>FA01</code>–<code>FA03</code>, <code>FE01</code>–<code>FE06</code> (<code>RF05</code>)</td>
+<td>Nenhum</td>
+<td><code>UC01</code></td>
+<td><strong>Implementada</strong> (Iteração 6; <code>PR #61</code>, <code>PR #60</code>).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../../../doc-visao/casos-uso/uc06/">UC06 — Gerenciar Estrutura Escolar</a> <em>(Parcial)</em></td>
+<td><code>FP01</code> (<code>RF18</code> — Etapa) e <code>FP02</code> (<code>RF24</code> — Turma já vinculada à etapa)</td>
+<td><code>FA03</code>/<code>FA04</code> (<code>RF20</code> — vínculo separado; <code>RF19</code> — inativação)</td>
+<td><code>UC01</code></td>
+<td><strong>Implementada</strong> no recorte MVP (Iteração 6; <code>PR #57</code>, <code>PR #60</code>).</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../../../doc-visao/casos-uso/uc04/">UC04 — Gerenciar Fichas de Matrícula</a> <em>(Parcial)</em></td>
+<td><code>FP01</code> (card no estado <code>"Pendente"</code> e fichas), <code>FA01</code> (edição), <code>FA04</code> (histórico), <code>FA05</code> (<code>RF08</code>–<code>RF10</code>, <code>RF17</code>)</td>
+<td><code>FA02</code>/<code>FA03</code>/<code>FE03</code> (<code>RF11</code> — inativar; <code>RF12</code> — reativar)</td>
+<td><code>UC01</code>, <code>UC06</code> (etapa)</td>
+<td><strong>Implementada</strong> (Iterações 8 e 9): <code>#101</code> (novo aluno), <code>#102</code> (visão geral do card), <code>#103</code> (histórico front), <code>#107</code> (termo), <code>#108</code> (card/ativação back), <code>#109</code> (histórico back), <code>#110</code> (integração fichas front) — todas encerradas; integração do histórico pendente de ajuste de contrato.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../../../doc-visao/casos-uso/uc05/">UC05 — Gerenciar Documentos Digitais</a></td>
+<td><code>FP01</code> (<code>RF14</code> — anexar), <code>FA01</code> (<code>RF15</code> — substituir), <code>FA02</code> (<code>RF16</code> — baixar PDF)</td>
+<td>Exclusão de documentos não integra o escopo</td>
+<td><code>UC04</code></td>
+<td><strong>Implementada</strong> após code freeze (Iteração 9; <code>#138</code>, <code>#141</code>, <code>PR #142</code>, <code>PR #149</code>); decisão de retenção de <code>RF15</code> pendente com a creche.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../../../doc-visao/casos-uso/uc07/">UC07 — Alocar Alunos</a></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE06</code> (<code>RF13</code>, <code>RF21</code>, <code>RF22</code>)</td>
+<td>Nenhum</td>
+<td><code>UC04</code>, <code>UC06</code></td>
+<td><strong>Implementada no backend</strong> (<code>PR #148</code>, 28/11); modal no front (<code>PR #71</code>) com <strong>integração pendente</strong> (<code>turmaId</code> × <code>id_turma</code>).</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../../../doc-visao/casos-uso/uc08/">UC08 — Consultar Registros (Busca)</a></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE03</code> (<code>RF21</code>, <code>RF22</code>)</td>
+<td>Nenhum</td>
+<td><code>UC04</code>, <code>UC06</code></td>
+<td><strong>Implementada; integração parcial</strong>: <code>#100</code> (lista e busca front, encerrada; <code>PR #129</code>) e busca no backend (<code>PR #148</code>); filtro por turma com divergência (<code>turmaId</code> × <code>id_turma</code>).</td>
+</tr>
+<tr>
+<td>—</td>
+<td><a href="../../../doc-visao/casos-uso/uc03/">UC03 — Gerenciar Quadro de Avisos</a></td>
+<td>Nenhum</td>
+<td><code>FP01</code>–<code>FP04</code> (<code>RF01</code>–<code>RF04</code>)</td>
+<td><code>UC01</code>, <code>UC02</code></td>
+<td><strong>Pós-MVP</strong> (decisão de 06/10/2026).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="103-validacao-do-mvp-com-o-stakeholder">10.3 Validação do MVP com o Stakeholder</h2>
+<p>A composição e os critérios do MVP foram formalmente apresentados e validados com <strong>Cirlene Sena</strong>, diretora e coordenadora da <strong>Creche Estação Vida</strong> (stakeholder principal):</p>
+<ul>
+<li><strong>Aprovação do Recorte:</strong> A coordenadora confirmou que os 7 Casos de Uso selecionados (UC01, UC02, UC04, UC05, UC06, UC07 e UC08) atendem plenamente ao objetivo de <em>mínimo produto indispensável para operação</em>, cobrindo o ciclo crítico de matrículas das fichas de 2026 e reduzindo o uso de papel nesse ciclo.</li>
+<li><strong>Adiamento Consciente:</strong> Foi acordado entre cliente e equipe técnica o adiamento do mural de avisos (UC03) e das operações complexas de inativação/reativação (RF11, RF12, RF19, RF20) para o ciclo pós-MVP.</li>
+<li><strong>Papel físico durante o piloto e a transição:</strong> O MVP não dispensa o papel. Fichas anteriores a 2026 e fichas de 2026 não migradas continuam físicas; no piloto (5 fichas, até 01/12/2026), os originais físicos permanecem arquivados para conferência; a substituição gradual do papel está prevista para 2027. Detalhes em <a href="../../../doc-visao/2_solucao/#26-viabilidade-da-proposta">2.6 da Solução Proposta</a>.</li>
+<li><strong>Exclusão de documentos:</strong> Não faz parte do MVP. O UC05 cobre anexar, substituir e baixar documentos; uma eventual exclusão exigiria novo requisito, com perfil autorizado, confirmação e regra de preservação das informações (ver nota de CP5 em <a href="../../../doc-visao/2_solucao/#23-caracteristicas-de-produto">2.3</a>).</li>
+<li><strong>Evidências:</strong> Os registros detalhados da validação estão disponíveis na seção <a href="../../../reunioes/ata1/">Atas de Reunião - Unidade 2</a>.</li>
+</ul>
+<hr />
+<h2 id="historico-de-versoes">Histórico de Versões</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Data</th>
+<th>Descrição da Alteração</th>
+<th>Autor(es)</th>
+<th>Revisor(es)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../v2/10_backlog/">2.0</a></td>
+<td>12/10/2026</td>
+<td>Backlog V1.1, priorização MoSCoW e definição inicial do MVP (Unidade 2).</td>
+<td>Gabriel Octacilio</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td><a href="../../v2_1/10_backlog/">2.1</a></td>
+<td>07/11/2026</td>
+<td>Reestruturação do backlog e correção dos cálculos de priorização (Issues #31 e #32).</td>
+<td>Pedro Luca</td>
+<td>Gabriel Octacilio</td>
+</tr>
+<tr>
+<td><a href="../../v2_2/10_backlog/">2.2</a></td>
+<td>09/11/2026</td>
+<td>Conversão para critérios do MVP integrados ao Catálogo Unificado (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63">PR #63</a>).</td>
+<td>Pedro Luca</td>
+<td>Equipe SIGMA</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>26/11/2026</td>
+<td>Correção da revisão da Visão: recorte do MVP não "dispensa" papel físico, exclusão de documentos fora do escopo e segurança apresentada como conjunto de medidas.</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><strong>2.4 (Atual)</strong></td>
+<td>29/11/2026</td>
+<td>Explicitados os cálculos de prioridade (<code>Valor / Esforço</code>, limiar <code>2,0</code>) e suas exceções, além da ordem de execução, recorte por fluxos de <code>UC04</code>/<code>UC06</code> e relação com as issues <code>#100</code>–<code>#103</code>, <code>#108</code>–<code>#110</code> e <code>#138</code>–<code>#141</code> (Issue #123).</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/modal.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-caminho.js"></script>
+      
+    
+  </body>
+</html>

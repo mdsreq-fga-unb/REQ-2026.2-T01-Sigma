@@ -1000,6 +1000,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#versao-35-incremento-disponivel-do-mvp-e-suas-dependencias-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão 3.5 — Incremento disponível do MVP e suas dependências (29/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versao-34-alinhamento-de-diagramas-prototipos-e-fluxos-as-decisoes-vigentes-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão 3.4 — Alinhamento de diagramas, protótipos e fluxos às decisões vigentes (29/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versao-33-conciliacao-do-acompanhamento-das-iteracoes-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão 3.3 — Conciliação do acompanhamento das iterações (29/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versao-30-correcoes-da-revisao-do-dod-e-do-acompanhamento-das-iteracoes-27112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão 3.0 — Correções da revisão do DoD e do acompanhamento das iterações (27/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versao-23-correcoes-das-revisoes-da-visao-e-dos-requisitos-do-mvp-26112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão 2.3 — Correções das revisões da Visão e dos requisitos do MVP (26/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#versao-22-revisao-intermediaria-da-unidade-3-16112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1062,6 +1117,862 @@
 
 <h1 id="historico-de-versoes-dos-artefatos">Histórico de Versões dos Artefatos</h1>
 <p>Esta página centraliza o acesso às versões anteriores dos documentos do projeto SIGMA, permitindo acompanhar a evolução e o amadurecimento dos artefatos ao longo das unidades e iterações sem poluir a barra de navegação principal.</p>
+<h2 id="versao-35-incremento-disponivel-do-mvp-e-suas-dependencias-29112026">Versão 3.5 — Incremento disponível do MVP e suas dependências (29/11/2026)</h2>
+<p>Snapshots anteriores ao registro do incremento (Issue #124: MVP — apresentar o incremento efetivamente disponível e suas dependências):</p>
+<ul>
+<li><a href="v3_4/10_backlog/">10. Mínimo Produto Viável (v2.4)</a></li>
+<li><a href="v3_4/10_backlog_v2_3/">10. Mínimo Produto Viável (v2.3, anterior à Issue #123)</a></li>
+<li><a href="v3_4/4_estrategias/">4. Estratégias de Engenharia de Software (v3.4)</a></li>
+</ul>
+<h3 id="registro-de-alteracoes-da-versao-35">Registro de alterações da versão 3.5</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>O que mudou</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nova seção 10.4, com o método da verificação: o sistema executado nos commits de 16/11 (<code>8082ea1</code>) e de 29/11 (<code>851d73e</code>), com dados fictícios e o registro de cada requisição</td>
+<td>O cronograma registra planejamento, e PRs e telas não mostram que o fluxo funciona</td>
+<td><a href="../doc-visao/10_backlog/#104-incremento-disponivel-e-dependencias">10.4</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Distinção entre testes automatizados, demonstração técnica, validação com a cliente e liberação para operação</td>
+<td>São resultados diferentes, e um não substitui o outro</td>
+<td><a href="../doc-visao/10_backlog/#1041-resultados-de-verificacao">10.4.1</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Incremento da entrega da Unidade 3: só a navegação com dados fictícios (mock) era demonstrável; com o backend real, o login respondia 503 de 15/11 a 20/11</td>
+<td>Não estava claro o que estava integrado e demonstrável em 16/11</td>
+<td><a href="../doc-visao/10_backlog/#1042-incremento-na-entrega-da-unidade-3-16112026">10.4.2</a>; <a href="../doc-visao/4_estrategias/#451-resultados-por-iteracao">4.5.1, Iteração 7</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Jornada de 29/11 passo a passo, com a resposta do backend: login, usuários, estrutura escolar, card, fichas e PDFs funcionam pela tela; histórico, vínculo com a turma e documentos não; a busca funciona em parte</td>
+<td>Indicar o estado real de cada passo da jornada, inclusive os que não funcionam</td>
+<td><a href="../doc-visao/10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mesma jornada no PR #145, ainda aberto: corrige histórico, vínculo, lista e documentos, mas precisa resolver as duas pontas de migração, a resposta 401 da troca de senha e a busca com maiúsculas antes de ser integrado</td>
+<td>Mostrar o estado das correções em andamento das quais o piloto depende</td>
+<td><a href="../doc-visao/10_backlog/#correcoes-em-andamento-no-pr-145">10.4.3</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Verificações realizadas e pendentes: 683 testes do backend, nenhum teste do frontend, sem testes de integração registrados e sem avaliação do sistema pela cliente</td>
+<td>Relacionar o que foi demonstrado ao que ainda falta verificar</td>
+<td><a href="../doc-visao/10_backlog/#1044-verificacoes-realizadas-e-pendentes">10.4.4</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Capacidades e condições de segurança, backup, suporte, ambiente e validação exigidas pelo piloto de cinco fichas e pela operação em 2027, com a situação de cada uma e as dependências do piloto</td>
+<td>O piloto e a operação usam dados reais e exigem condições diferentes</td>
+<td><a href="../doc-visao/10_backlog/#1045-piloto-de-cinco-fichas-e-operacao-em-2027">10.4.5</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>4.5.2 corrigida: a tela de documentos não chama o backend (a versão 3.3 dizia que usava as rotas); divergências do histórico e do vínculo confirmadas; novas divergências na lista de alunos</td>
+<td>Manter o acompanhamento coerente com o resultado da execução</td>
+<td><a href="../doc-visao/4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pendências: divergências ampliadas; novos itens para o ambiente hospedado, o responsável pela manutenção e os defeitos de mensagens</td>
+<td>Tornar visíveis as dependências do piloto e da operação</td>
+<td><a href="../doc-visao/4_estrategias/#pendencias-identificadas">4.5, Pendências</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Situação dos casos de uso na 10.2.1 (criada pela Issue #123) alinhada ao resultado da verificação: UC05 implementada só no backend; divergências de UC04, UC07 e UC08 confirmadas, com a correção no PR #145</td>
+<td>Manter a página coerente depois da integração da Issue #123</td>
+<td><a href="../doc-visao/10_backlog/#1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues">10.2.1</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="versao-34-alinhamento-de-diagramas-prototipos-e-fluxos-as-decisoes-vigentes-29112026">Versão 3.4 — Alinhamento de diagramas, protótipos e fluxos às decisões vigentes (29/11/2026)</h2>
+<p>Snapshots anteriores ao alinhamento (Issue #118: Representação — alinhar diagramas, protótipos e fluxos às decisões vigentes):</p>
+<ul>
+<li><a href="v3_3/4_estrategias/">4. Estratégias de Engenharia de Software (v3.3)</a></li>
+<li><a href="v3_3/casos-uso/">Casos de Uso – índice</a></li>
+<li><a href="v3_3/uc01/">UC01</a>, <a href="v3_3/uc02/">UC02</a>, <a href="v3_3/uc04/">UC04</a>, <a href="v3_3/uc05/">UC05</a>, <a href="v3_3/uc06/">UC06</a>, <a href="v3_3/uc07/">UC07</a> e <a href="v3_3/uc08/">UC08</a></li>
+<li>Diagramas de atividades em PDF de 16/11/2026, substituídos pelos diagramas das páginas: <a href="v3_3/Diagrama_Atividades_UC01.pdf">UC01</a>, <a href="v3_3/Diagrama_Atividades_UC02.pdf">UC02</a> e <a href="v3_3/Diagrama_Atividades_UC06.pdf">UC06</a></li>
+</ul>
+<h3 id="registro-de-alteracoes-da-versao-34">Registro de alterações da versão 3.4</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>O que mudou</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Novo diagrama de casos de uso (UML) com os sete casos de uso do MVP, os atores Secretária e Administrador (generalização) e a indicação dos fluxos Pós-MVP de UC04 e UC06</td>
+<td>Pedido da issue: diagrama com todos os casos de uso do MVP</td>
+<td><a href="../doc-visao/casos-uso/#diagrama-de-casos-de-uso-do-mvp">Casos de Uso</a>; <code>assets/diagramas/casos-uso-mvp.svg</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>UC01: valor do timeout do login registrado (10 segundos, conforme a implementação; era 2 segundos até 25/11) no FA02, no FE03, na tabela de conceitos e no diagrama; DoR atualizado</td>
+<td>O diagrama e o fluxo só podiam ser fechados após a definição do timeout, que continuava "não definido"</td>
+<td><a href="../doc-visao/casos-uso/uc01/">UC01</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>UC02: diagrama de atividades declarado como recorte (tabela de fluxos cobertos) e novo diagrama de inativação e reativação (FA02, FA03, FE05, FE06)</td>
+<td>O diagrama cobria só o cadastro e podia ser lido como representação completa</td>
+<td><a href="../doc-visao/casos-uso/uc02/#61-diagrama-de-atividades">UC02, 6.1</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>UC06: recorte do diagrama declarado (FA03, FA04 e FE05 fora); legendas das Figuras 1, 3 e 4 corrigidas (RF20 e RF19 são Pós-MVP; o modal de nova turma representa o RF24)</td>
+<td>Indicar o escopo que cada representação cobre</td>
+<td><a href="../doc-visao/casos-uso/uc06/">UC06</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>UC04: RF23 substituído pela RN15 no texto alternativo da Figura 12 e na cadeia do DOR03; aviso sobre a situação "Ativo" das Figuras 2, 4 e 10 (o sistema usa "Pendente", RN03) e sobre as figuras Pós-MVP</td>
+<td>As legendas ainda citavam um requisito consolidado na RN15, e o protótipo contradiz a RN03</td>
+<td><a href="../doc-visao/casos-uso/uc04/#9-prototipo">UC04, seção 9</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>UC02, UC05 e UC08: legendas e avisos sobre diferenças entre o protótipo e as decisões vigentes (regra de senha, arquivo anterior na substituição, situação "Pendente")</td>
+<td>Representações devem acompanhar as declarações vigentes</td>
+<td><a href="../doc-visao/casos-uso/#prototipos-e-validacao">Protótipos e validação</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nova seção "Protótipos e validação" relacionando as reuniões de 30/10 e 04/11 ao que foi apresentado e aos ajustes; complemento na ata de 04/11; DOR05 de UC01, UC02 e UC04 a UC08 passou a citar a ata e a dizer que ela não lista as telas</td>
+<td>Distinguir a existência do protótipo do seu uso para validar o entendimento; os DoR atribuíam a validação "às secretárias" e listavam telas que a ata não registra</td>
+<td><a href="../doc-visao/casos-uso/#prototipos-e-validacao">Casos de Uso</a>; <a href="../reunioes/ata1/">ata de 04/11</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Títulos de duas abas das atas corrigidos: 30/10 ("Alinhamento técnico e início do desenvolvimento") e 12/10 ("Ensaio da apresentação da Unidade 2", antes rotulada 11/11)</td>
+<td>Os títulos chamavam de "validação do protótipo" reuniões internas, uma delas com data errada</td>
+<td><a href="../reunioes/ata1/">Atas</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pendências da 4.5: resolvidos o timeout e o nome do estado anterior à ativação; incluídas a atualização dos protótipos e a transcrição das telas de 04/11</td>
+<td>Manter a 4.5 coerente com as páginas alteradas</td>
+<td><a href="../doc-visao/4_estrategias/#pendencias-identificadas">4.5, Pendências</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="versao-33-conciliacao-do-acompanhamento-das-iteracoes-29112026">Versão 3.3 — Conciliação do acompanhamento das iterações (29/11/2026)</h2>
+<p>Snapshots anteriores à conciliação (Issue #113: Processo de ESW — conciliar o acompanhamento das iterações e suas evidências):</p>
+<ul>
+<li><a href="v3_2/4_estrategias/">4. Estratégias de Engenharia de Software (v3.2)</a></li>
+<li><a href="v3_2/6_cronograma/">6. Cronograma e Entregas (v3.2)</a></li>
+</ul>
+<h3 id="registro-de-alteracoes-da-versao-33">Registro de alterações da versão 3.3</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>O que mudou</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>O cronograma passou a ser a referência dos ciclos (numeração, período, escopo e situação); a 4.5 passou a registrar só resultados, evidências, avaliação e decisões, com a mesma numeração</td>
+<td>A 4.5 usava a numeração do plano por Características de Produto de 10/10 e o cronograma a numeração por caso de uso de 16/11, com escopos diferentes para as Iterações 4, 5 e 6</td>
+<td><a href="../doc-visao/4_estrategias/#45-acompanhamento-das-iteracoes">4.5</a>; <a href="../doc-visao/6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nova seção Replanejamentos no cronograma, com as mudanças de plano de 10/10, 30/10, 16/11 e 29/11 e a correspondência entre cada Característica de Produto e a iteração em que foi realizada</td>
+<td>Tornar consultável o que foi planejado, realizado e replanejado</td>
+<td><a href="../doc-visao/6_cronograma/#replanejamentos">6. Cronograma, Replanejamentos</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Situação das Iterações 3, 4, 5, 8 e 9 corrigida no cronograma; "Concluída" trocada por "Escopo entregue" no nível da iteração</td>
+<td>Iteração 3 citava validação de protótipos em 04/11, fora do período; Iteração 4 constava como concluída sem nenhum commit no período; Iteração 5 tinha o escopo reescrito a partir do realizado e a ata de 30/10 registra outra meta; Iterações 8 e 9 estavam desatualizadas; o DoD reserva "concluída" à conclusão técnica</td>
+<td><a href="../doc-visao/6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.5 reescrita por iteração (1 a 9), com PRs, testes, revisões, atas, decisões e "sem registro" onde não há evidência</td>
+<td>Relacionar cada ciclo à avaliação interna, aos resultados e às decisões de continuidade</td>
+<td><a href="../doc-visao/4_estrategias/#451-resultados-por-iteracao">4.5.1</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Novas subseções 4.5.2 (situação de cada caso de uso do MVP, separando backend, frontend, integração e validação) e 4.5.3 (registros e lacunas de cada etapa do ciclo)</td>
+<td>Um PR, uma tabela ou uma tela isolados não comprovam uma capacidade de ponta a ponta</td>
+<td><a href="../doc-visao/4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a>; <a href="../doc-visao/4_estrategias/#453-registro-das-etapas-do-ciclo">4.5.3</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pendências atualizadas: resolvidas as das issues #103, #109, #110, #138 e #141; incluídas as divergências de contrato entre frontend e backend, os testes integrados e a homologação</td>
+<td>Refletir o estado da <code>developer</code> em 29/11</td>
+<td><a href="../doc-visao/4_estrategias/#pendencias-identificadas">4.5, Pendências</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Restaurada na 4.4 a redação "Contribui para impedir acessos não autorizados"</td>
+<td>A alteração da versão 3.2 se perdeu na resolução de um conflito de merge em 28/11</td>
+<td><a href="../doc-visao/4_estrategias/#44-decisoes-de-arquitetura-seguranca-e-riscos">4.4</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="versao-30-correcoes-da-revisao-do-dod-e-do-acompanhamento-das-iteracoes-27112026">Versão 3.0 — Correções da revisão do DoD e do acompanhamento das iterações (27/11/2026)</h2>
+<p>Snapshots anteriores às correções (Issue #122: uso de "concluída" no acompanhamento das iterações):</p>
+<ul>
+<li><a href="v3/4_estrategias/">4. Estratégias de Engenharia de Software (v3.0)</a></li>
+<li><a href="v3/6_cronograma/">6. Cronograma e Entregas (v3.0)</a></li>
+<li><a href="v2_1/9_dor_dod/">9. DoR e DoD (v2.1)</a></li>
+</ul>
+<h3 id="registro-de-alteracoes-da-versao-30">Registro de alterações da versão 3.0</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>O que mudou</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Criada a definição das situações usadas no acompanhamento (estrutura criada, interface iniciada, implementada, integrada e verificada, tecnicamente concluída, aguardando homologação, homologada) e as regras de uso da palavra "concluída"</td>
+<td>O acompanhamento usava "concluída" para entregas em que as evidências descreviam só parte da funcionalidade</td>
+<td><a href="../doc-visao/9_dor_dod/#situacoes-utilizadas-no-acompanhamento-das-iteracoes">9. DoR e DoD</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>4.5, Iteração 4: "Concluída" passou a "Parcial": controle de acesso implementado; cadastro de cards com estrutura criada e interface iniciada</td>
+<td>Os PRs de migração, autenticação e telas não demonstram o cadastro de cards integrado</td>
+<td><a href="../doc-visao/4_estrategias/#45-acompanhamento-das-iteracoes">4.5, Iteração 4</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>4.5, Iteração 5: "Concluída" passou a "Parcial: estrutura criada e interface iniciada"; histórico de edições e integração não demonstrados; pendência vinculada às issues de 23/11 e 24/11</td>
+<td>Tabelas e telas não equivalem a edição e histórico integrados; o cronograma prevê as fichas e o histórico na Iteração 8</td>
+<td><a href="../doc-visao/4_estrategias/#45-acompanhamento-das-iteracoes">4.5, Iteração 5</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.5, Iteração 6: "Concluída" passou a "Parcial: estrutura criada e infraestrutura de integração"; anexar, substituir e baixar (UC05) ainda não implementado</td>
+<td>Tabelas e integração via Docker são avanços técnicos, e não demonstram o UC05</td>
+<td><a href="../doc-visao/4_estrategias/#45-acompanhamento-das-iteracoes">4.5, Iteração 6</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>4.5, Iteração 7: "Em andamento" passou a "Parcial (período encerrado em 19/11)", com o nível de cada entrega; nova linha da Iteração 8</td>
+<td>O período da Iteração 7 já terminou e a Iteração 8 não constava no acompanhamento</td>
+<td><a href="../doc-visao/4_estrategias/#45-acompanhamento-das-iteracoes">4.5, Iterações 7 e 8</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.5: nova tabela "Pendências identificadas", com classificação proposta entre impeditiva e não impeditiva</td>
+<td>Pendências impeditivas não devem ficar ocultas por uma marcação genérica de conclusão</td>
+<td><a href="../doc-visao/4_estrategias/#pendencias-identificadas">4.5, Pendências</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cronograma: situação das Iterações 5 a 8 ajustada ("Concluída no escopo planejado", "entrega parcial", "prazo encerrado") e legenda da coluna</td>
+<td>Alinhar o cronograma ao acompanhamento e ao DoD</td>
+<td><a href="../doc-visao/6_cronograma/">6. Cronograma</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Registros de DoD: nova seção relacionando UC01, UC02 e UC06 aos demais critérios do DoD; observação sobre o PDF do UC01 e sobre a homologação</td>
+<td>Os PDFs são validação funcional e não substituem testes, integração, revisão e RNFs</td>
+<td><a href="../doc-visao/registros-dod/#relacao-com-os-demais-criterios-do-dod">12. Registros de DoD</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="versao-23-correcoes-das-revisoes-da-visao-e-dos-requisitos-do-mvp-26112026">Versão 2.3 — Correções das revisões da Visão e dos requisitos do MVP (26/11/2026)</h2>
+<p>Snapshots anteriores às correções das duas revisões (Issue 1: Visão de Produto e Projeto; Issue 2: requisitos centrais do MVP):</p>
+<ul>
+<li><a href="v2_2/2_solucao/">2. Solução Proposta (v2.2)</a></li>
+<li><a href="v2_3/4_estrategias/">4. Estratégias de Engenharia de Software (v2.3)</a></li>
+<li><a href="v2_3/6_cronograma/">6. Cronograma e Entregas (v2.3)</a></li>
+<li><a href="v2_2/10_backlog/">10. Backlog e MVP (v2.2)</a></li>
+</ul>
+<h3 id="registro-de-alteracoes-da-versao-23">Registro de alterações da versão 2.3</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>O que mudou</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>"Eliminar definitivamente" a perda e deterioração das fichas virou "redução do risco", com as condições necessárias (backup, restauração, controle de acesso, fichas cadastradas)</td>
+<td>O armazenamento digital também tem riscos (falhas, perda de acesso, backup e recuperação)</td>
+<td><code>2_solucao.md</code> (2.7.1); <code>10_backlog.md</code> (Nível 4)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>"Maior segurança e confiabilidade" virou "informações mais protegidas, por meio das medidas de 2.1"</td>
+<td>Evitar afirmar mais do que está demonstrado</td>
+<td><code>2_solucao.md</code> (2.7.2)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Removido "dispensando o uso de papéis físicos"; criada a subseção "Transição gradual e uso do papel"; risco "Migração" passou a registrar a decisão</td>
+<td>A Visão previa digitalização gradual, mas a página do MVP dizia que o papel era dispensado</td>
+<td><code>2_solucao.md</code> (2.1, 2.6); <code>10_backlog.md</code> (10.3); <code>6_cronograma.md</code> (Iteração 9); <code>4_estrategias.md</code> (risco Migração)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>"Deleção" removida do CP5; exclusão de documentos declarada fora do escopo do MVP; Iteração 8 sem "exclusão"</td>
+<td>UC05 e catálogo só têm anexar, substituir e baixar</td>
+<td><code>2_solucao.md</code> (CP5); <code>6_cronograma.md</code>; <code>10_backlog.md</code>; <code>uc05.md</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>Segurança apresentada como conjunto de medidas; novas linhas de controle de acesso, sessão e rastreabilidade</td>
+<td>A autenticação isolada não demonstra que a privacidade e a proteção estejam atendidas</td>
+<td><code>2_solucao.md</code> (2.1); <code>4_estrategias.md</code> (4.4); <code>10_backlog.md</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>Perfil Administrador alinhado ao UC02 (cadastra, inativa e reativa contas)</td>
+<td>A Solução dizia que ele só cadastrava secretárias</td>
+<td><code>2_solucao.md</code> (2.1, CP4)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>"Iteração 8 (Transição)" corrigida para "Construção"; hospedagem em nuvem registrada como decisão de 06/10</td>
+<td>Inconsistência com o cronograma e a ata</td>
+<td><code>2_solucao.md</code> (2.4, 2.6)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>Afirmação sobre contratação de integrante para manutenção trocada por "responsável ainda não definido"</td>
+<td>Sem evidência nas atas e demais páginas</td>
+<td><code>2_solucao.md</code> (2.6)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td>UC04: FP01 reestruturado conforme o protótipo (card criado só com dados pessoais e etapa, sem turma; fichas preenchidas no card; matrícula nasce ainda não ativa); novo bloco com a decisão sobre a sequência</td>
+<td>O fluxo escrito pedia turma e todas as fichas no cadastro, o que contradizia o protótipo e gerava dependência circular com o UC07</td>
+<td><code>uc04.md</code> (FP01 e seção 4)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td>UC04: FA01 aceita matrícula não inativa; RN02 diz que o vínculo é feito pelo UC07; DoR e pendências atualizados (nome do estado anterior à ativação, protótipo "Card do aluno")</td>
+<td>As fichas passam a ser editadas antes da ativação</td>
+<td><code>uc04.md</code> (FA01, RN02, DoR); <code>javascripts/modal.js</code> (RN02)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2</td>
+<td>UC07: pré-condição 4, objetivo e passo 7 exigem matrícula não inativa; novo passo 11 (ativa a matrícula quando as fichas já estão completas); novo FE06 (matrícula inativa); DoR atualizado</td>
+<td>O UC07 exigia matrícula ativa, que só existe depois do vínculo com turma</td>
+<td><code>uc07.md</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>2</td>
+<td>UC05: DoR corrigido (download já detalhado em FA02/FE02), iteração ajustada para 8 - Construção e pendência reduzida ao arquivo anterior</td>
+<td>O DoR apontava pendente um fluxo que já existia</td>
+<td><code>uc05.md</code> (seção 10)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2</td>
+<td>UC05: novo FE03 (falha no upload ou na substituição mantém o documento anterior); FA01 reorganizado</td>
+<td>A issue pede o comportamento diante de falha</td>
+<td><code>uc05.md</code> (FA01, FE03)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2</td>
+<td>UC05: tratamento do arquivo anterior marcado como decisão pendente com a creche; RF15 deixou de dizer "removendo o arquivo anterior"</td>
+<td>Não presumir descarte nem retenção</td>
+<td><code>uc05.md</code> (FA01, DoR); <code>javascripts/modal.js</code> (RF15)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>2</td>
+<td>UC01: meta de 2 s, timeout e indisponibilidade distinguidos (tabela na seção 6, FA02 novo, FE03 reescrito, diagrama, RNF05 e DoR)</td>
+<td>Resposta lenta não significa falha de conexão</td>
+<td><code>uc01.md</code>; <code>javascripts/modal.js</code> (RNF05)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2</td>
+<td>Linha "Controle de acesso" da 4.4 passou a citar RN16 e RN18 com a descrição correta</td>
+<td>Correção de referência imprecisa feita por mim na primeira rodada</td>
+<td><code>4_estrategias.md</code> (4.4)</td>
+</tr>
+</tbody>
+</table>
+<p>As cópias das versões anteriores das páginas alteradas (<code>2_solucao.md</code>, <code>10_backlog.md</code>, <code>4_estrategias.md</code> e <code>6_cronograma.md</code>) estão arquivadas nas pastas <code>v2_2</code> e <code>v2_3</code>, listadas acima.</p>
+<h3 id="registro-de-alteracoes-nos-casos-de-uso-versao-23-detalhado-por-fluxo">Registro de alterações nos casos de uso (versão 2.3) — detalhado por fluxo</h3>
+<p>Cada linha corresponde a um passo, fluxo, nó de diagrama ou item do DoR. Fluxos e passos não listados não foram alterados (UC01: FP01 passos 1 a 5 e 7, FA01, FE01, FE02, FE04, FE05; UC04: passos 1 e 2, FA02 a FA05, FE01 a FE04; UC05: FP01 exceto o passo 8, FA02, FE01, FE02; UC07: FP01 passos 1 a 6 e 8 a 10, FA01, FA02 e FE01 a FE05).</p>
+<h4 id="uc01-gerenciar-autenticar">UC01 — Gerenciar Autenticar</h4>
+<table>
+<thead>
+<tr>
+<th>Fluxo ou seção</th>
+<th>Antes</th>
+<th>Depois</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP01, passo 6</td>
+<td>"O sistema autoriza o acesso em um tempo inferior a 2 segundos."</td>
+<td>"O sistema autoriza o acesso. A meta é que isso ocorra em menos de 2 segundos sob conexão de rede estável. (RNF05, FA02)"</td>
+<td>Os 2 s eram condição do fluxo; passam a ser meta de desempenho</td>
+<td><a href="../doc-visao/casos-uso/uc01/#4-fluxo-principal">UC01 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FA02, passo 1 (novo)</td>
+<td>Não existia.</td>
+<td>O ator envia as credenciais e o sistema responde em mais de 2 s, mas antes do tempo limite de espera (timeout)</td>
+<td>Dar tratamento próprio à resposta lenta</td>
+<td><a href="../doc-visao/casos-uso/uc01/#5-fluxos-alternativos">UC01 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FA02, passo 2 (novo)</td>
+<td>Não existia.</td>
+<td>A tentativa segue em andamento e o fluxo continua a partir do passo 5 do FP01, ou pelo fluxo de exceção do resultado (FE01, FE04 ou FE05)</td>
+<td>Login não é abortado por lentidão</td>
+<td><a href="../doc-visao/casos-uso/uc01/#5-fluxos-alternativos">UC01 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FA02, passo 3 (novo)</td>
+<td>Não existia.</td>
+<td>A lentidão não é falha de conexão: é desvio da meta (RNF05), não indisponibilidade</td>
+<td>Resposta lenta não significa conexão falha</td>
+<td><a href="../doc-visao/casos-uso/uc01/#5-fluxos-alternativos">UC01 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>Seção 6, introdução e tabela (novas)</td>
+<td>Não existia.</td>
+<td>Tabela com 3 conceitos: meta de desempenho (2 s sob conexão estável, verificada nos testes; se excedida, o login continua, FA02); timeout (tempo máximo de espera, maior que 2 s, valor ainda a definir; ao atingir, interrompe, FE03); indisponibilidade (sem comunicação com servidor ou banco; interrompe com erro, FE03)</td>
+<td>Separar limite esperado, timeout e indisponibilidade</td>
+<td><a href="../doc-visao/casos-uso/uc01/#6-fluxos-de-excecao">UC01 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>FE03, título</td>
+<td>"Falha de Conexão"</td>
+<td>"Indisponibilidade do Servidor ou Timeout"</td>
+<td>Nome passa a refletir os dois gatilhos reais</td>
+<td><a href="../doc-visao/casos-uso/uc01/#6-fluxos-de-excecao">UC01 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>FE03, passo 2</td>
+<td>"... há indisponibilidade de comunicação com o servidor/banco de dados."</td>
+<td>Acrescenta "... ou a resposta não chega dentro do tempo limite de espera (timeout)."</td>
+<td>Incluir o timeout como gatilho</td>
+<td><a href="../doc-visao/casos-uso/uc01/#6-fluxos-de-excecao">UC01 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>FE03, passo 3</td>
+<td>"O tempo de resposta ultrapassa o limite de 2 segundos. (RNF05)"</td>
+<td>"O sistema interrompe a tentativa e não cria a sessão." (o passo de 2 s foi removido)</td>
+<td>Ultrapassar 2 s deixou de ser falha</td>
+<td><a href="../doc-visao/casos-uso/uc01/#6-fluxos-de-excecao">UC01 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>FE03, passo 4</td>
+<td>Mensagem "Não foi possível conectar ao servidor. Tente novamente mais tarde."</td>
+<td>Mesma mensagem (a numeração e a redação do passo foram reorganizadas)</td>
+<td>Sem mudança de conteúdo</td>
+<td><a href="../doc-visao/casos-uso/uc01/#6-fluxos-de-excecao">UC01 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>Diagrama: decisão inicial</td>
+<td>"Servidor respondeu em até 2 s? (RNF05)"</td>
+<td>"Servidor respondeu antes do timeout?"</td>
+<td>A decisão passou a ser sobre timeout, não sobre 2 s</td>
+<td><a href="../doc-visao/casos-uso/uc01/#61-diagrama-de-atividades">UC01 — 6.1 Diagrama de Atividades</a></td>
+</tr>
+<tr>
+<td>Diagrama: nó do FE03</td>
+<td>"FE03 - 'Não foi possível conectar ao servidor...'"</td>
+<td>"FE03 - Indisponibilidade ou timeout:" mais a mesma mensagem</td>
+<td>Acompanhar o novo título do FE03</td>
+<td><a href="../doc-visao/casos-uso/uc01/#61-diagrama-de-atividades">UC01 — 6.1 Diagrama de Atividades</a></td>
+</tr>
+<tr>
+<td>Diagrama: autorização</td>
+<td>"Autorizar em menos de 2 s e redirecionar ao dashboard (RF06, RNF05)"</td>
+<td>Nova decisão "Resposta em até 2 s? (meta RNF05)": sim leva a "Autorizar e redirecionar ao dashboard (RF06)"; não leva ao novo nó FA02, que volta ao acesso autorizado. FA02 entrou nas classes de cor</td>
+<td>Mostrar a meta como verificação, não como falha</td>
+<td><a href="../doc-visao/casos-uso/uc01/#61-diagrama-de-atividades">UC01 — 6.1 Diagrama de Atividades</a></td>
+</tr>
+<tr>
+<td>Diagrama: texto de apoio</td>
+<td>"... o fluxo alternativo (FA01) e os fluxos de exceção (FE01 a FE05)..."</td>
+<td>"... os fluxos alternativos (FA01 e FA02) e os fluxos de exceção (FE01 a FE05)..."</td>
+<td>Incluir o FA02</td>
+<td><a href="../doc-visao/casos-uso/uc01/#61-diagrama-de-atividades">UC01 — 6.1 Diagrama de Atividades</a></td>
+</tr>
+<tr>
+<td>RNF05 (tabela de requisitos)</td>
+<td>"Define o tempo máximo de 2 segundos para o sistema processar a entrada após o clique."</td>
+<td>"Define a meta de desempenho de 2 segundos ... sob conexão estável. Não define o timeout nem caracteriza falha de conexão."</td>
+<td>Evitar ler 2 s como falha</td>
+<td><a href="../doc-visao/casos-uso/uc01/#8-requisitos-relacionados">UC01 — 8. Requisitos Relacionados</a></td>
+</tr>
+<tr>
+<td>DoR: fluxos e DOR01</td>
+<td>Fluxos selecionados: FP01, FA01, FE01 a FE05. DOR01 citava FP01, FA01 e FE01–FE05</td>
+<td>Fluxos selecionados incluem FA02; DOR01 cita FP01, FA01, FA02 e FE01–FE05</td>
+<td>Refletir o novo fluxo</td>
+<td><a href="../doc-visao/casos-uso/uc01/#10-aplicacao-do-dor">UC01 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: pontos de atenção</td>
+<td>Um ponto: confirmar testes (login válido, credenciais inválidas, sem autenticação, expiração de sessão, conta inativa)</td>
+<td>Novo ponto: definir e registrar o valor do timeout (maior que 2 s). O ponto de testes passou a incluir resposta acima de 2 s (FA02) e indisponibilidade ou timeout (FE03)</td>
+<td>Cobrir os casos novos e deixar a pendência clara</td>
+<td><a href="../doc-visao/casos-uso/uc01/#10-aplicacao-do-dor">UC01 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: pendência não impeditiva</td>
+<td>"Explicitar RN16 (15 min) ... e conferir o vínculo de RNF03 na seção 8."</td>
+<td>Mesma pendência, mais "registrar o valor do timeout do login"</td>
+<td>Registrar o que falta definir</td>
+<td><a href="../doc-visao/casos-uso/uc01/#10-aplicacao-do-dor">UC01 — 10. Aplicação do DoR</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="uc04-gerenciar-fichas-de-matricula">UC04 — Gerenciar Fichas de Matrícula</h4>
+<table>
+<thead>
+<tr>
+<th>Fluxo ou seção</th>
+<th>Antes</th>
+<th>Depois</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP01, passo 3</td>
+<td>"O ator preenche os dados cadastrais básicos do aluno e seleciona a turma e etapa de ensino ativa correspondente (RN02, UC07)."</td>
+<td>"... preenche os dados cadastrais básicos do aluno e a etapa de ensino. A turma não é escolhida neste momento: o aluno é vinculado a uma turma depois, pelo UC07. (RN02)"</td>
+<td>O protótipo "Novo aluno" cria o card sem turma</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 4</td>
+<td>"O sistema avança para as abas ou seções de preenchimento das fichas obrigatórias."</td>
+<td>"O ator aciona a opção de criar o card e confirma a operação. (RN15, FA05)"</td>
+<td>O card é criado antes das fichas</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 5</td>
+<td>"O ator preenche todas as informações necessárias nas fichas."</td>
+<td>"O sistema valida os campos obrigatórios do cadastro e verifica duplicidade. (RN06, RN07, FE01, FE02)"</td>
+<td>A validação passa a ser do cadastro, não das 5 fichas</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 6</td>
+<td>"O ator aciona a opção de salvar os dados."</td>
+<td>"O sistema registra o card em menos de 5 segundos, com a matrícula ainda não ativa, e abre o card com as fichas e os termos pendentes. (RNF08, RNF01, FE04)"</td>
+<td>Registro do card antes das fichas; matrícula nasce não ativa</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 7</td>
+<td>"O sistema solicita a confirmação do salvamento. (RN15, FA05)"</td>
+<td>"O ator abre as fichas obrigatórias (Requerimento, Socioeconômica, Imagem, Saída e Compromisso Escolar) e preenche as informações, na hora ou em outro momento."</td>
+<td>As fichas são preenchidas dentro do card</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 8</td>
+<td>"O ator confirma a operação."</td>
+<td>"O ator salva cada ficha e confirma; o sistema valida os campos e registra a ficha. (RN15, RN06, FA05, FE01, FE04)"</td>
+<td>Salvamento passa a ser por ficha</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 9</td>
+<td>"O sistema valida todos os campos obrigatórios, o vínculo com turma/etapa e duplicidade. (RN02, RN06, RN07, FE01, FE02)"</td>
+<td>"Quando as cinco fichas estão completas e o aluno está vinculado a uma turma e etapa ativas (UC07), o sistema altera o status da matrícula para ativa e exibe mensagem de sucesso. (RN01, RN02, RN03)"</td>
+<td>Ativação ocorre quando as duas condições da RN03 se cumprem</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passos 10 e 11</td>
+<td>10: registrar card e fichas em menos de 5 s. 11: alterar a matrícula para ativa</td>
+<td>Removidos: o registro foi para os passos 6 e 8 e a ativação para o passo 9</td>
+<td>Evitar duplicidade com a nova sequência</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>Bloco de decisão (novo)</td>
+<td>Não existia.</td>
+<td>4 pontos, datados de 26/11/2026: (1) o card é criado primeiro, com dados pessoais e etapa, e a matrícula nasce ainda não ativa; (2) fichas no card e turma pelo UC07, em qualquer ordem; (3) a matrícula se torna ativa quando as duas condições da RN03 se cumprem, sem matrícula ativa sem turma e sem dependência circular com o UC07; (4) o nome do estado anterior à ativação (interface e banco) está por definir</td>
+<td>Registrar a decisão pedida pela issue</td>
+<td><a href="../doc-visao/casos-uso/uc04/#4-fluxo-principal">UC04 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FA01, passo 1</td>
+<td>"... seleciona um aluno com matrícula ativa. (FE03)"</td>
+<td>"... seleciona um aluno cuja matrícula não esteja inativa. (FE03)"</td>
+<td>Fichas são editadas antes da ativação</td>
+<td><a href="../doc-visao/casos-uso/uc04/#5-fluxos-alternativos">UC04 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>RN02 (tabela de regras)</td>
+<td>"(selecionada no cadastro ou na alocação em UC07)"</td>
+<td>"(vinculada pelo UC07, na alocação inicial e nas transferências posteriores)"</td>
+<td>O cadastro não escolhe mais a turma</td>
+<td><a href="../doc-visao/casos-uso/uc04/#7-regras-de-negocio">UC04 — 7. Regras de Negócio</a></td>
+</tr>
+<tr>
+<td>DoR: DOR04</td>
+<td>Atendido; sequência RN03 × RN02 "a consolidar antes da integração final"</td>
+<td>Atendido; sequência registrada na seção 4 e alinhada ao protótipo, com a matrícula ativa quando a RN03 se cumpre</td>
+<td>Refletir a decisão</td>
+<td><a href="../doc-visao/casos-uso/uc04/#10-aplicacao-do-dor">UC04 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: ponto de atenção</td>
+<td>"Verificar a sequência entre a ativação da matrícula ... e a exigência de vínculo com turma e etapa (RN02, no UC07)."</td>
+<td>Sequência registrada na seção 4; definir o nome do estado anterior à ativação; atualizar o protótipo "Card do aluno", que mostra card "Ativo" com fichas pendentes (contra a RN03)</td>
+<td>Apontar o que ainda diverge</td>
+<td><a href="../doc-visao/casos-uso/uc04/#10-aplicacao-do-dor">UC04 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: pendência não impeditiva</td>
+<td>"Consolidar entre UC04 e UC07 a ordem entre ativação ... e alocação ..."</td>
+<td>"Definir o nome do estado de matrícula anterior à ativação (interface e banco) e atualizar o protótipo ..."</td>
+<td>A decisão está registrada; sobra a nomeação e o protótipo</td>
+<td><a href="../doc-visao/casos-uso/uc04/#10-aplicacao-do-dor">UC04 — 10. Aplicação do DoR</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="uc05-gerenciar-documentos-digitais">UC05 — Gerenciar Documentos Digitais</h4>
+<table>
+<thead>
+<tr>
+<th>Fluxo ou seção</th>
+<th>Antes</th>
+<th>Depois</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP01, passo 8</td>
+<td>"O sistema carrega o arquivo e realiza o upload. (RNF01)"</td>
+<td>"... realiza o upload. (RNF01, FE03)"</td>
+<td>Também o anexo novo tem tratamento de falha</td>
+<td><a href="../doc-visao/casos-uso/uc05/#4-fluxo-principal">UC05 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FA01, passo 6</td>
+<td>"O sistema vai realizar o upload do novo documento. (RNF01)"</td>
+<td>"... (RNF01, FE03)"</td>
+<td>Tratar falha na substituição</td>
+<td><a href="../doc-visao/casos-uso/uc05/#5-fluxos-alternativos">UC05 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FA01, passos 7 e 8</td>
+<td>7: "disponibilizar o download do novo documento". 8: "disponibilizar a versão atualizada"</td>
+<td>Fundidos no passo 7: "passa a disponibilizar o novo documento como a versão atual, para visualização e download"</td>
+<td>Passos redundantes; sem sugerir o que acontece com o arquivo anterior</td>
+<td><a href="../doc-visao/casos-uso/uc05/#5-fluxos-alternativos">UC05 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FA01, passo 9</td>
+<td>"O sistema vai retornar uma mensagem de 'ação realizada com sucesso'."</td>
+<td>Virou o passo 8, com o mesmo texto</td>
+<td>Renumeração</td>
+<td><a href="../doc-visao/casos-uso/uc05/#5-fluxos-alternativos">UC05 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FA01, nota (nova)</td>
+<td>Não existia.</td>
+<td>"Tratamento do arquivo anterior (decisão pendente com a creche)": descarte ou retenção, por quanto tempo e quem acessaria dependem do que for acordado; o fluxo não presume retenção; a falha está em FE03</td>
+<td>A issue pede não presumir retenção</td>
+<td><a href="../doc-visao/casos-uso/uc05/#5-fluxos-alternativos">UC05 — 5. Fluxos Alternativos</a></td>
+</tr>
+<tr>
+<td>FE03 (novo), passos 1 e 2</td>
+<td>Não existia.</td>
+<td>1: falha de comunicação, armazenamento ou persistência no upload (FP01) ou na substituição (FA01). 2: o sistema interrompe a operação</td>
+<td>Definir o comportamento diante de falha</td>
+<td><a href="../doc-visao/casos-uso/uc05/#6-fluxos-de-excecao">UC05 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>FE03 (novo), passos 3 a 5</td>
+<td>Não existia.</td>
+<td>3: na substituição, o documento anterior permanece disponível e sem alteração; em novo anexo, nenhum registro parcial é criado. 4: informa que não foi possível concluir e orienta tentar de novo. 5: não apresenta a operação como concluída sem confirmação do registro</td>
+<td>Evitar perder o documento existente e falso sucesso</td>
+<td><a href="../doc-visao/casos-uso/uc05/#6-fluxos-de-excecao">UC05 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>DoR: iteração planejada</td>
+<td>"Iteração 6 / Transição ... implementação aguarda resolução das pendências"</td>
+<td>"Iteração 8 - Construção, 20/11 a 26/11 (tabelas criadas na 7); a implementação de RF15 depende da decisão pendente sobre o arquivo anterior"</td>
+<td>Corrigir a iteração</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: fluxos selecionados</td>
+<td>"FP01, FA01 e FE01 — download individual (RF16) pendente de detalhamento"</td>
+<td>FP01, FA01, FA02 (baixar, RF16), FE01, FE02 e FE03</td>
+<td>O download já estava detalhado</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: fluxos excluídos</td>
+<td>"Nenhum excluído do MVP, porém ... pendências de RF15 e RF16."</td>
+<td>"Nenhum fluxo descrito foi excluído do MVP. A exclusão de documentos não é fluxo deste caso de uso nem do MVP (ver CP5)... a implementação de RF15 depende de registrar a decisão sobre o arquivo anterior."</td>
+<td>Registrar que a exclusão está fora do escopo</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: DOR01 e DOR02</td>
+<td>DOR01 "Não atendido" (RF16 sem fluxo). DOR02 citava Iteração 6</td>
+<td>DOR01 "Atendido" (download em FA02 e FE02; falha em FE03). DOR02 cita Iterações 7 e 8</td>
+<td>O DoR apontava pendente um fluxo que já existia</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: DOR04</td>
+<td>"... retenção/exclusão do documento anterior ..."</td>
+<td>"... tratamento do arquivo anterior (descarte ou retenção) a ser acordado com a creche, sem presumir retenção de versões anteriores. O comportamento diante de falha está definido em FE03." (continua "Não atendido")</td>
+<td>Não presumir descarte nem retenção</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: pontos de atenção, pendência e reavaliação</td>
+<td>Download pendente; substituição pendente; pendência impeditiva: detalhar download e decidir substituição; reavaliação na "Iteração 8 - Transição"</td>
+<td>Download marcado como resolvido; substituição pendente só quanto ao arquivo anterior (falha já em FE03); pendência impeditiva: só a decisão da creche; reavaliação na "Iteração 8 - Construção"</td>
+<td>Manter só o que está em aberto</td>
+<td><a href="../doc-visao/casos-uso/uc05/#10-aplicacao-do-dor">UC05 — 10. Aplicação do DoR</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="uc07-alocar-alunos">UC07 — Alocar Alunos</h4>
+<table>
+<thead>
+<tr>
+<th>Fluxo ou seção</th>
+<th>Antes</th>
+<th>Depois</th>
+<th>Por que mudou</th>
+<th>Onde mudou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>"... aloquem um card de aluno ativo a uma turma existente ... exatamente uma turma."</td>
+<td>"... aloquem o card de um aluno cuja matrícula não esteja inativa a uma turma existente ..." mais: é a alocação inicial, depois do cadastro no UC04, e a base das transferências; quando o vínculo cumpre a RN03, a matrícula passa a ativa</td>
+<td>Resolver a circularidade com RN02 e RN03</td>
+<td><a href="../doc-visao/casos-uso/uc07/#2-objetivo">UC07 — 2. Objetivo</a></td>
+</tr>
+<tr>
+<td>Pré-condição 4</td>
+<td>"O aluno ... deve estar cadastrado e com matrícula ativa no sistema."</td>
+<td>"... ter o card cadastrado (UC04) e a matrícula não inativa, isto é, ativa ou ainda não ativa por faltar a conclusão das fichas ou o vínculo com turma. (RN10)"</td>
+<td>O UC07 exigia a ativação que só vem depois do vínculo</td>
+<td><a href="../doc-visao/casos-uso/uc07/#3-pre-condicao">UC07 — 3. Pré-Condição</a></td>
+</tr>
+<tr>
+<td>FP01, passo 7</td>
+<td>"O sistema valida se o aluno e a turma estão com status 'ativo'. (RN03, RN11, FE02)"</td>
+<td>"O sistema valida se a matrícula do aluno não está inativa e se a turma e a etapa estão ativas. (RN10, RN11, FE02, FE06)"</td>
+<td>Acompanhar a nova pré-condição</td>
+<td><a href="../doc-visao/casos-uso/uc07/#4-fluxo-principal">UC07 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 11</td>
+<td>"O sistema exibe a mensagem de confirmação: 'Aluno alocado com sucesso.'"</td>
+<td>Novo passo 11: "Se as cinco fichas obrigatórias já estão completas, o sistema altera o status da matrícula para ativa. (RN03)"</td>
+<td>O vínculo é uma das condições de ativação</td>
+<td><a href="../doc-visao/casos-uso/uc07/#4-fluxo-principal">UC07 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FP01, passo 12 (antigo 11)</td>
+<td>Mensagem de confirmação no passo 11</td>
+<td>A mesma mensagem passou para o passo 12</td>
+<td>Renumeração</td>
+<td><a href="../doc-visao/casos-uso/uc07/#4-fluxo-principal">UC07 — 4. Fluxo Principal</a></td>
+</tr>
+<tr>
+<td>FE06 (novo), passos 1 a 3</td>
+<td>Não existia.</td>
+<td>1: o ator seleciona o card de aluno com matrícula inativa. 2: o sistema identifica o status (RN10). 3: impede a alocação ou transferência e informa que a turma só pode ser definida ou alterada em matrículas não inativas</td>
+<td>Cobrir a busca que retorna matrícula inativa</td>
+<td><a href="../doc-visao/casos-uso/uc07/#6-fluxos-de-excecao">UC07 — 6. Fluxos de Exceção</a></td>
+</tr>
+<tr>
+<td>DoR: fluxos selecionados</td>
+<td>"... FA02 (Alterar alocação) e FE01 a FE05"</td>
+<td>"... FA02 (Alterar alocação) e FE01 a FE06"</td>
+<td>Incluir o FE06</td>
+<td><a href="../doc-visao/casos-uso/uc07/#10-aplicacao-do-dor">UC07 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: DOR04</td>
+<td>"Não atendido": contradição RN02 (ativa exige turma) × RN03 (ativa após fichas)</td>
+<td>"Atendido": sequência alinhada ao protótipo (UC04 cria o card sem turma, UC07 vincula e transfere, matrícula ativa quando a RN03 se cumpre)</td>
+<td>A decisão resolve a contradição</td>
+<td><a href="../doc-visao/casos-uso/uc07/#10-aplicacao-do-dor">UC07 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: ponto de atenção</td>
+<td>"Há uma dependência de negócio que precisa ser resolvida antes do Ready ..."</td>
+<td>Reescrito como resolvido: o UC07 não exige matrícula ativa e não há dependência circular</td>
+<td>Refletir a decisão</td>
+<td><a href="../doc-visao/casos-uso/uc07/#10-aplicacao-do-dor">UC07 — 10. Aplicação do DoR</a></td>
+</tr>
+<tr>
+<td>DoR: pendência impeditiva</td>
+<td>"Resolver e documentar a relação entre RN02 e RN03 entre UC04 e UC07; especificar o tratamento atômico de RN08 na transferência (FA02)."</td>
+<td>"Especificar o tratamento atômico de RN08 na transferência de turma (FA02)."</td>
+<td>Sobrou só a atomicidade</td>
+<td><a href="../doc-visao/casos-uso/uc07/#10-aplicacao-do-dor">UC07 — 10. Aplicação do DoR</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pendências em aberto:</strong> valor do timeout do login; nome do estado de matrícula anterior à ativação (interface e banco); protótipo "Card do aluno" ainda mostra um card "Ativo" com fichas pendentes; tratamento do arquivo anterior na substituição de documentos (decisão da creche); diagramas estáticos do UC01. Os casos de uso (UC01, UC04, UC05 e UC07) não possuem snapshot próprio nesta pasta.</p>
 <h2 id="versao-22-revisao-intermediaria-da-unidade-3-16112026">Versão 2.2 — Revisão Intermediária da Unidade 3 (16/11/2026)</h2>
 <p>Snapshot referente à atualização de status do cronograma antes da reestruturação para Casos de Uso (commit <code>fac4527</code>):</p>
 <ul>

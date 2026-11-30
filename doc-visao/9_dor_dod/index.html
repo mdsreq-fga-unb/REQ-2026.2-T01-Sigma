@@ -620,6 +620,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#93-identificabilidade-das-avaliacoes-e-evidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Identificabilidade das avaliações e evidências
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#historico-de-versoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1108,6 +1119,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#93-identificabilidade-das-avaliacoes-e-evidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Identificabilidade das avaliações e evidências
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#historico-de-versoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1230,6 +1252,137 @@
 <p>A conclusão técnica da funcionalidade deverá ser registrada separadamente da homologação pelo cliente ou representante. Dessa forma, uma entrega que já atenda aos critérios técnicos, mas ainda aguarde avaliação do cliente, poderá ser identificada como tecnicamente concluída e aguardando homologação, sem ser apresentada como aprovada pelo cliente.</p>
 <p>Quando realizada, a homologação deverá ter seu resultado registrado, indicando se a entrega foi aprovada, aprovada com ressalvas ou rejeitada. Caso sejam identificados problemas que comprometam os requisitos estabelecidos, deverão ser realizadas as correções necessárias antes de considerar a entrega definitivamente aceita.</p>
 <p>Um item somente será considerado tecnicamente concluído quando todos os critérios aplicáveis do DoD estiverem atendidos e suas respectivas evidências estiverem registradas. A aprovação do cliente, quando necessária para a aceitação da entrega, deverá ser acompanhada separadamente.</p>
+<h2 id="93-identificabilidade-das-avaliacoes-e-evidencias">9.3 Identificabilidade das avaliações e evidências</h2>
+<p>Para que uma conclusão de verificação ou validação seja recuperável, cada registro deve separar o objeto avaliado, a versão correspondente, os participantes, o resultado e o encaminhamento. Referências como PR ou checklist não substituem o registro do resultado; elas precisam apontar para um artefato que contenha os fluxos examinados e os problemas encontrados.</p>
+<h3 id="verificacao-dos-requisitos-e-casos-de-uso">Verificação dos requisitos e Casos de Uso</h3>
+<p>Cada revisão de requisito ou Caso de Uso deve ser registrada com:</p>
+<ul>
+<li>versão revisada do documento e data da revisão;</li>
+<li>revisores ou responsáveis pela avaliação;</li>
+<li>fluxos e requisitos efetivamente examinados;</li>
+<li>divergências entre especificação, protótipo e regra de negócio;</li>
+<li>tratamento adotado ou pendência aberta;</li>
+<li>referência à ata, PR ou commit que contém a alteração.</li>
+</ul>
+<p>As avaliações atuais dos Casos de Uso do MVP estão documentadas em suas respectivas seções de <a href="../casos-uso/">Aplicação do DoR</a>, incluindo os pontos que ainda dependem de confirmação da cliente.</p>
+<table>
+<thead>
+<tr>
+<th>Caso de Uso</th>
+<th>Versão revisada</th>
+<th>Participantes registrados</th>
+<th>Resultado e encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC01 — Gerenciar Autenticação</td>
+<td>2.0 (reavaliação em 05/11/2026; timeout em 29/11/2026)</td>
+<td>Lucas Peixoto e Equipe SIGMA</td>
+<td>Histórico (19/10): Not Ready (<code>DOR05</code> e <code>DOR06</code> pendentes à época). Reavaliação (05/11): Ready para o escopo do MVP (telas na Iteração 5; backend na Iteração 6). Pendências não impeditivas: explicitar 15 min em <code>RN16</code> e conferir vínculo de <code>RNF03</code> (timeout de 10s já registrado em 29/11).</td>
+</tr>
+<tr>
+<td>UC02 — Gerenciar Usuários Administrativos</td>
+<td>2.0 (reavaliações em 05/11/2026 e 29/11/2026)</td>
+<td>Lucas Peixoto e Equipe SIGMA</td>
+<td>Histórico (19/10): Not Ready. Reavaliação (05/11): Ready para cadastro e cancelamento (telas na Iteração 5; backend na Iteração 6). Reavaliação (29/11): Ready para todo o escopo (<code>FP01</code>, <code>FA01</code>–<code>FA03</code>, <code>FE01</code>–<code>FE06</code>).</td>
+</tr>
+<tr>
+<td>UC04 — Gerenciar Fichas de Matrícula</td>
+<td>2.0 (reavaliações em 05/11/2026 e 29/11/2026)</td>
+<td>Lucas Peixoto e Equipe SIGMA</td>
+<td>Histórico (19/10): Not Ready para o fluxo completo com ativação (<code>RN03</code>/<code>RN02</code>, protótipos e modelagem pendentes). Reavaliação (29/11): Ready para os fluxos do MVP (<code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>), com sequência e estado <code>"Pendente"</code> consolidados; atualizar protótipo "Card do aluno" e ajustar contrato de <code>FA04</code> na integração.</td>
+</tr>
+<tr>
+<td>UC06 — Gerenciar Estrutura Escolar</td>
+<td>2.0</td>
+<td>Equipe SIGMA</td>
+<td>Ready para os fluxos do MVP selecionados. Vinculação separada e inativação foram identificadas como Pós-MVP.</td>
+</tr>
+<tr>
+<td>UC07 — Alocar Alunos</td>
+<td>2.0 (reavaliação em 29/11/2026)</td>
+<td>Lucas Peixoto e Equipe SIGMA</td>
+<td>Histórico (12/11 — Iteração 7): Not Ready para os fluxos completos (apenas o modal de interface foi iniciado em <code>PR #71</code>). Reavaliação (29/11): Ready após implementação transacional de <code>RN08</code> em <code>FA02</code> (<code>PR #148</code>), restando pendência de integração (<code>turmaId</code> × <code>id_turma</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Essa tabela não transforma pendências em aprovações: itens marcados como Ready podem possuir pendências não impeditivas, que devem permanecer visíveis até seu tratamento.</p>
+<h3 id="verificacao-da-implementacao">Verificação da implementação</h3>
+<p>O registro de cada incremento deve relacionar:</p>
+<ul>
+<li>Caso de Uso, requisitos e fluxos avaliados;</li>
+<li>versão da entrega e iteração;</li>
+<li>PR, commit ou versão implantada correspondentes;</li>
+<li>cenário, resultado esperado e resultado obtido;</li>
+<li>responsável pela implementação e revisor independente;</li>
+<li>pendências encontradas, classificação e encaminhamento.</li>
+</ul>
+<p>Os PRs citados nas páginas de <a href="../4_estrategias/#45-acompanhamento-das-iteracoes">Acompanhamento das Iterações</a> e <a href="../6_cronograma/">Cronograma</a> identificam as implementações já relacionadas pela equipe. Quando um PR não contém testes ou resultado recuperável, ele deve ser complementado por registro específico no checklist do DoD; o link isoladamente não demonstra aprovação do fluxo.</p>
+<h3 id="validacoes-com-a-representante-do-projeto">Validações com a representante do projeto</h3>
+<p>Devem permanecer separados os seguintes objetos:</p>
+<ol>
+<li><strong>Aprovação do recorte do MVP:</strong> decisão sobre quais requisitos e Casos de Uso fazem parte da entrega.</li>
+<li><strong>Análise de protótipos:</strong> avaliação das telas e fluxos previstos antes ou durante a implementação.</li>
+<li><strong>Avaliação do sistema implementado:</strong> demonstração dos fluxos implementados e registro do resultado do incremento.</li>
+<li><strong>Homologação final:</strong> aceitação formal prevista para a Iteração 9 / Transição.</li>
+</ol>
+<p>A validação registrada em 04/11/2026 corresponde à análise da prototipação concluída e não foi uma homologação nem uma avaliação final do sistema implementado. A <a href="../../reunioes/ata1/">ata dessa reunião</a> e a gravação nela vinculada devem ser usadas como referência; os detalhes de fluxos examinados, comentários e decisões que não constarem da ata precisam ser transcritos ou vinculados diretamente ao registro.</p>
+<h3 id="situacoes-utilizadas-no-acompanhamento-das-iteracoes">Situações utilizadas no acompanhamento das iterações</h3>
+<p>Para que o <a href="../4_estrategias/#45-acompanhamento-das-iteracoes">acompanhamento das iterações</a> e o <a href="../6_cronograma/">cronograma</a> não apresentem como concluída uma funcionalidade da qual só parte foi entregue, a equipe usa as situações abaixo. Cada item acompanhado deve informar a situação, as evidências e o que ainda falta.</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que significa</th>
+<th>Evidência mínima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrutura criada</td>
+<td>Tabelas, migrações, configuração de ambiente ou esqueleto de código, ainda sem fluxo funcional para o usuário.</td>
+<td>PR ou migração</td>
+</tr>
+<tr>
+<td>Interface iniciada</td>
+<td>Telas ou mocks existentes, ainda sem integração com o backend.</td>
+<td>PR das telas</td>
+</tr>
+<tr>
+<td>Implementada</td>
+<td>Código do fluxo (frontend e backend) escrito, mas sem a verificação completa do DoD.</td>
+<td>PR do fluxo</td>
+</tr>
+<tr>
+<td>Integrada e verificada</td>
+<td>Integrada à base do projeto, com os testes funcionais, de integração e de regressão aplicáveis executados.</td>
+<td>Registro dos testes</td>
+</tr>
+<tr>
+<td>Tecnicamente concluída</td>
+<td>Todos os critérios aplicáveis do DoD atendidos, com as evidências registradas.</td>
+<td>Registro de DoD</td>
+</tr>
+<tr>
+<td>Aguardando homologação</td>
+<td>Tecnicamente concluída, mas ainda sem avaliação da representante do projeto.</td>
+<td>Registro de DoD</td>
+</tr>
+<tr>
+<td>Homologada</td>
+<td>Resultado da avaliação registrado: aprovada, aprovada com ressalvas ou rejeitada.</td>
+<td>Registro da homologação</td>
+</tr>
+</tbody>
+</table>
+<p>Regras de uso:</p>
+<ul>
+<li>A palavra "concluída", sem qualificação, só é usada para "tecnicamente concluída". Em entregas parciais, informa-se a situação da tabela acima e lista-se o que falta.</li>
+<li>A conclusão técnica e a homologação são registradas separadamente. Uma entrega tecnicamente concluída e ainda sem avaliação da representante é "aguardando homologação", e não "aprovada".</li>
+<li>Uma pendência impeditiva (regra obrigatória ou fluxo essencial ainda não implementado) deve aparecer explicitamente como pendência e não pode ser coberta por uma marcação genérica de conclusão. Pendências não impeditivas podem permanecer abertas, desde que identificadas, classificadas e encaminhadas.</li>
+<li>Checklists de validação funcional, como os PDFs dos <a href="../registros-dod/">registros de DoD</a>, registram o escopo e o alinhamento com a cliente. Eles não substituem testes, integração, revisão de código e análise de requisitos não funcionais.</li>
+</ul>
 <hr />
 <h2 id="historico-de-versoes">Histórico de Versões</h2>
 <table>
@@ -1251,11 +1404,25 @@
 <td>Equipe SIGMA</td>
 </tr>
 <tr>
-<td><strong>2.1 (Atual)</strong></td>
+<td><a href="../../versoes/v2_1/9_dor_dod/">2.1</a></td>
 <td>02/11/2026</td>
 <td>Reformulação dos critérios e aplicação de DoR e DoD com base nas Issues #29 e #30 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/39">PR #39</a>).</td>
 <td>Lucas Peixoto</td>
 <td>Gabriel Octacilio</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>27/11/2026</td>
+<td>Correção da revisão do DoD: definição das situações usadas no acompanhamento das iterações (estrutura criada, interface iniciada, implementada, integrada e verificada, tecnicamente concluída, aguardando homologação, homologada) e das regras de uso da palavra "concluída".</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><strong>2.3 (Atual)</strong></td>
+<td>29/11/2026</td>
+<td>Separação entre avaliações históricas e reavaliações de DoR nos Casos de Uso (<code>UC01</code>, <code>UC02</code>, <code>UC04</code> e <code>UC07</code>) e atualização da tabela resumo da seção 9.3 (Issue #121).</td>
+<td>Equipe SIGMA</td>
+<td>A definir</td>
 </tr>
 </tbody>
 </table>

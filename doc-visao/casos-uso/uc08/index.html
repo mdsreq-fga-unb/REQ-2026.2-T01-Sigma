@@ -1146,7 +1146,7 @@
 <li>O ator insere o nome completo ou parcial do aluno. (FA02)</li>
 <li>O ator confirma a busca clicando no ícone de pesquisa ou pressionando "Enter".</li>
 <li>O sistema processa a consulta no banco de dados desconsiderando letras maiúsculas, minúsculas e acentos gráficos. (FE01, FE02)</li>
-<li>O sistema retorna e exibe a lista de alunos correspondentes em tempo inferior a 2 segundos. (RNF06, FA01)</li>
+<li>O sistema retorna e exibe a lista de alunos correspondentes em tempo inferior a 2 segundos para 95% das requisições. (RNF06, FA01)</li>
 <li>O ator seleciona o aluno desejado na lista de resultados.</li>
 <li>O sistema direciona o ator para o card de matrícula do aluno selecionado.</li>
 </ol>
@@ -1173,7 +1173,7 @@
 <li>O ator insere o nome completo ou parcial da turma ou da etapa. (FA02)</li>
 <li>O ator confirma a busca.</li>
 <li>O sistema processa a consulta no banco de dados. (FE01, FE02)</li>
-<li>O sistema retorna e exibe a lista de turmas e etapas correspondentes em tempo inferior a 2 segundos. (RNF07, FA01)</li>
+<li>O sistema retorna e exibe a lista de turmas e etapas correspondentes em tempo inferior a 2 segundos para 95% das requisições. (RNF07, FA01)</li>
 <li>O ator visualiza os resultados, que indicam o status ("ativo" ou "inativo") de cada registro. (RN12)</li>
 </ol>
 <h2 id="6-fluxos-de-excecao">6. Fluxos de Exceção</h2>
@@ -1294,11 +1294,11 @@
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc08-lista-busca-alunos.png" target="_blank"><img alt="Protótipo UC08 – Tela de lista e busca de alunos (RF21)" loading="lazy" src="../../../assets/prototipos/uc08-lista-busca-alunos.png" /></a>
 <br />
-<figcaption>Figura 1 – Tela de lista e busca de alunos (RF21)</figcaption>
+<figcaption>Figura 1 – Tela de lista e busca de alunos (RF21). A lista mostra como "Ativo" um aluno sem turma e o filtro de status não tem "Pendente"; pela RN02 e pela RN03, e no sistema implementado, esse card fica "Pendente" (ver aviso do <a href="../uc04/#9-prototipo">UC04</a>).</figcaption>
 </figure>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc08-busca-sem-resultado.png" target="_blank"><img alt="Protótipo UC08 – Busca de turmas e etapas sem resultado (RF22)" loading="lazy" src="../../../assets/prototipos/uc08-busca-sem-resultado.png" /></a>
@@ -1313,7 +1313,7 @@
 <li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
 <li><strong>Iteração planejada:</strong> Iteração 7 - Construção (13/11 a 19/11)</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 12/11/2026 (pré-Iteração 7, após validação dos protótipos com as secretárias em 04/11/2026)</li>
+<li><strong>Data da avaliação:</strong> 12/11/2026 (pré-Iteração 7, após a análise da prototipação com a representante da creche em 04/11/2026)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
 <li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Buscar Aluno pelo Nome - RF21), FA01 (Nenhum Registro Encontrado), FA02 (Busca Parcial), FA03 (Buscar Turmas e Etapas - RF22) e FE01 a FE04</li>
 <li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum — todos os fluxos de busca integram o escopo do MVP.</li>
@@ -1367,15 +1367,15 @@
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e validação com as secretárias em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Telas de busca e estado vazio validadas.</td>
+<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>).</td>
 </tr>
 <tr>
 <td>DOR06</td>
 <td>As dependências técnicas, riscos, impactos arquiteturais e viabilidade de implementação foram analisados para o escopo selecionado?</td>
 <td>☑ Atendido</td>
 <td>Endpoints de estrutura (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/57">PR #57</a>) e telas de busca (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>).</td>
-<td>Viabilidade confirmada; medição dos tempos de <code>RNF06</code>/<code>RNF07</code> prevista nos testes integrados da Iteração 7.</td>
+<td>Viabilidade confirmada; medição dos tempos de <code>RNF06</code>/<code>RNF07</code> prevista nos testes integrados da Iteração 8.</td>
 </tr>
 <tr>
 <td>DOR07</td>
@@ -1388,8 +1388,8 @@
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
-<li>Delimitar se a iteração contempla a busca de alunos, a busca de turmas/etapas ou ambas. Embora estejam no mesmo Caso de Uso, são comportamentos distintos e podem ser planejados em incrementos separados.</li>
-<li>Verificar se os critérios de aceitação cobrem busca completa e parcial, desconsideração de maiúsculas/minúsculas e acentos, ausência de resultados, indicação de status e os limites de tempo definidos em RNF06 e RNF07.</li>
+<li><strong>Delimitação de escopo resolvida:</strong> na Iteração 7, optou-se por contemplar <strong>ambas</strong> as buscas no escopo selecionado (<code>RF21</code> para alunos em <code>FP01</code> e <code>RF22</code> para turmas/etapas em <code>FA03</code>), conforme registrado em <code>DOR02</code> e no <a href="../../6_cronograma/">Cronograma</a>.</li>
+<li>Verificar se os critérios de aceitação cobrem busca completa e parcial, desconsideração de maiúsculas/minúsculas e acentos, ausência de resultados, indicação de status e os limites de tempo definidos em <code>RNF06</code> e <code>RNF07</code>.</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>

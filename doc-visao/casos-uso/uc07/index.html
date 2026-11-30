@@ -1131,13 +1131,13 @@
 <h2 id="1-atores">1. Atores</h2>
 <p><strong>Atores principais:</strong> Administrador, Secretárias.</p>
 <h2 id="2-objetivo">2. Objetivo</h2>
-<p>Permitir que o administrador ou as secretárias aloquem um card de aluno ativo a uma turma existente da Creche Estação Vida, assegurando que cada aluno pertença a exatamente uma turma.</p>
+<p>Permitir que o administrador ou as secretárias aloquem o card de um aluno cuja matrícula não esteja inativa a uma turma existente da Creche Estação Vida, assegurando que cada aluno pertença a exatamente uma turma. Esta é a alocação inicial, feita depois do cadastro do card no <a href="../uc04/">UC04</a>, e também a base das transferências posteriores. Quando o vínculo cumpre as condições da RN03 (fichas obrigatórias completas), a matrícula passa a ativa.</p>
 <h2 id="3-pre-condicao">3. Pré-Condição</h2>
 <ol>
 <li>O ator deve estar autenticado no sistema e possuir autorização para realizar alocação de alunos.</li>
 <li>Deve existir pelo menos uma etapa cadastrada com status "ativo".</li>
 <li>Deve existir pelo menos uma turma cadastrada com status "ativo" e vinculada a uma etapa ativa.</li>
-<li>O aluno selecionado deve estar cadastrado e com matrícula ativa no sistema.</li>
+<li>O aluno selecionado deve ter o card cadastrado (<a href="../uc04/">UC04</a>) e a matrícula não inativa, isto é, ativa ou ainda não ativa por faltar a conclusão das fichas ou o vínculo com turma. (RN10)</li>
 <li>O sistema deve possuir conexão ativa com o banco de dados.</li>
 </ol>
 <h2 id="4-fluxo-principal">4. Fluxo Principal</h2>
@@ -1145,14 +1145,15 @@
 <ol>
 <li>O ator acessa a funcionalidade de alocação de alunos.</li>
 <li>O ator pesquisa o aluno desejado informando o nome completo ou parcial. (FE01)</li>
-<li>O sistema retorna os resultados correspondentes em menos de 2 segundos. (RNF06)</li>
-<li>O ator seleciona o card de aluno a ser alocado.</li>
-<li>O ator pesquisa ou seleciona a turma à qual o aluno será vinculado.</li>
-<li>O sistema retorna as turmas disponíveis em menos de 2 segundos. (RNF07)</li>
-<li>O sistema valida se o aluno e a turma estão com status "ativo". (RN03, RN11, FE02)</li>
-<li>O sistema valida se o aluno já não possui vínculo com outra turma. (RN08, FE03)</li>
+<li>O sistema retorna os resultados correspondentes em menos de 2 segundos para 95% das requisições. (RNF06)</li>
+<li>O ator seleciona o card de aluno a ser alterado.</li>
+<li>O sistema exibe a turma e a etapa atuais do aluno e confirma que a matrícula está ativa. (RN03, RN10, FE06)</li>
+<li>O ator pesquisa ou seleciona a nova turma.</li>
+<li>O sistema retorna as turmas disponíveis em menos de 2 segundos para 95% das requisições. (RNF07)</li>
+<li>O sistema valida se a turma e a etapa de destino estão ativas e se a turma escolhida é diferente da atual. (RN11, FE02, FE03)</li>
 <li>O ator seleciona a opção "Salvar" ou "Confirmar". (FA01, FE04)</li>
 <li>O sistema registra a vinculação do aluno à turma no banco de dados. (RN02, FE05)</li>
+<li>Se as cinco fichas obrigatórias já estão completas, o sistema altera o status da matrícula para ativa. (RN03)</li>
 <li>O sistema exibe a mensagem de confirmação: "Aluno alocado com sucesso."</li>
 </ol>
 <h2 id="5-fluxos-alternativos">5. Fluxos Alternativos</h2>
@@ -1208,6 +1209,12 @@
 <li>O sistema identifica uma falha de comunicação ou de persistência que impede a conclusão da operação.</li>
 <li>O sistema informa que não foi possível concluir a alocação e orienta o ator a tentar novamente.</li>
 <li>O sistema não apresenta a operação como concluída sem a confirmação do registro.</li>
+</ol>
+<p><strong>FE06 - Matrícula inativa</strong></p>
+<ol>
+<li>O ator seleciona o card de um aluno cuja matrícula está inativa.</li>
+<li>O sistema identifica o status da matrícula. (RN10)</li>
+<li>O sistema impede a alocação ou a transferência e informa que a turma só pode ser definida ou alterada em matrículas que não estejam inativas.</li>
 </ol>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
@@ -1299,7 +1306,7 @@
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc07-modal-vincular-turma.png" target="_blank"><img alt="Protótipo UC07 – Modal de vinculação do aluno à turma (RF13, RF22)" loading="lazy" src="../../../assets/prototipos/uc07-modal-vincular-turma.png" /></a>
 <br />
@@ -1307,16 +1314,17 @@
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
-<h3 id="identificacao-e-delimitacao-da-avaliacao">Identificação e delimitação da avaliação</h3>
+<h3 id="identificacao-e-delimitacao-da-avaliacao-registro-historico-e-reavaliacao">Identificação e delimitação da avaliação (Registro histórico e reavaliação)</h3>
 <ul>
 <li><strong>Caso de Uso:</strong> UC07 — Alocar Alunos</li>
 <li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
-<li><strong>Iteração planejada:</strong> Iteração 7 - Construção (13/11 a 19/11)</li>
+<li><strong>Iteração planejada / executada:</strong> Na <strong>Iteração 7 - Construção</strong> (13/11 a 19/11), apenas o recorte técnico do modal de interface foi iniciado (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>); conforme o <a href="../../6_cronograma/">Cronograma</a> e o <a href="../../4_estrategias/#45-acompanhamento-das-iteracoes">Acompanhamento das Iterações</a>, a implementação do backend ocorreu em <strong>28/11/2026</strong> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>), no período da Iteração 9, restando pendente a integração front/back.</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 12/11/2026 (pré-Iteração 7, após validação dos protótipos com as secretárias em 04/11/2026)</li>
+<li><strong>Data da avaliação histórica:</strong> 12/11/2026 (pré-Iteração 7, após a análise da prototipação com a representante da creche em 04/11/2026)</li>
+<li><strong>Data da reavaliação atual:</strong> 29/11/2026 (após a implementação transacional no backend em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
-<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Alocar card de aluno a uma turma), FA01 (Cancelar alocação), FA02 (Alterar alocação) e FE01 a FE05</li>
-<li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum — todos os fluxos de alocação integram o MVP (<code>CP7</code>/<code>CP1</code>).</li>
+<li><strong>Fluxos selecionados para a iteração:</strong> Na Iteração 7, recorte técnico inicial restrito à interface do modal de vinculação; no escopo completo do MVP, <code>FP01</code> (Alocar card de aluno a uma turma), <code>FA01</code> (Cancelar alocação), <code>FA02</code> (Alterar alocação) e <code>FE01</code> a <code>FE06</code>.</li>
+<li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum fluxo do caso de uso foi excluído do MVP (<code>CP7</code>/<code>CP1</code>); na Iteração 7, apenas a interface do modal foi iniciada sem integração.</li>
 <li><strong>Objetivo(s) específico(s) e característica(s) do produto (OE/CP):</strong> OE.1 - Organização Administrativa / CP7, CP1</li>
 <li><strong>Requisitos funcionais relacionados:</strong> RF13, RF21, RF22</li>
 <li><strong>Requisitos não funcionais relacionados:</strong> RNF02, RNF06, RNF07</li>
@@ -1329,7 +1337,7 @@
 <tr>
 <th>ID</th>
 <th>Critério de verificação</th>
-<th>Situação</th>
+<th>Situação (estado atual)</th>
 <th>Evidência / referência</th>
 <th>Observações e pendências</th>
 </tr>
@@ -1340,14 +1348,14 @@
 <td>O Caso de Uso está formalmente descrito, com atores, objetivo, pré-condições, pós-condições e fluxos principais, alternativos e de exceção aplicáveis claros e sem ambiguidades?</td>
 <td>☑ Atendido</td>
 <td>Seções 1 a 6 deste arquivo (<code>uc07.md</code>).</td>
-<td>Fluxos descritos; modal de vinculação iniciado no frontend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>).</td>
+<td>Fluxos descritos; na Iteração 7 foi iniciado apenas o recorte técnico do modal no frontend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>).</td>
 </tr>
 <tr>
 <td>DOR02</td>
 <td>Os fluxos selecionados para a iteração estão identificados e delimitados, com indicação do que será desenvolvido agora e do que ficará para depois?</td>
 <td>☑ Atendido</td>
-<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a> (Iteração 7).</td>
-<td>Escopo de alocação e transferência delimitado.</td>
+<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a> (Iteração 7 e Iteração 9).</td>
+<td>Recorte técnico do modal na Iteração 7 e implementação do backend de alocação e transferência na Iteração 9.</td>
 </tr>
 <tr>
 <td>DOR03</td>
@@ -1359,23 +1367,23 @@
 <tr>
 <td>DOR04</td>
 <td>As regras de negócio necessárias foram compreendidas, registradas e verificadas quanto a contradições ou decisões essenciais em aberto?</td>
-<td>☑ Não atendido</td>
+<td>☑ Atendido</td>
 <td>Seção 7 deste arquivo e <code>RN02, RN03</code> no <a href="../../8_requisitos/">Catálogo Unificado</a>.</td>
-<td>Contradição em aberto entre <code>RN02</code> (matrícula ativa exige turma/etapa) e <code>RN03</code> (matrícula ativa após preenchimento das fichas no <code>UC04</code>).</td>
+<td>Sequência definida e alinhada ao protótipo ("Cadastrar card" e "Vincular à turma"): o <code>UC04</code> cria o card sem turma, o <code>UC07</code> vincula e transfere, e a matrícula se torna ativa quando <code>RN03</code> se cumpre (ver <code>UC04</code>, seção 4).</td>
 </tr>
 <tr>
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figura 1 — Figma) e validação com as secretárias em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Modal de vinculação validado.</td>
+<td>Seção 9 deste arquivo (Figura 1 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>).</td>
 </tr>
 <tr>
 <td>DOR06</td>
 <td>As dependências técnicas, riscos, impactos arquiteturais e viabilidade de implementação foram analisados para o escopo selecionado?</td>
-<td>☑ Pendente de evidência</td>
-<td>Tabelas no banco (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>) e modal no frontend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>).</td>
-<td>Documentar garantia transacional de <code>RN08</code> em <code>FA02</code> (evitar vínculo duplo ou perda de vínculo em caso de falha).</td>
+<td>☑ Atendido</td>
+<td>Tabelas no banco (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>), modal no frontend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>) e backend transacional (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>).</td>
+<td><strong>Registro histórico (12/11/2026):</strong> <em>Pendente de evidência</em> — faltava especificar a garantia transacional de <code>RN08</code> em <code>FA02</code>. <strong>Reavaliação atual (29/11/2026):</strong> <em>Atendido</em> — <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a> (<code>app/services/service_alocacao.py</code>) executa alocação e transferência em transação única com bloqueio de linha e <em>rollback</em> em falha, com testes em <code>tests/test_alocacao_turma.py</code>.</td>
 </tr>
 <tr>
 <td>DOR07</td>
@@ -1388,16 +1396,18 @@
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
-<li>Há uma dependência de negócio que precisa ser resolvida antes do Ready: RN03 estabelece que a matrícula só se torna ativa após o preenchimento das fichas, enquanto RN02 exige vínculo com exatamente uma turma e uma etapa. O UC07 exige matrícula ativa como pré-condição, e o UC04 ativa a matrícula após o preenchimento. A equipe deve registrar se é permitido existir matrícula ativa ainda sem turma/etapa e ajustar RN02, RN03 ou os fluxos conforme a decisão da representante.</li>
-<li>FA02 remove o vínculo anterior e registra o novo. Definir e documentar como a operação garante a regra RN08, evitando que o aluno fique vinculado simultaneamente a duas turmas ou sem vínculo em caso de falha durante a transferência.</li>
+<li>A relação entre <code>RN02</code> e <code>RN03</code> foi resolvida: o <code>UC04</code> cria o card com a matrícula ainda não ativa, este caso de uso faz a alocação inicial (e as transferências) e a matrícula se torna ativa quando fichas completas e vínculo com turma estão ambos presentes, em qualquer ordem. Por isso o <code>UC07</code> não exige matrícula ativa como pré-condição e não há dependência circular.</li>
+<li>Na Iteração 7 (<code>13/11 a 19/11</code>), apenas o modal de interface (<code>PR #71</code>) foi iniciado (<em>interface iniciada</em>), sem integração com o backend.</li>
+<li>A garantia atômica de <code>RN08</code> na transferência (<code>FA02</code>) foi implementada no backend pelo <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a> (transação única com bloqueio de linha e <em>rollback</em> em caso de erro). Permanece aberta a <strong>pendência de integração</strong> entre o modal do <code>PR #71</code> e a rota do <code>PR #148</code> devido à divergência de contrato (<code>turmaId</code> × <code>id_turma</code>, registrada em <a href="../../4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a>).</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
-<li><strong>Resultado:</strong> ☑ Not Ready</li>
-<li><strong>Pendências impeditivas:</strong> Resolver e documentar a relação entre <code>RN02</code> e <code>RN03</code> entre <code>UC04</code> e <code>UC07</code>; especificar o tratamento atômico de <code>RN08</code> na transferência de turma (<code>FA02</code>).</li>
-<li><strong>Pendências não impeditivas:</strong> Nenhuma adicional após resolução dos itens acima.</li>
+<li><strong>Resultado histórico (12/11/2026 — Iteração 7):</strong> ☑ Not Ready para os fluxos completos de alocação/transferência (pendência impeditiva à época: especificar o tratamento atômico de <code>RN08</code> em <code>FA02</code>; apenas o recorte técnico do modal de interface foi iniciado em <code>PR #71</code>).</li>
+<li><strong>Resultado atual (Reavaliação em 29/11/2026):</strong> ☑ Ready (tratamento atômico de <code>RN08</code> em <code>FA02</code> resolvido e implementado no backend via <code>PR #148</code>).</li>
+<li><strong>Pendências impeditivas:</strong> Nenhuma para o DoR (permanece aberta no DoD/integração a divergência de contrato entre o modal <code>PR #71</code> e a rota <code>PR #148</code>: <code>turmaId</code> × <code>id_turma</code>).</li>
+<li><strong>Pendências não impeditivas:</strong> Nenhuma adicional após resolução do item acima.</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Durante a Iteração 7 (até 19/11/2026, antes da integração final de alocação)</li>
+<li><strong>Data da reavaliação:</strong> 29/11/2026</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado

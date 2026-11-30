@@ -1167,7 +1167,7 @@
 <li>O ator insere seu e-mail (nome de usuário) e sua senha. </li>
 <li>O ator seleciona o botão de "Entrar".</li>
 <li>O sistema valida as credenciais informadas no banco de dados. (FE01)</li>
-<li>O sistema autoriza o acesso em um tempo inferior a 2 segundos.</li>
+<li>O sistema autoriza o acesso. A meta é que isso ocorra em menos de 2 segundos sob conexão de rede estável. (RNF05, FA02)</li>
 <li>O sistema redireciona o ator para o painel principal (dashboard) da aplicação.</li>
 </ol>
 <h2 id="5-fluxos-alternativos">5. Fluxos Alternativos</h2>
@@ -1177,7 +1177,40 @@
 <li>O sistema encerra a sessão ativa do usuário. </li>
 <li>O sistema redireciona o ator de volta para a tela de login. </li>
 </ol>
+<p><strong>FA02 - Resposta acima da meta de desempenho (RNF05)</strong></p>
+<ol>
+<li>O ator envia suas credenciais e o sistema responde em mais de 2 segundos, mas antes do tempo limite de espera (timeout de 10 segundos).</li>
+<li>O sistema mantém a tentativa em andamento e o fluxo segue normalmente a partir do passo 5 do FP01, ou pelo fluxo de exceção correspondente ao resultado da validação (FE01, FE04 ou FE05).</li>
+<li>A lentidão não é tratada como falha de conexão: é um desvio da meta de desempenho (RNF05), e não uma indisponibilidade.</li>
+</ol>
 <h2 id="6-fluxos-de-excecao">6. Fluxos de Exceção</h2>
+<p>Para evitar confusão entre conceitos diferentes, este caso de uso os distingue assim:</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição neste caso de uso</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta de desempenho (RNF05)</td>
+<td>Autorizar o acesso em menos de 2 segundos sob conexão de rede estável.</td>
+<td>Critério de qualidade verificado nos testes. Se excedida, o login continua normalmente (FA02).</td>
+</tr>
+<tr>
+<td>Tempo limite de espera (timeout)</td>
+<td>Tempo máximo que o sistema aguarda a resposta do servidor antes de interromper a tentativa. Deve ser maior que a meta de 2 segundos. Valor adotado: <strong>10 segundos</strong>, definido no frontend (<code>LOGIN_TIMEOUT_MS</code>, em <code>frontend/src/services/api.ts</code>). Até 25/11/2026 o valor era de 2 segundos, igual à meta, e passou a 10 segundos no commit <code>2fa5469</code>, integrado pelo <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/128">PR #128</a>.</td>
+<td>Ao ser atingido, a tentativa é interrompida (FE03).</td>
+</tr>
+<tr>
+<td>Indisponibilidade</td>
+<td>Falta de comunicação com o servidor ou com o banco de dados.</td>
+<td>A tentativa é interrompida com mensagem de erro (FE03).</td>
+</tr>
+</tbody>
+</table>
 <p><strong>FE01 - Credenciais Inválidas (Senha Incorreta ou Usuário Inexistente)</strong></p>
 <ol>
 <li>O ator insere o e-mail e a senha.</li>
@@ -1192,12 +1225,12 @@
 <li>O sistema bloqueia o acesso à rota solicitada, retornando código HTTP 401 (Unauthorized) na API. (RNF02)</li>
 <li>O sistema redireciona o ator de volta para a tela de login. (RNF02)</li>
 </ol>
-<p><strong>FE03 - Falha de Conexão</strong></p>
+<p><strong>FE03 - Indisponibilidade do Servidor ou Timeout</strong></p>
 <ol>
 <li>O ator insere as credenciais e tenta logar. </li>
-<li>O sistema tenta validar as credenciais, mas há indisponibilidade de comunicação com o servidor/banco de dados.</li>
-<li>O tempo de resposta ultrapassa o limite de 2 segundos. (RNF05)</li>
-<li>O sistema interrompe a tentativa e exibe a mensagem de erro: "Não foi possível conectar ao servidor. Tente novamente mais tarde."</li>
+<li>O sistema tenta validar as credenciais, mas há indisponibilidade de comunicação com o servidor/banco de dados, ou a resposta não chega dentro do tempo limite de espera (timeout de 10 segundos).</li>
+<li>O sistema interrompe a tentativa e não cria a sessão.</li>
+<li>O sistema exibe a mensagem de erro: "Não foi possível conectar ao servidor. Tente novamente mais tarde."</li>
 </ol>
 <p><strong>FE04 - Conta Bloqueada por Tentativas Excedidas</strong></p>
 <ol>
@@ -1214,19 +1247,22 @@
 <li>O sistema exibe a mensagem: "Acesso negado. Sua conta encontra-se inativa. Procure a administração."</li>
 </ol>
 <h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
-<p>O diagrama a seguir representa o fluxo principal (FP01), o fluxo alternativo (FA01) e os fluxos de exceção (FE01 a FE05) deste caso de uso. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
+<p>O diagrama a seguir representa <strong>todos os fluxos</strong> deste caso de uso: o fluxo principal (FP01), os fluxos alternativos (FA01 e FA02) e os fluxos de exceção (FE01 a FE05). As duas decisões de tempo são separadas: a falta de resposta até o timeout (10 s) leva ao FE03, e a resposta acima da meta de 2 s (RNF05) segue pelo FA02, sem ser tratada como falha de conexão. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
 <pre class="mermaid-caminho"><code>flowchart TD
     inicio(( )) --&gt; a1["Acessar a página inicial do SIGMA"]
     a1 --&gt; s1["Exibir formulário de autenticação"]
     fe02["FE02 - Rota interna sem sessão:&lt;br/&gt;HTTP 401 e volta ao login (RNF02)"] -.-&gt; s1
     s1 --&gt; a2["Inserir e-mail e senha&lt;br/&gt;e selecionar 'Entrar'"]
-    a2 --&gt; d1{"Servidor respondeu&lt;br/&gt;em até 2 s? (RNF05)"}
-    d1 -- não --&gt; fe03["FE03 - 'Não foi possível conectar&lt;br/&gt;ao servidor. Tente novamente mais tarde.'"]
+    a2 --&gt; d1{"Servidor respondeu antes&lt;br/&gt;do timeout (10 s)?"}
+    d1 -- não --&gt; fe03["FE03 - Indisponibilidade ou timeout:&lt;br/&gt;'Não foi possível conectar&lt;br/&gt;ao servidor. Tente novamente mais tarde.'"]
     d1 -- sim --&gt; d2{"Credenciais válidas?&lt;br/&gt;(RNF02)"}
     d2 -- não --&gt; fe01["FE01 - 'E-mail ou senha incorretos.'&lt;br/&gt;FE04 - 5ª falha seguida: bloqueio de 15 min (RN16)"]
     d2 -- sim --&gt; d3{"Conta ativa?&lt;br/&gt;(RN18)"}
     d3 -- não --&gt; fe05["FE05 - 'Acesso negado. Sua conta&lt;br/&gt;encontra-se inativa. Procure a administração.'"]
-    d3 -- sim --&gt; s2["Autorizar em menos de 2 s e&lt;br/&gt;redirecionar ao dashboard (RF06, RNF05)"]
+    d3 -- sim --&gt; d4{"Resposta em até 2 s?&lt;br/&gt;(meta RNF05)"}
+    d4 -- sim --&gt; s2["Autorizar e redirecionar&lt;br/&gt;ao dashboard (RF06)"]
+    d4 -- não --&gt; fa02["FA02 - Resposta lenta: acesso segue&lt;br/&gt;normalmente; desvio da meta (RNF05)"]
+    fa02 --&gt; s2
     s2 -- sair --&gt; fa01["FA01 - Logout (RF07): clicar em 'Sair',&lt;br/&gt;encerrar sessão e voltar ao login"]
     s2 --&gt; fim((( )))
     rn17["RN17 - 30 min de inatividade&lt;br/&gt;encerram a sessão"] -.-&gt; fim
@@ -1235,7 +1271,7 @@
     class inicio,fim ponto
     class a1,a2 cls_cp
     class s1,s2 cls_uc
-    class fe01,fe02,fe03,fe05,fa01,rn17 cls_pos</code></pre>
+    class fe01,fe02,fe03,fe05,fa01,fa02,rn17 cls_pos</code></pre>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
 <thead>
@@ -1296,12 +1332,12 @@
 <tr>
 <td><a href="../../8_requisitos/#req-rnf05">RNF05</a></td>
 <td>Tempo de Resposta ao Logar</td>
-<td>Define o tempo máximo de 2 segundos para o sistema processar a entrada após o clique.</td>
+<td>Define a meta de desempenho de 2 segundos para o sistema processar a entrada após o clique, sob conexão estável. Não define o timeout nem caracteriza falha de conexão.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc01-login-desktop.png" target="_blank"><img alt="Protótipo UC01 – Tela de login – desktop (RF06, RNF02)" loading="lazy" src="../../../assets/prototipos/uc01-login-desktop.png" /></a>
 <br />
@@ -1319,19 +1355,20 @@
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
-<h3 id="identificacao-e-delimitacao-da-avaliacao">Identificação e delimitação da avaliação</h3>
+<h3 id="identificacao-e-delimitacao-da-avaliacao-registro-historico-e-reavaliacao">Identificação e delimitação da avaliação (Registro histórico e reavaliação)</h3>
 <ul>
 <li><strong>Caso de Uso:</strong> UC01 — Gerenciar Autenticar</li>
-<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
-<li><strong>Iteração planejada:</strong> Iteração 4 - Construção (20/10 a 29/10)</li>
+<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração; timeout de 10 segundos registrado em 29/11/2026)</li>
+<li><strong>Iteração planejada / executada:</strong> Planejada inicialmente para a Iteração 4 - Construção (20/10 a 29/10); conforme o <a href="../../6_cronograma/">Cronograma</a> e o <a href="../../4_estrategias/#45-acompanhamento-das-iteracoes">Acompanhamento das Iterações</a>, o frontend inicial (telas com mocks) foi entregue na <strong>Iteração 5</strong> (30/10 a 05/11) e o backend e a integração na <strong>Iteração 6</strong> (06/11 a 12/11).</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 19/10/2026 (pré-Iteração 4, após validação do MVP em 06/10/2026 e montagem dos UCs em 11/10/2026; protótipos revalidados em 04/11/2026)</li>
+<li><strong>Data da avaliação histórica:</strong> 19/10/2026 (pré-Iteração 4, após validação do MVP em 06/10/2026 e consolidação dos UCs em 11/10/2026)</li>
+<li><strong>Data da reavaliação:</strong> 05/11/2026 (pré-Iteração 6, após decisões técnicas de 30/10 e análise da prototipação com a representante da creche em 04/11/2026; registro atualizado em 29/11/2026 com o timeout de 10s)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
-<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Login com sucesso), FA01 (Logout), FE01, FE02, FE03, FE04 e FE05</li>
+<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Login com sucesso), FA01 (Logout), FA02 (Resposta acima da meta de desempenho), FE01, FE02, FE03, FE04 e FE05</li>
 <li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum — todos os fluxos de autenticação do UC01 integram o escopo do MVP.</li>
 <li><strong>Objetivo(s) específico(s) e característica(s) do produto (OE/CP):</strong> OE.3 - Segurança / CP4 - Controle de Acesso</li>
 <li><strong>Requisitos funcionais relacionados:</strong> RF06, RF07</li>
-<li><strong>Requisitos não funcionais relacionados:</strong> RNF01, RNF02, RNF05; </li>
+<li><strong>Requisitos não funcionais relacionados:</strong> RNF01, RNF02, RNF05</li>
 <li><strong>Regras de negócio relacionadas:</strong> RN16, RN17, RN18</li>
 </ul>
 <h3 id="checklist-de-prontidao">Checklist de prontidão</h3>
@@ -1341,7 +1378,7 @@
 <tr>
 <th>ID</th>
 <th>Critério de verificação</th>
-<th>Situação</th>
+<th>Situação (estado atual)</th>
 <th>Evidência / referência</th>
 <th>Observações e pendências</th>
 </tr>
@@ -1351,15 +1388,15 @@
 <td>DOR01</td>
 <td>O Caso de Uso está formalmente descrito, com atores, objetivo, pré-condições, pós-condições e fluxos principais, alternativos e de exceção aplicáveis claros e sem ambiguidades?</td>
 <td>☑ Atendido</td>
-<td>Seções 1 a 6 deste arquivo (<code>uc01.md</code>).</td>
-<td>Fluxos FP01, FA01 e FE01–FE05 descritos; implementação realizada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>.</td>
+<td>Seções 1 a 6 deste arquivo (<code>uc01.md</code>, v2.0).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> fluxos <code>FP01</code>, <code>FA01</code>, <code>FA02</code> e <code>FE01</code>–<code>FE05</code> já descritos na v2.0. Execução posterior na Iteração 6: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>.</td>
 </tr>
 <tr>
 <td>DOR02</td>
 <td>Os fluxos selecionados para a iteração estão identificados e delimitados, com indicação do que será desenvolvido agora e do que ficará para depois?</td>
 <td>☑ Atendido</td>
-<td><a href="../../6_cronograma/">Cronograma e Entregas</a> (Iteração 4) e <a href="../../10_backlog/">MVP</a>.</td>
-<td>Todos os fluxos de UC01 foram priorizados no MVP para a Iteração 4.</td>
+<td><a href="../../6_cronograma/">Cronograma e Entregas</a> e <a href="../../10_backlog/">MVP</a>.</td>
+<td>Todos os fluxos de <code>UC01</code> foram priorizados no MVP (previstos inicialmente para a Iteração 4 e executados nas Iterações 5 e 6).</td>
 </tr>
 <tr>
 <td>DOR03</td>
@@ -1379,39 +1416,39 @@
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 a 3 — Figma) e validação com as secretárias registrada em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Telas desktop, erro de login e mobile validadas.</td>
+<td>Seção 9 deste arquivo (Figuras 1 a 3 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (protótipos ainda não concluídos nem validados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> após a análise da prototipação em 04/11, observando que a ata não lista as telas individuais (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>).</td>
 </tr>
 <tr>
 <td>DOR06</td>
 <td>As dependências técnicas, riscos, impactos arquiteturais e viabilidade de implementação foram analisados para o escopo selecionado?</td>
 <td>☑ Atendido</td>
-<td>Migrações de banco (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41">PR #41</a>), autenticação JWT (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a>) e integração Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>).</td>
-<td>Viabilidade técnica confirmada e entregue na Iteração 4.</td>
+<td>Decisões arquiteturais registradas na <a href="../../../reunioes/ata1/">ata de 30/10/2026</a> (JWT, SQLAlchemy/Alembic, Pytest).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (ambiente e decisões técnicas ainda não formalizados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> com as decisões de 30/10; viabilidade confirmada posteriormente na Iteração 6 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/41">PR #41</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>).</td>
 </tr>
 <tr>
 <td>DOR07</td>
 <td>A representante do projeto validou o entendimento e a adequação do escopo às necessidades e ao contexto de uso da Creche Estação Vida?</td>
 <td>☑ Atendido</td>
 <td><a href="../../../reunioes/ata1/">Ata de Reunião (06/10/2026)</a> e validação do recorte em <a href="../../10_backlog/#103-validacao-do-mvp-com-o-stakeholder">MVP</a>.</td>
-<td>Escopo aprovado pela diretora Cirlene Sena.</td>
+<td>Escopo aprovado pela diretora Cirlene Sena em 06/10/2026.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
 <li>O FE04 informa bloqueio temporário por 15 minutos após cinco tentativas, enquanto a regra RN16 está resumida como bloqueio após cinco tentativas. Confirmar que a duração de 15 minutos está especificada na regra de negócio ou em decisão aprovada.</li>
-<li>Confirmar que os testes e critérios de aceitação cobrem o login válido, credenciais inválidas, tentativa de acesso sem autenticação, expiração de sessão e conta inativa.</li>
+<li>O tempo limite de espera (timeout) do login foi registrado em 29/11/2026: 10 segundos, conforme a implementação (seção 6). A meta de desempenho de 2 segundos (RNF05), o timeout e a indisponibilidade estão distinguidos na seção 6, em FA02/FE03 e no diagrama (6.1).</li>
 <li>O protótipo mobile referencia RNF03, mas RNF03 não aparece na tabela de requisitos relacionados da seção 8. Conferir a rastreabilidade e atualizar o relacionamento caso o requisito seja aplicável a este Caso de Uso.</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
-<li><strong>Resultado:</strong> ☑ Ready</li>
-<li><strong>Pendências impeditivas:</strong> Nenhuma para o escopo da Iteração 4.</li>
-<li><strong>Pendências não impeditivas:</strong> Explicitar na descrição de <code>RN16</code> a duração de 15 minutos de bloqueio (<code>FE04</code>) e conferir o vínculo de <code>RNF03</code> na seção 8.</li>
+<li><strong>Resultado histórico (19/10/2026 — pré-Iteração 4):</strong> ☑ Not Ready (pendências à época: protótipos ainda não concluídos/validados em <code>DOR05</code> e análise técnica/ambiente não formalizada em <code>DOR06</code>).</li>
+<li><strong>Resultado da reavaliação (05/11/2026 — pré-Iteração 6 / estado atual em 29/11/2026):</strong> ☑ Ready (pendências de <code>DOR05</code> e <code>DOR06</code> sanadas com as decisões de 30/10 e a análise da prototipação em 04/11; item já implementado na Iteração 6).</li>
+<li><strong>Pendências impeditivas:</strong> Nenhuma.</li>
+<li><strong>Pendências não impeditivas:</strong> Explicitar na descrição de <code>RN16</code> a duração de 15 minutos de bloqueio (<code>FE04</code>) e conferir o vínculo de <code>RNF03</code> na seção 8. O valor do timeout do login foi registrado em 29/11/2026 (10 segundos).</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Não aplicável (item já em construção/entregue na Iteração 4)</li>
-<li>*<em>nao aparece</em></li>
+<li><strong>Data da reavaliação:</strong> 05/11/2026 (atualização de registro em 29/11/2026)</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado

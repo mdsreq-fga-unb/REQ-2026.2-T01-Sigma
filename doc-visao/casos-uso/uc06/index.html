@@ -1256,7 +1256,7 @@
 <li>O sistema exibe a mensagem: "Não foi possível conectar ao servidor. Tente novamente mais tarde."</li>
 </ol>
 <h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
-<p>Os diagramas a seguir representam o fluxo principal (FP01), os fluxos alternativos de cancelamento (FA01) e de cadastro de turma (FA02) e os fluxos de exceção correspondentes deste caso de uso. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
+<p>Os diagramas a seguir representam o fluxo principal (FP01), os fluxos alternativos de cancelamento (FA01) e de cadastro de turma (FA02) e os fluxos de exceção correspondentes deste caso de uso. <strong>Recorte:</strong> os diagramas cobrem os fluxos do MVP; não representam FA03 (Vincular Turma à Etapa) e FA04 (Inativar Turma ou Etapa), que são Pós-MVP, nem o FE05, que só ocorre no FA03. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo. Passe o mouse sobre uma etapa para destacar o caminho percorrido desde o início do fluxo até ela.</p>
 <p><strong>FP01 - Cadastrar Etapa (FA01, FE01, FE02 e FE06)</strong></p>
 <pre class="mermaid-caminho"><code>flowchart TD
     inicio(( )) --&gt; e1["Acessar a criação de nova etapa"]
@@ -1381,16 +1381,16 @@
 <tr>
 <td><a href="../../8_requisitos/#req-rnf07">RNF07</a></td>
 <td>Tempo de resposta para busca de turmas/etapas</td>
-<td>Assegura carregamento e busca de estruturas escolares em menos de 2s.</td>
+<td>Assegura carregamento e busca de estruturas escolares em menos de 2s para 95% das requisições.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
 <figure class="prototipo">
-  <a href="../../../assets/prototipos/uc06-turmas-etapas.png" target="_blank"><img alt="Protótipo UC06 – Tela de turmas e etapas (RF18–RF20, RF22, RF24)" loading="lazy" src="../../../assets/prototipos/uc06-turmas-etapas.png" /></a>
+  <a href="../../../assets/prototipos/uc06-turmas-etapas.png" target="_blank"><img alt="Protótipo UC06 – Tela de turmas e etapas (RF18, RF22, RF24)" loading="lazy" src="../../../assets/prototipos/uc06-turmas-etapas.png" /></a>
 <br />
-<figcaption>Figura 1 – Tela de turmas e etapas (RF18–RF20, RF22, RF24)</figcaption>
+<figcaption>Figura 1 – Tela de turmas e etapas (RF18, RF22, RF24). As ações "Inativar" representam o RF19 (FA04), Pós-MVP.</figcaption>
 </figure>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc06-modal-nova-etapa.png" target="_blank"><img alt="Protótipo UC06 – Modal de nova etapa (RF18)" loading="lazy" src="../../../assets/prototipos/uc06-modal-nova-etapa.png" /></a>
@@ -1398,14 +1398,14 @@
 <figcaption>Figura 2 – Modal de nova etapa (RF18)</figcaption>
 </figure>
 <figure class="prototipo">
-  <a href="../../../assets/prototipos/uc06-modal-nova-turma.png" target="_blank"><img alt="Protótipo UC06 – Modal de nova turma (RF20, RF24)" loading="lazy" src="../../../assets/prototipos/uc06-modal-nova-turma.png" /></a>
+  <a href="../../../assets/prototipos/uc06-modal-nova-turma.png" target="_blank"><img alt="Protótipo UC06 – Modal de nova turma (RF24, RN04)" loading="lazy" src="../../../assets/prototipos/uc06-modal-nova-turma.png" /></a>
 <br />
-<figcaption>Figura 3 – Modal de nova turma (RF20, RF24)</figcaption>
+<figcaption>Figura 3 – Modal de nova turma (RF24, RN04): a turma é cadastrada já vinculada a uma etapa ativa (FA02). O vínculo de uma turma existente (RF20, FA03) é Pós-MVP e não aparece no protótipo.</figcaption>
 </figure>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc06-modal-inativar-turma.png" target="_blank"><img alt="Protótipo UC06 – Modal de inativação de turma (RF19)" loading="lazy" src="../../../assets/prototipos/uc06-modal-inativar-turma.png" /></a>
 <br />
-<figcaption>Figura 4 – Modal de inativação de turma (RF19)</figcaption>
+<figcaption>Figura 4 – Modal de inativação de turma (RF19 – Pós-MVP)</figcaption>
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
@@ -1415,7 +1415,7 @@
 <li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
 <li><strong>Iteração planejada:</strong> Iteração 7 - Construção (13/11 a 19/11)</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 12/11/2026 (pré-Iteração 7, após validação dos protótipos com as secretárias em 04/11/2026)</li>
+<li><strong>Data da avaliação:</strong> 12/11/2026 (pré-Iteração 7, após a análise da prototipação com a representante da creche em 04/11/2026)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
 <li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Cadastrar Etapa - RF18), FA01 (Cancelar Operação), FA02 (Cadastrar Turma vinculada à Etapa - RF24) e FE01 a FE06</li>
 <li><strong>Fluxos excluídos desta iteração e justificativa:</strong> FA03 (Vincular Turma à Etapa - RF20) e FA04 (Inativar Turma ou Etapa - RF19) são Pós-MVP conforme decisão de 06/10/2026 (<a href="../../10_backlog/#103-validacao-do-mvp-com-o-stakeholder">MVP</a>).</li>
@@ -1469,8 +1469,8 @@
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 a 4 — Figma) e validação com as secretárias em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Telas de etapas e turmas validadas.</td>
+<td>Seção 9 deste arquivo (Figuras 1 a 4 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>).</td>
 </tr>
 <tr>
 <td>DOR06</td>

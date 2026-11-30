@@ -1149,7 +1149,7 @@
 <li>O ator aciona o botão de fazer o upload de arquivo.</li>
 <li>O sistema irá abrir uma tela do explorador de arquivos.</li>
 <li>O ator seleciona o arquivo em formato PDF ou arrasta para a área de upload. (RN05, FE01)</li>
-<li>O sistema carrega o arquivo e realiza o upload. (RNF01)</li>
+<li>O sistema carrega o arquivo e realiza o upload. (RNF01, FE03)</li>
 <li>O sistema apresenta uma mensagem de ação realizada com sucesso.</li>
 <li>O sistema agora disponibiliza o documento para download em formato PDF.</li>
 </ol>
@@ -1161,11 +1161,13 @@
 <li>O sistema irá abrir o explorador de arquivos.</li>
 <li>O ator seleciona o novo documento ou arrasta ele para a área de upload. (RN05, FE01)</li>
 <li>O autor aciona o botão de "salvar documento", e em seguida um de "tem certeza?".</li>
-<li>O sistema vai realizar o upload do novo documento. (RNF01)</li>
-<li>O sistema vai disponibilizar o download do novo documento.</li>
-<li>O sistema deve disponibilizar a versão atualizada do documento.</li>
+<li>O sistema vai realizar o upload do novo documento. (RNF01, FE03)</li>
+<li>O sistema passa a disponibilizar o novo documento como a versão atual, para visualização e download.</li>
 <li>O sistema vai retornar uma mensagem de "ação realizada com sucesso".</li>
 </ol>
+<blockquote>
+<p><strong>Tratamento do arquivo anterior (decisão pendente com a creche):</strong> a definição sobre o que acontece com o arquivo substituído após uma substituição concluída (descarte ou retenção, por quanto tempo e quem poderia acessá-lo) depende do que for acordado com a creche. Este fluxo não presume a retenção de versões anteriores. Enquanto a decisão não é registrada, o comportamento diante de falha durante a operação está definido em FE03.</p>
+</blockquote>
 <p><strong>FA02 - Baixar Ficha ou Documento (RF16)</strong></p>
 <ol>
 <li>O ator autenticado acessa o card de matrícula de um aluno. (RNF02)</li>
@@ -1185,6 +1187,14 @@
 <li>O ator solicita o download de uma ficha ou documento anexado.</li>
 <li>O sistema não localiza o arquivo no armazenamento ou ocorre falha de comunicação durante a transferência.</li>
 <li>O sistema interrompe o download e exibe mensagem informando que o arquivo está indisponível no momento, orientando nova tentativa.</li>
+</ol>
+<p><strong>FE03 - Falha no Upload ou na Substituição (RF14, RF15)</strong></p>
+<ol>
+<li>Durante o upload de um novo documento (FP01) ou a substituição de um documento existente (FA01), ocorre falha de comunicação, de armazenamento ou de persistência.</li>
+<li>O sistema interrompe a operação.</li>
+<li>Em uma substituição, o documento anterior permanece disponível e sem alteração. Em um novo anexo, nenhum registro parcial é criado.</li>
+<li>O sistema informa que não foi possível concluir a operação e orienta o ator a tentar novamente.</li>
+<li>O sistema não apresenta a operação como concluída sem a confirmação do registro.</li>
 </ol>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
@@ -1249,7 +1259,11 @@
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Diferença entre o protótipo e a especificação</p>
+<p>As Figuras 1 e 2 dizem que, ao substituir um documento, "o arquivo anterior é removido e só o novo fica salvo". A especificação mantém o tratamento do arquivo anterior como <strong>decisão pendente com a creche</strong> (nota do FA01). A implementação atual também remove o arquivo anterior depois de uma substituição concluída (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>). Até a decisão ser registrada, essas telas mostram uma proposta, e não a regra vigente. A situação "Ativo" no cabeçalho da Figura 1 segue a observação do <a href="../uc04/#9-prototipo">UC04</a>.</p>
+</div>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc05-documentos-digitais.png" target="_blank"><img alt="Protótipo UC05 – Tela de documentos digitais (RF14, RF15, RF16)" loading="lazy" src="../../../assets/prototipos/uc05-documentos-digitais.png" /></a>
 <br />
@@ -1262,16 +1276,17 @@
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
-<h3 id="identificacao-e-delimitacao-da-avaliacao">Identificação e delimitação da avaliação</h3>
+<h3 id="identificacao-e-delimitacao-da-avaliacao-registro-historico-e-reavaliacao">Identificação e delimitação da avaliação (Registro histórico e reavaliação)</h3>
 <ul>
 <li><strong>Caso de Uso:</strong> UC05 — Gerenciar Documentos Digitais</li>
-<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
-<li><strong>Iteração planejada:</strong> Iteração 6 / Transição (tabelas de banco criadas em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>; implementação dos fluxos aguarda resolução das pendências de especificação)</li>
+<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração e atualizada com <code>FA02</code>/<code>FE02</code>/<code>FE03</code> na Construção)</li>
+<li><strong>Iteração planejada:</strong> Iteração 8 - Construção, 20/11 a 26/11 (tabelas de banco criadas em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a> na Iteração 7; a implementação de <code>RF15</code> depende da decisão pendente sobre o arquivo anterior)</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 05/11/2026 (pré-Iteração 6, após validação dos protótipos com as secretárias em 04/11/2026)</li>
+<li><strong>Data da avaliação histórica:</strong> 05/11/2026 (pré-Iteração 6, após a análise da prototipação com a representante da creche em 04/11/2026)</li>
+<li><strong>Data da reavaliação atual:</strong> 29/11/2026 (após detalhamento de <code>FA02</code>, <code>FE02</code> e <code>FE03</code> na especificação)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
-<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Anexar novo documento - RF14), FA01 (Editar/Substituir documento - RF15) e FE01 (Formato inválido) — download individual (<code>RF16</code>) pendente de detalhamento</li>
-<li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum excluído do MVP, porém a implementação completa depende de fechar as pendências de <code>RF15</code> e <code>RF16</code>.</li>
+<li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Anexar novo documento - RF14), FA01 (Editar/Substituir documento - RF15), FA02 (Baixar ficha ou documento - RF16), FE01 (Formato inválido), FE02 (Arquivo indisponível ou falha no download) e FE03 (Falha no upload ou na substituição)</li>
+<li><strong>Fluxos excluídos desta iteração e justificativa:</strong> Nenhum fluxo descrito foi excluído do MVP. A exclusão de documentos não é um fluxo deste caso de uso nem do MVP (ver nota de CP5 em <a href="../../2_solucao/#23-caracteristicas-de-produto">2.3</a>). Porém a implementação completa de <code>RF15</code> depende de registrar a decisão sobre o arquivo anterior.</li>
 <li><strong>Objetivo(s) específico(s) e característica(s) do produto (OE/CP):</strong> OE.2 - Preservar Informações / CP5 - Gerenciamento de Documentos</li>
 <li><strong>Requisitos funcionais relacionados:</strong> RF14, RF15, RF16</li>
 <li><strong>Requisitos não funcionais relacionados:</strong> RNF01, RNF02</li>
@@ -1293,15 +1308,15 @@
 <tr>
 <td>DOR01</td>
 <td>O Caso de Uso está formalmente descrito, com atores, objetivo, pré-condições, pós-condições e fluxos principais, alternativos e de exceção aplicáveis claros e sem ambiguidades?</td>
-<td>☑ Não atendido</td>
+<td>☑ Atendido</td>
 <td>Seções 1 a 6 deste arquivo (<code>uc05.md</code>).</td>
-<td><code>RF16</code> (download individual) é citado no objetivo/card, mas não possui fluxo detalhado descrevendo a ação de baixar.</td>
+<td><strong>Registro histórico (05/11/2026):</strong> o fluxo de download (<code>RF16</code>) constava como ausente na avaliação inicial. <strong>Reavaliação atual:</strong> download individual (<code>RF16</code>) detalhado em <code>FA02</code> e <code>FE02</code>, e falha no upload/substituição tratada em <code>FE03</code>.</td>
 </tr>
 <tr>
 <td>DOR02</td>
 <td>Os fluxos selecionados para a iteração estão identificados e delimitados, com indicação do que será desenvolvido agora e do que ficará para depois?</td>
 <td>☑ Atendido</td>
-<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a> (Iteração 6).</td>
+<td>Delimitação acima e <a href="../../6_cronograma/">Cronograma e Entregas</a> (Iterações 7 e 8).</td>
 <td>Escopo do MVP identificado (<code>CP5</code>).</td>
 </tr>
 <tr>
@@ -1316,14 +1331,14 @@
 <td>As regras de negócio necessárias foram compreendidas, registradas e verificadas quanto a contradições ou decisões essenciais em aberto?</td>
 <td>☑ Não atendido</td>
 <td>Seção 7 deste arquivo e <code>RN05, RN10</code> no <a href="../../8_requisitos/">Catálogo Unificado</a>.</td>
-<td>Decisão em aberto sobre substituição (<code>RF15</code>): retenção/exclusão do documento anterior e proteção contra perda ou exposição indevida.</td>
+<td>Decisão em aberto sobre substituição (<code>RF15</code>): tratamento do arquivo anterior (descarte ou retenção) a ser acordado com a creche, sem presumir retenção de versões anteriores. O comportamento diante de falha está definido em <code>FE03</code>.</td>
 </tr>
 <tr>
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e validação com as secretárias em 04/11/2026.</td>
-<td>Modais de upload e substituição validados.</td>
+<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>). O texto das telas sobre o arquivo anterior antecipa uma decisão ainda pendente (aviso na seção 9).</td>
 </tr>
 <tr>
 <td>DOR06</td>
@@ -1343,16 +1358,17 @@
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
-<li>O objetivo e RF16 incluem o download individual de fichas/documentos, mas os fluxos atuais descrevem a disponibilização do arquivo para download, sem detalhar explicitamente a ação do ator para baixar. Se o download estiver no escopo, descrever o comportamento esperado e seus critérios de aceitação.</li>
-<li>Confirmar o comportamento esperado da substituição previsto em RF15, inclusive o tratamento do documento anterior e a proteção contra perda ou exposição indevida de dados. Registrar a decisão aprovada, sem presumir retenção de versões anteriores.</li>
+<li><strong>Registro histórico (05/11/2026):</strong> na análise inicial pré-Iteração 6, o fluxo de download (<code>RF16</code>) havia sido apontado como ausente. <strong>Reavaliação atual:</strong> o download individual (<code>RF16</code>) já está detalhado em <code>FA02</code> e <code>FE02</code>; conferir nos testes apenas se os critérios de aceitação cobrem o download com sucesso e o arquivo indisponível.</li>
+<li>Registrar a decisão acordada com a creche sobre o tratamento do arquivo anterior após uma substituição concluída (<code>RF15</code>), inclusive a proteção contra exposição indevida de dados. A decisão deve refletir o que for acordado, sem presumir que seja obrigatório manter todas as versões anteriores. O comportamento diante de falha durante a operação já está definido em <code>FE03</code>: o documento anterior permanece inalterado.</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
-<li><strong>Resultado:</strong> ☑ Not Ready</li>
-<li><strong>Pendências impeditivas:</strong> Detalhar o fluxo de download individual (<code>RF16</code>) no <code>uc05.md</code> e registrar a decisão sobre substituição/retenção de documentos anteriores (<code>RF15</code>).</li>
+<li><strong>Resultado histórico (05/11/2026):</strong> ☑ Not Ready (pendências à época: detalhar o fluxo de download <code>RF16</code> e definir o tratamento do arquivo anterior em <code>RF15</code>).</li>
+<li><strong>Resultado atual (Reavaliação em 29/11/2026):</strong> ☑ Not Ready para <code>RF15</code> (a pendência de <code>RF16</code> foi resolvida com <code>FA02</code>/<code>FE02</code>, mas <code>DOR04</code> permanece não atendido até o registro da decisão com a creche sobre o arquivo anterior).</li>
+<li><strong>Pendência impeditiva atual:</strong> Registrar a decisão acordada com a creche sobre o tratamento do arquivo anterior na substituição (<code>RF15</code>).</li>
 <li><strong>Pendências não impeditivas:</strong> Nenhuma adicional após resolução dos itens impeditivos.</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Antes da implementação dos endpoints/telas de documentos digitais (Iteração 8 - Transição)</li>
+<li><strong>Data prevista para reavaliação:</strong> Após o registro da decisão acordada com a creche sobre <code>RF15</code></li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado

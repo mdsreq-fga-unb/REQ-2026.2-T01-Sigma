@@ -1146,20 +1146,27 @@
 <ol>
 <li>O ator acessa a seção de gerenciamento de matrículas e seleciona a opção para criar um novo card. </li>
 <li>O sistema apresenta o formulário inicial para os dados do aluno. </li>
-<li>O ator preenche os dados cadastrais básicos do aluno e seleciona a turma e etapa de ensino ativa correspondente (RN02, UC07).</li>
+<li>O ator preenche os dados cadastrais básicos do aluno e seleciona a turma e etapa de ensino ativas correspondentes. Esta é a alocação inicial do aluno; o <a href="../uc07/">UC07</a> trata apenas de alterações posteriores. (RN02, RN11, FE05)</li>
 <li>O sistema avança para as abas ou seções de preenchimento das fichas obrigatórias (Socioeconômica, Imagem, Saída, Compromisso Escolar, Requerimento). </li>
 <li>O ator preenche todas as informações necessárias nas fichas. </li>
 <li>O ator aciona a opção de salvar os dados.</li>
 <li>O sistema solicita a confirmação do salvamento. (RN15, FA05)</li>
 <li>O ator confirma a operação. </li>
 <li>O sistema valida todos os campos obrigatórios, o vínculo com turma/etapa e verifica se não há conflitos de duplicidade. (RN02, RN06, RN07, FE01, FE02)</li>
-<li>O sistema registra o card do aluno e as fichas preenchidas no banco de dados em menos de 5 segundos. (RNF08, RNF01, FE04)</li>
+<li>O sistema registra o card do aluno e as fichas preenchidas no banco de dados em menos de 5 segundos para 95% dos salvamentos. (RNF08, RNF01, FE04)</li>
 <li>O sistema altera o status da matrícula para ativa (mediante fichas completas e vínculo com turma/etapa) e exibe mensagem de sucesso. (RN01, RN02, RN03)</li>
 </ol>
+<p><strong>Sequência entre cadastro, preenchimento das fichas, vínculo com turma e ativação da matrícula (decisão registrada em 26/11/2026, alinhada ao protótipo):</strong></p>
+<ul>
+<li>O card é criado primeiro, só com os dados pessoais e a etapa, e a matrícula nasce <strong>ainda não ativa</strong>.</li>
+<li>As fichas são preenchidas dentro do card e a turma é vinculada depois, pelo <a href="../uc07/">UC07</a> ("Vincular à turma"), em qualquer ordem.</li>
+<li>A matrícula se torna ativa quando as duas condições da RN03 estão cumpridas: cinco fichas completas e vínculo com turma e etapa ativas. Assim, nenhuma matrícula ativa fica sem turma (RN02) e o UC07 não exige matrícula ativa como pré-condição, o que elimina a dependência circular.</li>
+<li>O nome do estado anterior à ativação (na interface e no banco) ainda precisa ser definido pela equipe.</li>
+</ul>
 <h2 id="5-fluxos-alternativos">5. Fluxos Alternativos</h2>
 <p><strong>FA01 - Editar Fichas de Matrícula (RF10, RF17)</strong></p>
 <ol>
-<li>O ator acessa a lista de cards de matrícula e seleciona um aluno com matrícula ativa. (FE03)</li>
+<li>O ator acessa a lista de cards de matrícula e seleciona um aluno cuja matrícula não esteja inativa. (FE03)</li>
 <li>O ator aciona a opção de edição.</li>
 <li>O sistema carrega os dados atuais das fichas.</li>
 <li>O ator altera as informações desejadas.</li>
@@ -1240,7 +1247,7 @@
 </tr>
 <tr>
 <td><a href="../../8_requisitos/#rn02">RN02</a></td>
-<td>Toda matrícula ativa deve estar vinculada a exatamente uma turma e a uma etapa (selecionada no cadastro ou na alocação em <code>UC07</code>).</td>
+<td>Toda matrícula ativa deve estar vinculada a exatamente uma turma e a uma etapa (vinculada pelo <code>UC07</code>, na alocação inicial e nas transferências posteriores).</td>
 <td>Estrutura organizacional da creche e integridade referencial no banco (<code>turma_id</code> obrigatório).</td>
 <td><a href="../../8_requisitos/#req-rf08">RF08</a>, <a href="../../8_requisitos/#req-rf13">RF13</a></td>
 </tr>
@@ -1334,7 +1341,15 @@
 </tbody>
 </table>
 <h2 id="9-prototipo">9. Protótipo</h2>
-<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la.</p>
+<p>Telas do protótipo (Figma) relacionadas a este caso de uso. Clique em uma imagem para ampliá-la. A relação entre essas telas e a análise da prototipação de 04/11/2026 está em <a href="../#prototipos-e-validacao">Protótipos e validação</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Diferenças entre o protótipo e as decisões vigentes</p>
+<ul>
+<li><strong>Situação do card:</strong> as Figuras 2, 4 e 10 mostram como "Ativo" um card com fichas pendentes, e o histórico registra "Ativo (card criado)". Pela <a href="../../8_requisitos/#rn03">RN03</a>, a matrícula só fica ativa depois das fichas obrigatórias e do vínculo com turma e etapa. O sistema implementado chama esse estado anterior de <strong>"Pendente"</strong> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/128">PR #128</a>). </li>
+<li><strong>Fluxos Pós-MVP:</strong> as Figuras 3 e 11 e o botão "Inativar card" das Figuras 2 e 4 representam a inativação e a reativação (FA02 e FA03, RF11 e RF12), que estão fora do MVP.</li>
+<li><strong>Confirmação de salvamento:</strong> a Figura 12 representa a <a href="../../8_requisitos/#rn15">RN15</a>, que consolidou o antigo RF23.</li>
+</ul>
+</div>
 <h3 id="cadastro-do-card">Cadastro do card</h3>
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc04-cadastrar-card.png" target="_blank"><img alt="Protótipo UC04 – Tela de cadastro de novo card de matrícula (RF08)" loading="lazy" src="../../../assets/prototipos/uc04-cadastrar-card.png" /></a>
@@ -1350,12 +1365,12 @@
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc04-card-inativo.png" target="_blank"><img alt="Protótipo UC04 – Card do aluno – matrícula inativa (RF11, RF12)" loading="lazy" src="../../../assets/prototipos/uc04-card-inativo.png" /></a>
 <br />
-<figcaption>Figura 3 – Card do aluno – matrícula inativa (RF11, RF12)</figcaption>
+<figcaption>Figura 3 – Card do aluno – matrícula inativa (RF11, RF12 – Pós-MVP)</figcaption>
 </figure>
 <figure class="prototipo">
-  <a href="../../../assets/prototipos/uc04-card-ficha-salva.png" target="_blank"><img alt="Protótipo UC04 – Card do aluno – ficha salva (RF23, RNF08)" loading="lazy" src="../../../assets/prototipos/uc04-card-ficha-salva.png" /></a>
+  <a href="../../../assets/prototipos/uc04-card-ficha-salva.png" target="_blank"><img alt="Protótipo UC04 – Card do aluno – ficha salva (RN15, RNF08)" loading="lazy" src="../../../assets/prototipos/uc04-card-ficha-salva.png" /></a>
 <br />
-<figcaption>Figura 4 – Card do aluno – ficha salva (RF23, RNF08)</figcaption>
+<figcaption>Figura 4 – Card do aluno – ficha salva (RN15, RNF08)</figcaption>
 </figure>
 <h3 id="fichas-e-termos">Fichas e termos</h3>
 <figure class="prototipo">
@@ -1393,12 +1408,12 @@
 <figure class="prototipo">
   <a href="../../../assets/prototipos/uc04-modal-inativar-card.png" target="_blank"><img alt="Protótipo UC04 – Modal de inativação do card (RF11)" loading="lazy" src="../../../assets/prototipos/uc04-modal-inativar-card.png" /></a>
 <br />
-<figcaption>Figura 11 – Modal de inativação do card (RF11)</figcaption>
+<figcaption>Figura 11 – Modal de inativação do card (RF11 – Pós-MVP)</figcaption>
 </figure>
 <figure class="prototipo">
-  <a href="../../../assets/prototipos/uc04-modal-confirmar-salvamento.png" target="_blank"><img alt="Protótipo UC04 – Modal de confirmação de salvamento (RF23)" loading="lazy" src="../../../assets/prototipos/uc04-modal-confirmar-salvamento.png" /></a>
+  <a href="../../../assets/prototipos/uc04-modal-confirmar-salvamento.png" target="_blank"><img alt="Protótipo UC04 – Modal de confirmação de salvamento (RN15)" loading="lazy" src="../../../assets/prototipos/uc04-modal-confirmar-salvamento.png" /></a>
 <br />
-<figcaption>Figura 12 – Modal de confirmação de salvamento (RF23)</figcaption>
+<figcaption>Figura 12 – Modal de confirmação de salvamento (RN15)</figcaption>
 </figure>
 <h3 id="modo-escuro-rnf04">Modo escuro (RNF04)</h3>
 <figure class="prototipo">
@@ -1418,18 +1433,19 @@
 </figure>
 <h2 id="10-aplicacao-do-dor">10. Aplicação do DoR</h2>
 <p>Esta seção registra a avaliação de prontidão deste Caso de Uso, conforme os critérios definidos em <a href="../../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (DoR)</a>. O checklist deve ser preenchido para o Caso de Uso ou para o conjunto de fluxos efetivamente selecionado para uma iteração. A presença deste modelo não significa que o Caso de Uso já foi aprovado.</p>
-<h3 id="identificacao-e-delimitacao-da-avaliacao">Identificação e delimitação da avaliação</h3>
+<h3 id="identificacao-e-delimitacao-da-avaliacao-registro-historico-e-reavaliacao">Identificação e delimitação da avaliação (Registro histórico e reavaliação)</h3>
 <ul>
 <li><strong>Caso de Uso:</strong> UC04 — Gerenciar Fichas de Matrícula</li>
-<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração)</li>
-<li><strong>Iteração planejada:</strong> Iterações 4 e 5 - Construção (20/10 a 05/11)</li>
+<li><strong>Versão do Caso de Uso:</strong> 2.0 (consolidada na fase de Elaboração; sequência de ativação e estado <code>"Pendente"</code> consolidados na Construção)</li>
+<li><strong>Iteração planejada / executada:</strong> Planejada inicialmente para as Iterações 4 e 5 - Construção (20/10 a 05/11); conforme o <a href="../../6_cronograma/">Cronograma</a> e o <a href="../../4_estrategias/#45-acompanhamento-das-iteracoes">Acompanhamento das Iterações</a>, teve estrutura de banco nas Iterações 6 e 7, telas iniciais nas Iterações 6 e 7, implementação do backend e ajuste de telas na <strong>Iteração 8</strong> (20/11 a 26/11) e tela do histórico na <strong>Iteração 9</strong>.</li>
 <li><strong>Responsável(is) pela avaliação:</strong> Lucas Peixoto e Equipe SIGMA</li>
-<li><strong>Data da avaliação:</strong> 19/10/2026 (pré-Iteração 4) e 04/11/2026 (validação dos protótipos e fluxos com as secretárias)</li>
+<li><strong>Data da avaliação histórica:</strong> 19/10/2026 (pré-Iteração 4, após validação do MVP em 06/10/2026)</li>
+<li><strong>Data das reavaliações:</strong> 05/11/2026 (após análise da prototipação em 04/11/2026) e 29/11/2026 (após consolidação da sequência <code>RN03</code>/<code>RN02</code> na Seção 4, adoção do estado <code>"Pendente"</code> no <code>PR #128</code> e implementação)</li>
 <li><strong>Representante consultada:</strong> Cirlene Sena (diretora/coordenadora) e secretárias da Creche Estação Vida</li>
 <li><strong>Fluxos selecionados para a iteração:</strong> FP01 (Cadastrar Card de Aluno e Preencher Fichas), FA01 (Editar Fichas de Matrícula), FA04 (Consultar Histórico de Edições), FA05 (Cancelar), FE01, FE02 e FE04</li>
 <li><strong>Fluxos excluídos desta iteração e justificativa:</strong> FA02 (Inativar Matrícula - RF11) e FA03 (Reativar Matrícula - RF12) são Pós-MVP conforme decisão de 06/10/2026 (<a href="../../10_backlog/#103-validacao-do-mvp-com-o-stakeholder">MVP</a>); FE03 depende de FA02.</li>
 <li><strong>Objetivo(s) específico(s) e característica(s) do produto (OE/CP):</strong> OE.1, OE.2, OE.3 / CP1, CP2, CP8</li>
-<li><strong>Requisitos funcionais relacionados:</strong> RF08, RF09, RF10, RF11, RF12, RF17, RF23</li>
+<li><strong>Requisitos funcionais relacionados:</strong> RF08, RF09, RF10, RF11, RF12, RF17</li>
 <li><strong>Requisitos não funcionais relacionados:</strong> RNF01, RNF02, RNF08</li>
 <li><strong>Regras de negócio relacionadas:</strong> RN01, RN03, RN06, RN07, RN10, RN15</li>
 </ul>
@@ -1440,7 +1456,7 @@
 <tr>
 <th>ID</th>
 <th>Critério de verificação</th>
-<th>Situação</th>
+<th>Situação (estado atual)</th>
 <th>Evidência / referência</th>
 <th>Observações e pendências</th>
 </tr>
@@ -1451,65 +1467,67 @@
 <td>O Caso de Uso está formalmente descrito, com atores, objetivo, pré-condições, pós-condições e fluxos principais, alternativos e de exceção aplicáveis claros e sem ambiguidades?</td>
 <td>☑ Atendido</td>
 <td>Seções 1 a 6 deste arquivo (<code>uc04.md</code>).</td>
-<td>Fluxos do MVP (<code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>) descritos; telas implementadas em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/43">PR #43</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>.</td>
+<td>Fluxos do MVP (<code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>) descritos na v2.0. Execução posterior: telas em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/43">PR #43</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a> e backend na Iteração 8.</td>
 </tr>
 <tr>
 <td>DOR02</td>
 <td>Os fluxos selecionados para a iteração estão identificados e delimitados, com indicação do que será desenvolvido agora e do que ficará para depois?</td>
 <td>☑ Atendido</td>
-<td>Delimitação acima, <a href="../../10_backlog/">MVP</a> e <a href="../../6_cronograma/">Cronograma</a> (Iterações 4 e 5).</td>
-<td><code>FA02</code> e <code>FA03</code> explicitamente marcados como Pós-MVP.</td>
+<td>Delimitação acima, <a href="../../10_backlog/">MVP</a> e <a href="../../6_cronograma/">Cronograma</a>.</td>
+<td><code>FA02</code> e <code>FA03</code> explicitamente marcados como Pós-MVP. Na avaliação histórica (19/10), a divisão de <code>FP01</code> e o recorte sem ativação ainda precisavam de delimitação.</td>
 </tr>
 <tr>
 <td>DOR03</td>
 <td>A rastreabilidade do escopo está demonstrada pela cadeia aplicável entre objetivo específico, característica do produto, RF/RNF e regras de negócio, conforme a Árvore de Rastreabilidade?</td>
 <td>☑ Atendido</td>
-<td>Seção 8 deste arquivo e <a href="../../8_requisitos/#uc04">Catálogo Unificado de Requisitos</a> (<code>OE.1, OE.2, OE.3</code> → <code>CP1, CP2, CP8</code> → <code>RF08–RF12, RF17, RF23</code>).</td>
-<td>Cadeia completa documentada.</td>
+<td>Seção 8 deste arquivo e <a href="../../8_requisitos/#uc04">Catálogo Unificado de Requisitos</a> (<code>OE.1, OE.2, OE.3</code> → <code>CP1, CP2, CP8</code> → <code>RF08–RF12, RF17</code> / <code>RN15</code>).</td>
+<td>Cadeia completa documentada. O antigo <code>RF23</code> foi consolidado na <code>RN15</code> (versão 3.0 do Catálogo).</td>
 </tr>
 <tr>
 <td>DOR04</td>
 <td>As regras de negócio necessárias foram compreendidas, registradas e verificadas quanto a contradições ou decisões essenciais em aberto?</td>
 <td>☑ Atendido</td>
-<td>Seção 7 deste arquivo e <a href="../../8_requisitos/">Catálogo Unificado de Requisitos</a>.</td>
-<td>A sequência entre ativação da matrícula (<code>RN03</code>) e vínculo com turma/etapa (<code>RN02</code>, tratado no <code>UC07</code>) deve ser consolidada antes da integração final de alocação.</td>
+<td>Seção 4, Seção 7 deste arquivo e <a href="../../8_requisitos/">Catálogo Unificado de Requisitos</a>.</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Não atendido</em> para o fluxo completo — a sequência entre ativação (<code>RN03</code>) e vínculo com turma (<code>RN02</code>) ainda estava em aberto, afetando a jornada principal. <strong>Reavaliação atual (29/11/2026):</strong> <em>Atendido</em> — sequência consolidada na Seção 4 (card criado sem turma no estado <code>"Pendente"</code>, fichas preenchidas no card e vínculo pelo <code>UC07</code>; matrícula ativa quando <code>RN03</code> se cumpre).</td>
 </tr>
 <tr>
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 a 15 — Figma) e validação com as secretárias em 04/11/2026 (<a href="../../6_cronograma/">Cronograma</a>).</td>
-<td>Telas de cadastro, fichas e modo escuro validadas.</td>
+<td>Seção 9 deste arquivo (Figuras 1 a 15 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (protótipos ainda não concluídos nem validados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> após 04/11 (ata não lista telas individuais, ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>). A situação "Ativo" das Figuras 2, 4 e 10 diverge da <code>RN03</code> (aviso na seção 9).</td>
 </tr>
 <tr>
 <td>DOR06</td>
 <td>As dependências técnicas, riscos, impactos arquiteturais e viabilidade de implementação foram analisados para o escopo selecionado?</td>
 <td>☑ Atendido</td>
-<td>Modelagem e tabelas de fichas/histórico (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>) e telas de cadastro/termos (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>).</td>
-<td>Viabilidade confirmada para o recorte do MVP.</td>
+<td>Modelagem de dados e implementação nas Iterações 6 a 8 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/128">PR #128</a>).</td>
+<td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (modelagem detalhada das fichas e ambiente ainda em andamento). <strong>Reavaliação atual (29/11/2026):</strong> <em>Atendido</em> — viabilidade confirmada para o recorte do MVP.</td>
 </tr>
 <tr>
 <td>DOR07</td>
 <td>A representante do projeto validou o entendimento e a adequação do escopo às necessidades e ao contexto de uso da Creche Estação Vida?</td>
 <td>☑ Atendido</td>
-<td><a href="../../../reunioes/ata1/">Ata de Reunião (06/10/2026)</a> e validação de protótipos em 04/11/2026.</td>
-<td>Escopo e formulários validados pela diretora e secretárias.</td>
+<td><a href="../../../reunioes/ata1/">Ata de Reunião (06/10/2026)</a> e análise da prototipação em 04/11/2026.</td>
+<td>Recorte do MVP aprovado em 06/10 (<a href="../../10_backlog/#103-validacao-do-mvp-com-o-stakeholder">10.3</a>); prototipação analisada com a representante da creche em 04/11.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pontos-de-atencao-especificos-deste-caso-de-uso">Pontos de atenção específicos deste Caso de Uso</h3>
 <ul>
+<li><strong>Registro histórico (19/10/2026):</strong> na avaliação inicial, a decisão sobre a sequência entre ativação da matrícula (<code>RN03</code>) e vínculo com turma (<code>RN02</code>) afetava a jornada principal do <code>FP01</code> e era impeditiva para a conclusão do fluxo completo (permitindo apenas o avanço de estrutura e telas isoladas das fichas), além de os protótipos e a modelagem detalhada ainda estarem pendentes.</li>
 <li>FA02 — Inativar Matrícula e FA03 — Reativar Matrícula estão marcados como Pós-MVP. Não os incluir no escopo da iteração atual sem uma decisão de repriorização registrada.</li>
-<li>Verificar a sequência entre a ativação da matrícula após o preenchimento das fichas (RN03/FP01) e a exigência de vínculo com turma e etapa (RN02, no UC07). A decisão deve ser consistente entre UC04, UC06 e UC07 antes de considerar prontos os fluxos que dependem dessa sequência.</li>
-<li>O FP01 reúne cadastro, preenchimento de várias fichas e salvamento. Delimitar se todos esses passos serão tratados como um único incremento ou se serão divididos em partes verificáveis.</li>
+<li>A sequência entre ativação da matrícula (RN03) e vínculo com turma e etapa (RN02) foi registrada na seção 4, alinhada ao protótipo: o card é criado sem turma, as fichas são preenchidas no card e o vínculo é feito pelo UC07. O sistema implementado chama o estado anterior à ativação de "Pendente" (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/128">PR #128</a>). Falta atualizar o protótipo "Card do aluno", que ainda mostra um card "Ativo" com fichas pendentes, o que contradiz a RN03 (aviso na seção 9).</li>
+<li>O histórico de edições (<code>FA04</code>) foi implementado no backend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/133">PR #133</a>) e na tela (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a>), restando ajuste de contrato na integração (ver <a href="../../4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a>).</li>
 </ul>
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
-<li><strong>Resultado:</strong> ☑ Ready (para os fluxos do MVP selecionados: <code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>)</li>
-<li><strong>Pendências impeditivas:</strong> Nenhuma para o cadastro/edição das fichas (<code>FP01</code>/<code>FA01</code>).</li>
-<li><strong>Pendências não impeditivas:</strong> Consolidar entre <code>UC04</code> e <code>UC07</code> a ordem entre ativação da matrícula (<code>RN03</code>) e alocação obrigatória em turma/etapa (<code>RN02</code>); manter <code>FA02</code>/<code>FA03</code> fora do MVP.</li>
+<li><strong>Resultado histórico (19/10/2026 — pré-Iteração 4):</strong> ☑ Not Ready para o fluxo completo com ativação (indefinição da sequência <code>RN03</code>/<code>RN02</code>, protótipos não validados em <code>DOR05</code> e modelagem pendente em <code>DOR06</code>; apenas estrutura/telas isoladas das fichas poderiam ser iniciadas como recorte parcial).</li>
+<li><strong>Resultado atual (Reavaliação em 29/11/2026):</strong> ☑ Ready (para os fluxos do MVP selecionados: <code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>, já implementados).</li>
+<li><strong>Pendências impeditivas:</strong> Nenhuma para o DoR (permanece aberta no DoD/integração a divergência de contrato do histórico de edições entre <code>PR #135</code> e <code>PR #133</code>).</li>
+<li><strong>Pendências não impeditivas:</strong> Atualizar o protótipo "Card do aluno" (card "Ativo" com fichas pendentes) para o estado "Pendente", nome adotado na implementação; manter <code>FA02</code>/<code>FA03</code> fora do MVP.</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Antes da integração final de alocação (<code>UC07</code>) na Iteração 7/8</li>
+<li><strong>Data da reavaliação:</strong> 05/11/2026 e 29/11/2026</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado
