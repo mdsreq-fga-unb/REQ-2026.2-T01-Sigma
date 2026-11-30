@@ -1,7 +1,7 @@
 Tópico referente às reuniões que aconteceram durante o período da segunda unidade da matéria.
 
 
-=== "18/9/2026 - levantamento de requisitos pt2"
+=== "24/08/2026 - Reunião de levantamento de requisitos"
     # Reunião 1
 
     >24/08/2026 · 19:00–20:30 · Microsoft Teams · Com Cliente
@@ -280,7 +280,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Gabriel:** agendar reunião com a cliente para validação da prototipação e dos casos de uso.
 
 
-=== "04/11/2026 - Reunião de validação do protótipo do sistema"
+=== "04/11/2026 - Reunião de validação do protótipo (telas) com a cliente"
     # Ata: Alinhamento para Início do Desenvolvimento Backend
 
     **Tema:** alinhamento interno sobre prototipação concluída e início do desenvolvimento do backend.  
