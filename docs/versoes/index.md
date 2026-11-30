@@ -6,7 +6,8 @@ Esta página centraliza o acesso às versões anteriores dos documentos do proje
 
 Snapshots anteriores ao registro do incremento (Issue #124: MVP — apresentar o incremento efetivamente disponível e suas dependências):
 
-- [10. Mínimo Produto Viável (v2.3)](v3_4/10_backlog.md)
+- [10. Mínimo Produto Viável (v2.4)](v3_4/10_backlog.md)
+- [10. Mínimo Produto Viável (v2.3, anterior à Issue #123)](v3_4/10_backlog_v2_3.md)
 - [4. Estratégias de Engenharia de Software (v3.4)](v3_4/4_estrategias.md)
 
 ### Registro de alterações da versão 3.5
