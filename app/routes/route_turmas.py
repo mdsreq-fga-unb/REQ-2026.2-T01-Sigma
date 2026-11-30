@@ -152,11 +152,10 @@ def listar_turmas(
         )
 
 
-def _executar_alteracao_status_turma(
+def _executar_inativacao_turma(
     codigo: int,
     db: Session,
     current_user: Usuario,
-    novo_status: StatusTurma,
 ) -> TurmaResponse:
     try:
         turma = db.query(Turma).filter(Turma.id == codigo).first()
@@ -167,30 +166,19 @@ def _executar_alteracao_status_turma(
             )
 
         status_atual = turma.status.value if hasattr(turma.status, "value") else str(turma.status)
-        if status_atual.upper() == novo_status.value:
-            situacao = "inativa" if novo_status == StatusTurma.INATIVO else "ativa"
+        if status_atual.upper() == "INATIVO":
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail=f"Turma já está {situacao}.",
+                detail="Turma já está inativa.",
             )
 
-        if novo_status == StatusTurma.ATIVO:
-            # RN11: não se reativa turma de etapa inativa.
-            etapa = db.query(Etapa).filter(Etapa.id == turma.id_etapa).first()
-            if etapa is None:
-                raise HTTPException(
-                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail="A etapa da turma não existe.",
-                )
+        turma.status = StatusTurma.INATIVO
 
-        turma.status = novo_status
-
-        inativando = novo_status == StatusTurma.INATIVO
         operacao = Operacao(
             id_user=current_user.id,
             id_aluno=None,
-            tipo=Tipo.INATIVACAO_TURMA if inativando else Tipo.REATIVACAO_TURMA,
-            descricao=f"Turma {'inativada' if inativando else 'reativada'}: ID {turma.id}",
+            tipo=Tipo.INATIVACAO_TURMA,
+            descricao=f"Turma inativada: ID {turma.id}",
         )
         db.add(operacao)
         db.commit()
@@ -206,14 +194,6 @@ def _executar_alteracao_status_turma(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Não foi possível conectar ao servidor. Tente novamente mais tarde.",
         )
-
-
-def _executar_inativacao_turma(
-    codigo: int,
-    db: Session,
-    current_user: Usuario,
-) -> TurmaResponse:
-    return _executar_alteracao_status_turma(codigo, db, current_user, StatusTurma.INATIVO)
 
 @router.patch(
     "/{id_turma}/status",
@@ -247,25 +227,3 @@ def inativar_turma_endpoint(
     Inativa a turma indicada (RN12: mantém todos os vínculos de alunos).
     """
     return _executar_inativacao_turma(id_turma, db, current_user)
-
-
-@router.patch(
-    "/{id_turma}/reativar",
-    response_model=TurmaResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Reativar turma (FP04)",
-    responses={
-        200: {"description": "Turma reativada."},
-        404: {"description": "Turma não encontrada."},
-        409: {"description": "A turma já está ativa."},
-        422: {"description": "Etapa da turma não existe."},
-        503: {"description": "Falha de conexão com o banco de dados."},
-    },
-)
-def reativar_turma_endpoint(
-    id_turma: int,
-    db: Session = Depends(get_db),
-    current_user: Usuario = Depends(get_current_user),
-) -> TurmaResponse:
-    """Reativa a turma (a etapa precisa existir; não se reativa turma de etapa removida)."""
-    return _executar_alteracao_status_turma(id_turma, db, current_user, StatusTurma.ATIVO)
