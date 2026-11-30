@@ -108,9 +108,11 @@ As avaliações atuais dos Casos de Uso do MVP estão documentadas em suas respe
 
 | Caso de Uso | Versão revisada | Participantes registrados | Resultado e encaminhamento |
 |---|---|---|---|
-| UC01 — Gerenciar Autenticação | 2.0 | Equipe SIGMA | Ready para o escopo da Iteração 4. Pendente não impeditiva: confirmar a duração de RN16, o vínculo de RNF03 e o valor do timeout. |
-| UC02 — Gerenciar Usuários Administrativos | 2.0 | Equipe SIGMA | Ready apenas para cadastro e cancelamento. Inativação e reativação permanecem fora até detalhar os respectivos fluxos, regras e critérios de aceitação. |
+| UC01 — Gerenciar Autenticação | 2.0 (reavaliação em 05/11/2026; timeout em 29/11/2026) | Lucas Peixoto e Equipe SIGMA | Histórico (19/10): Not Ready (`DOR05` e `DOR06` pendentes à época). Reavaliação (05/11): Ready para o escopo do MVP (telas na Iteração 5; backend na Iteração 6). Pendências não impeditivas: explicitar 15 min em `RN16` e conferir vínculo de `RNF03` (timeout de 10s já registrado em 29/11). |
+| UC02 — Gerenciar Usuários Administrativos | 2.0 (reavaliações em 05/11/2026 e 29/11/2026) | Lucas Peixoto e Equipe SIGMA | Histórico (19/10): Not Ready. Reavaliação (05/11): Ready para cadastro e cancelamento (telas na Iteração 5; backend na Iteração 6). Reavaliação (29/11): Ready para todo o escopo (`FP01`, `FA01`–`FA03`, `FE01`–`FE06`). |
+| UC04 — Gerenciar Fichas de Matrícula | 2.0 (reavaliações em 05/11/2026 e 29/11/2026) | Lucas Peixoto e Equipe SIGMA | Histórico (19/10): Not Ready para o fluxo completo com ativação (`RN03`/`RN02`, protótipos e modelagem pendentes). Reavaliação (29/11): Ready para os fluxos do MVP (`FP01`, `FA01`, `FA04`, `FA05`), com sequência e estado `"Pendente"` consolidados; atualizar protótipo "Card do aluno" e ajustar contrato de `FA04` na integração. |
 | UC06 — Gerenciar Estrutura Escolar | 2.0 | Equipe SIGMA | Ready para os fluxos do MVP selecionados. Vinculação separada e inativação foram identificadas como Pós-MVP. |
+| UC07 — Alocar Alunos | 2.0 (reavaliação em 29/11/2026) | Lucas Peixoto e Equipe SIGMA | Histórico (12/11 — Iteração 7): Not Ready para os fluxos completos (apenas o modal de interface foi iniciado em `PR #71`). Reavaliação (29/11): Ready após implementação transacional de `RN08` em `FA02` (`PR #148`), restando pendência de integração (`turmaId` × `id_turma`). |
 
 Essa tabela não transforma pendências em aprovações: itens marcados como Ready podem possuir pendências não impeditivas, que devem permanecer visíveis até seu tratamento.
 
@@ -169,4 +171,5 @@ Regras de uso:
 |---|---|---|---|---|
 | [2.0](../versoes/v2/9_dor_dod.md) | 10/10/2026 | Criação da seção de DoR e DoD no Documento de Visão (Unidade 2). | Pedro Luca | Equipe SIGMA |
 | [2.1](../versoes/v2_1/9_dor_dod.md) | 02/11/2026 | Reformulação dos critérios e aplicação de DoR e DoD com base nas Issues #29 e #30 ([PR #39](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/39)). | Lucas Peixoto | Gabriel Octacilio |
-| **2.2 (Atual)** | 27/11/2026 | Correção da revisão do DoD: definição das situações usadas no acompanhamento das iterações (estrutura criada, interface iniciada, implementada, integrada e verificada, tecnicamente concluída, aguardando homologação, homologada) e das regras de uso da palavra "concluída". | Equipe SIGMA | A definir |
+| 2.2 | 27/11/2026 | Correção da revisão do DoD: definição das situações usadas no acompanhamento das iterações (estrutura criada, interface iniciada, implementada, integrada e verificada, tecnicamente concluída, aguardando homologação, homologada) e das regras de uso da palavra "concluída". | Equipe SIGMA | A definir |
+| **2.3 (Atual)** | 29/11/2026 | Separação entre avaliações históricas e reavaliações de DoR nos Casos de Uso (`UC01`, `UC02`, `UC04` e `UC07`) e atualização da tabela resumo da seção 9.3 (Issue #121). | Equipe SIGMA | A definir |
