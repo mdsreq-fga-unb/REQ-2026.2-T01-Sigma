@@ -50,6 +50,14 @@ $$\text{Razão de Prioridade} = \frac{\text{Valor de Negócio Médio}}{\text{Esf
 
 Itens com razão $\ge 2.0$ e classificados como *Must Have* receberam prioridade imediata para integrar o MVP. Itens com menor razão ou de caráter acessório foram alocados para o backlog pós-MVP.
 
+#### Resumo do cálculo vigente e exceções (referência: [v2.1](../versoes/v2_1/10_backlog.md#consolidacao-das-avaliacoes))
+
+A tabela completa com os valores individuais de **Valor de Negócio** e **Esforço Técnico Consolidado** por requisito encontra-se registrada na [Consolidação das Avaliações (v2.1)](../versoes/v2_1/10_backlog.md#consolidacao-das-avaliacoes). Aplicando $\text{Razão} = \text{Valor} / \text{Esforço}$ sobre aqueles valores:
+
+- **No MVP com razão $\ge 2{,}0$:** `RF05` ($4 / 1{,}3 = 3{,}08$), `RF06` e `RF07` ($4 / 1{,}6 = 2{,}50$), `RF13` ($4 / 1{,}3 = 3{,}08$), `RF14` ($4 / 1{,}6 = 2{,}50$), `RF15` ($3 / 1{,}3 = 2{,}31$), `RF18`, `RF21`, `RF22` e `RF24` ($4 / 1{,}0 = 4{,}00$), além de `RF23` ($3 / 1{,}0 = 3{,}00$, consolidado posteriormente na `RN15`).
+- **Exceções incluídas no MVP com razão $< 2{,}0$ (dependência e valor para a jornada):** `RF08` ($4 / 2{,}6 = 1{,}54$), `RF09` ($4 / 2{,}6 = 1{,}54$), `RF10` ($3 / 2{,}6 = 1{,}15$), `RF16` ($3 / 2{,}3 = 1{,}30$) e `RF17` ($3 / 2{,}0 = 1{,}50$) ficaram abaixo do limiar por exigirem maior esforço técnico e integração de fichas/PDFs, mas foram mantidos no MVP por serem *Must Have* e indispensáveis ao ciclo de matrícula.
+- **Exceções adiadas para Pós-MVP com razão $\ge 2{,}0$ (acordo de escopo):** `RF11`, `RF12` e `RF19` atingiram razão $2{,}00$ ($2 / 1{,}0$) pelo baixo esforço estimado, mas foram adiados para o Pós-MVP (*Won't Have*) na validação de 06/10/2026 por não serem essenciais à operação inicial de 2026. Já `RF01`–`RF04` ($2 / 2{,}0 = 1{,}00$) e `RF20` ($2 / 1{,}3 = 1{,}54$) ficaram abaixo do limiar e permanecem no Pós-MVP.
+
 ---
 
 ### 4. Requisitos Não Funcionais Transversais Obrigatórios
@@ -65,7 +73,22 @@ Diferente das capacidades funcionais que foram modularizadas em casos de uso, ce
 
 A indicação individual do recorte de cada Caso de Uso no MVP está consolidada diretamente nos cards do **[Catálogo Unificado de Requisitos](8_requisitos.md)**, identificada visualmente por badges de status e acessível através do filtro de MVP da página.
 
-Para consultar a especificação completa, capacidades funcionais, requisitos de qualidade e regras de negócio de cada item, utilize os modais interativos e as opções de filtragem disponíveis no catálogo unificado.
+Para consultar a especificação completa, capacidades funcionais, requisitos de qualidade e regras de negócio de cada item, utilize os modais interativos e as opções de filtragem disponíveis no catálogo unificado. Nos casos de uso com recorte parcial (**UC04** e **UC06**), o catálogo identifica explicitamente os requisitos de Pós-MVP.
+
+### 10.2.1 Ordem de execução, recorte por fluxos e relação com issues
+
+A tabela abaixo explicita a separação entre fluxos do **MVP** e do **Pós-MVP**, a ordem de dependência técnica adotada na Construção e a relação com as issues de implementação abertas durante o ciclo (especialmente `#100`–`#103` e `#108`–`#110`, criadas em 24/11 e já encerradas nas Iterações 8 e 9). A situação detalhada de DoD de cada item é acompanhada em [4.5.2](4_estrategias.md#452-situacao-de-cada-caso-de-uso-do-mvp-29112026).
+
+| Ordem | Caso de Uso / Recorte | Fluxos e RFs no MVP | Fluxos e RFs Pós-MVP | Dependências | Issues relacionadas e estado (29/11/2026) |
+|---|---|---|---|---|---|
+| 1 | [UC01 — Gerenciar Autenticação](casos-uso/uc01.md) | `FP01`, `FA01`, `FA02`, `FE01`–`FE05` (`RF06`, `RF07`) | Nenhum | Base do sistema | **Implementada** (Iteração 6; `PR #55`, `PR #60`). |
+| 2 | [UC02 — Gerenciar Usuários Administrativos](casos-uso/uc02.md) | `FP01`, `FA01`–`FA03`, `FE01`–`FE06` (`RF05`) | Nenhum | `UC01` | **Implementada** (Iteração 6; `PR #61`, `PR #60`). |
+| 3 | [UC06 — Gerenciar Estrutura Escolar](casos-uso/uc06.md) *(Parcial)* | `FP01` (`RF18` — Etapa) e `FP02` (`RF24` — Turma já vinculada à etapa) | `FA03`/`FA04` (`RF20` — vínculo separado; `RF19` — inativação) | `UC01` | **Implementada** no recorte MVP (Iteração 6; `PR #57`, `PR #60`). |
+| 4 | [UC04 — Gerenciar Fichas de Matrícula](casos-uso/uc04.md) *(Parcial)* | `FP01` (card no estado `"Pendente"` e fichas), `FA01` (edição), `FA04` (histórico), `FA05` (`RF08`–`RF10`, `RF17`) | `FA02`/`FA03`/`FE03` (`RF11` — inativar; `RF12` — reativar) | `UC01`, `UC06` (etapa) | **Implementada** (Iterações 8 e 9): `#101` (novo aluno), `#102` (visão geral do card), `#103` (histórico front), `#107` (termo), `#108` (card/ativação back), `#109` (histórico back), `#110` (integração fichas front) — todas encerradas; integração do histórico pendente de ajuste de contrato. |
+| 5 | [UC05 — Gerenciar Documentos Digitais](casos-uso/uc05.md) | `FP01` (`RF14` — anexar), `FA01` (`RF15` — substituir), `FA02` (`RF16` — baixar PDF) | Exclusão de documentos não integra o escopo | `UC04` | **Implementada** após code freeze (Iteração 9; `#138`, `#141`, `PR #142`, `PR #149`); decisão de retenção de `RF15` pendente com a creche. |
+| 6 | [UC07 — Alocar Alunos](casos-uso/uc07.md) | `FP01`, `FA01`, `FA02`, `FE01`–`FE06` (`RF13`, `RF21`, `RF22`) | Nenhum | `UC04`, `UC06` | **Implementada no backend** (`PR #148`, 28/11); modal no front (`PR #71`) com **integração pendente** (`turmaId` × `id_turma`). |
+| 7 | [UC08 — Consultar Registros (Busca)](casos-uso/uc08.md) | `FP01`, `FA01`, `FE01`–`FE03` (`RF21`, `RF22`) | Nenhum | `UC04`, `UC06` | **Implementada; integração parcial**: `#100` (lista e busca front, encerrada; `PR #129`) e busca no backend (`PR #148`); filtro por turma com divergência (`turmaId` × `id_turma`). |
+| — | [UC03 — Gerenciar Quadro de Avisos](casos-uso/uc03.md) | Nenhum | `FP01`–`FP04` (`RF01`–`RF04`) | `UC01`, `UC02` | **Pós-MVP** (decisão de 06/10/2026). |
 
 ---
 
@@ -89,4 +112,5 @@ A composição e os critérios do MVP foram formalmente apresentados e validados
 | [2.0](../versoes/v2/10_backlog.md) | 12/10/2026 | Backlog V1.1, priorização MoSCoW e definição inicial do MVP (Unidade 2). | Gabriel Octacilio | Equipe SIGMA |
 | [2.1](../versoes/v2_1/10_backlog.md) | 07/11/2026 | Reestruturação do backlog e correção dos cálculos de priorização (Issues #31 e #32). | Pedro Luca | Gabriel Octacilio |
 | [2.2](../versoes/v2_2/10_backlog.md) | 09/11/2026 | Conversão para critérios do MVP integrados ao Catálogo Unificado ([PR #63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63)). | Pedro Luca | Equipe SIGMA |
-| **2.3 (Atual)** | 26/11/2026 | Correção da revisão da Visão: recorte do MVP não "dispensa" papel físico, exclusão de documentos fora do escopo e segurança apresentada como conjunto de medidas. | Equipe SIGMA | A definir |
+| 2.3 | 26/11/2026 | Correção da revisão da Visão: recorte do MVP não "dispensa" papel físico, exclusão de documentos fora do escopo e segurança apresentada como conjunto de medidas. | Equipe SIGMA | A definir |
+| **2.4 (Atual)** | 29/11/2026 | Explicitados os cálculos de prioridade (`Valor / Esforço`, limiar `2,0`) e suas exceções, além da ordem de execução, recorte por fluxos de `UC04`/`UC06` e relação com as issues `#100`–`#103`, `#108`–`#110` e `#138`–`#141` (Issue #123). | Equipe SIGMA | A definir |
