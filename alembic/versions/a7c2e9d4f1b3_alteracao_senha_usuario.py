@@ -1,7 +1,7 @@
 """adiciona o tipo de auditoria para a troca da própria senha (issue #136)
 
 Revision ID: a7c2e9d4f1b3
-Revises: d8e9f0a1b2c3
+Revises: c2e5a7b9d1f3
 Create Date: 2026-11-29 00:00:00.000000
 
 """
@@ -11,7 +11,7 @@ from alembic import op
 
 
 revision: str = "a7c2e9d4f1b3"
-down_revision: Union[str, Sequence[str], None] = "d8e9f0a1b2c3"
+down_revision: Union[str, Sequence[str], None] = "c2e5a7b9d1f3"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
