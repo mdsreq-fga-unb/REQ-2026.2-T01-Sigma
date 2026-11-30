@@ -261,7 +261,7 @@
       category: 'rnf',
       type: 'Requisito Não Funcional (Desempenho)',
       name: 'Tempo de Resposta ao Buscar Aluno',
-      description: 'Retornar os resultados da consulta de alunos em tempo inferior a 2 segundos para 95% das requisições na base da creche (estimada em ~200-300 registros anuais).',
+      description: 'Meta de desempenho: retornar os resultados da consulta de alunos em tempo inferior a 2 segundos para 95% das requisições na base da creche (estimada em ~200-300 registros anuais). Desvios pontuais não caracterizam falha de conexão.',
       related: ['UC07', 'UC08', 'RF21']
     },
     RNF07: {
@@ -269,7 +269,7 @@
       category: 'rnf',
       type: 'Requisito Não Funcional (Desempenho)',
       name: 'Tempo de Resposta para Buscar Turmas ou Etapas',
-      description: 'Retornar os resultados da consulta de turmas e etapas em tempo inferior a 2 segundos para 95% das requisições.',
+      description: 'Meta de desempenho: retornar os resultados da consulta de turmas e etapas em tempo inferior a 2 segundos para 95% das requisições. Desvios pontuais não caracterizam falha de conexão.',
       related: ['UC06', 'UC07', 'UC08', 'RF22']
     },
     RNF08: {
@@ -277,7 +277,7 @@
       category: 'rnf',
       type: 'Requisito Não Funcional (Desempenho)',
       name: 'Tempo de Resposta para Salvar Ficha',
-      description: 'O sistema deve concluir o salvamento de uma ficha de matrícula em tempo inferior a 5 segundos para 95% das requisições, exibindo confirmação de sucesso.',
+      description: 'Meta de desempenho: concluir o salvamento de uma ficha de matrícula em tempo inferior a 5 segundos para 95% das requisições, exibindo confirmação de sucesso. Desvios pontuais não caracterizam, por si só, falha de conexão.',
       related: ['UC04']
     },
     RNF09: {

@@ -1,28 +1,8 @@
-Tópico referente às reuniões que aconteceram durante o período da segunda unidade da matéria.
+# Atas de Reunião — Unidade 2 (Elaboração)
 
+Registros das reuniões da Unidade 2 (priorização, validação do MVP, backlog e ensaio), organizados em **ordem cronológica**.
 
-=== "24/08/2026 - Reunião de levantamento de requisitos"
-    # Reunião 1
-
-    >24/08/2026 · 19:00–20:30 · Microsoft Teams · Com Cliente
-    
-    >Link da reunião: [link da reunião ](https://drive.google.com/file/d/1EugRqtDabhgezjH6jpZ7e9RNyV-RaA_2/view?usp=drive_link)
-
-    ## Pauta
-    - Levantamento do contexto, histórico e setor de atuação da creche.
-    - Identificação dos problemas e gargalos operacionais/negociais vivenciados pelo instituição.
-    - Elicitação de requisitos para a nova solução de software.
-
-    ##  Participantes
-
-    |Nome|Papel|
-    |-|-|
-    |Cirlene Silva | Cliente- diretora da instituição |
-    |Gabriel Vieira e equipe|Representante de desenvolvimento e time |
-
-
-
-===  "23/9/2026 - Ata da Reunião: Engenharia de Requisitos"
+=== "23/09/2026 — [Monitoria / Interna] Priorização e matriz valor × esforço"
 
     # Ata: Engenharia de Requisitos
  
@@ -66,7 +46,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     *Obs.: transcrição ruidosa. Data da reunião, notas por requisito e responsável pela prototipação não aparecem com clareza.*
 
 
-=== " 6/10/2026 - Reunião com o Cliente pra validação do MVP "
+=== "06/10/2026 — [Cliente] Validação do MVP"
     ## Ata: Apresentação do MVP à cliente e alinhamento da equipe
     [link do vídeo](https://unbbr-my.sharepoint.com/:v:/g/personal/242004706_aluno_unb_br/IQBXti2dM-CuR44I9bXe8Ka9AedalX9A8_pG9i43LaH3-cA?e=P1HCHE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
     
@@ -113,7 +93,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
 
 
 
-=== " 11/10/2026 - Reunião de montagem de casos de uso e de backlog "
+=== "11/10/2026 — [Interna] Montagem de casos de uso e backlog"
     ## Ata: Ajustes do MVP, rastreabilidade e site (Pages)
     
     **Tema:** padronização da documentação do MVP, ligação entre características de produto e requisitos, e preparação da entrega.
@@ -155,7 +135,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Equipe:** reorganizar a ordem dos RFs na definição do MVP e deixar clara a justificativa de inclusão/exclusão.
     *Obs.: transcrição ruidosa, com muitos trechos em inglês fora de contexto. Data não informada, e uma palavra do resumo final do Gabriel ("caju") não ficou clara, então fui conservador no que ela representa.*
 
-=== " [12/10/2026] - Reunião de priorização do backlog e casos de uso "
+=== "12/10/2026 — [Interna] Priorização do backlog e casos de uso"
     ## Ata: Priorização dos casos de uso, backlog geral e montagem do MVP
 
     *Tema:* cálculo das médias dos casos de uso, priorização, definição do MVP e estrutura da seção 10 (backlog) no Pages.
@@ -212,138 +192,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - *Equipe:* *descobrir* o que o professor espera de "mapa" e "itens de trabalho".
     - *Equipe:* *retomar* a reunião depois do almoço, terminar a seção 10 e *gravar* o vídeo de apresentação da entrega.
 
-=== "30/10/2026 - Alinhamento técnico e início do desenvolvimento (Ciclo 5)"
-    # Ata: Alinhamento Técnico e Início do Desenvolvimento (Ciclo 5)
-
-    **Tema:** definição de tecnologias (exportação PDF, ORM), modelagem de dados inicial, perfis de acesso e fluxo de desenvolvimento (branches/PRs) para o início da codificação do backend e frontend.
-    **Data:** 30/10/2026 · **Duração:** ~1h08min.
-    **Link do vídeo:** [Gravação da reunião](https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FCall%20with%20Bryan%20and%205%20others-20261030_093246-Meeting%20Recording%2Emp4&referrer=Teams%2ETEAMS-ELECTRON&referrerScenario=RecapOpenInStreamButton%2Eview)
-
-    ## Participantes
-
-    | Nome | Papel |
-    |-|-|
-    | Gabriel Vieira Octacilio Pinheiro (condutor) | Representante de desenvolvimento e time |
-    | Pedro Luca Rocha Manera | Equipe de desenvolvimento |
-    | Lucas Peixoto Rodrigues | Equipe de desenvolvimento |
-    | João Gabriel Rolim Veiga | Equipe de desenvolvimento |
-    | Jorge Andres Vasquez Vega | Equipe de desenvolvimento (prototipação) |
-    | Bryan Smith Rodrigues Cavalcante | Equipe de desenvolvimento |
-
-    ## Pautas
-
-    - **Exportação de PDF (Jinja2 + WeasyPrint):** Gabriel apresentou a solução técnica para a exportação das fichas em PDF. A abordagem utiliza Jinja2 para renderizar templates HTML com dados dinâmicos e WeasyPrint para converter o HTML em PDF. Foram discutidas rotas para visualização e download do arquivo, além da possibilidade de assinatura via Gov.br (ou impressão e digitalização para quem não tem acesso digital). O protótipo de template foi validado.
-    - **Validação da prototipação (Figma):** Jorge apresentou a primeira versão da prototipação. A equipe elogiou o resultado. Foram levantadas decisões provisórias a validar: login via e-mail/senha, perfil único vs. múltiplos perfis, e a necessidade de adicionar um campo para escolha do tipo de usuário (Administrador ou Secretaria) no fluxo de cadastro.
-    - **Definição de perfis de acesso:** A equipe decidiu que haverá **dois perfis**: **Administrador** (pode criar/excluir outros perfis e realizar todos os fluxos) e **Secretaria** (apenas funções operacionais, sem gerenciar usuários). O perfil de "Coordenação" citado no Figma será tratado como sinônimo de Administrador. A modelagem será feita com um campo booleano (`is_admin`) na entidade `Usuario`.
-    - **Modelagem de dados (Entidade Usuário):** Definiu-se que a entidade `Usuario` terá os campos: `id` (PK sequencial), `nome`, `email` (único), `senha` e `is_admin` (booleano). O `id` foi incluído para facilitar buscas e o histórico de edições. Não será utilizado CPF.
-    - **Tecnologia de ORM e Banco de Dados:** A equipe utilizará **SQLAlchemy** como ORM, com migrations (provavelmente Alembic) para criação e alteração das tabelas. Discutiu-se que a modelagem será feita via código Python (classes), e não por um SGBD externo. A conexão com o banco será configurada via variáveis de ambiente (`.env`).
-    - **Casos de Uso priorizados (Ciclo 5):** A equipe alinhou que o foco inicial será o **UC01 (Gerenciar Autenticação)** e o **UC02 (Gerenciar Usuários Administrativos)** . O backend desses casos é considerado simples e pode ser iniciado imediatamente. Como o backend é rápido, a equipe também pretende adiantar o **UC06 (Gerenciar Estrutura Escolar - Turmas e Etapas)** , que não depende de outros cadastros. O **UC04 (Gerenciar Fichas de Matrícula)** também foi citado como parte do escopo do ciclo.
-    - **Aplicação do DoD (Definition of Done):** Revisou-se o DoD acordado. Alguns critérios não se aplicam a casos de uso (ex.: "critérios de aceitação" são do caso de uso, não do DoD). A validação com a cliente será feita em reunião específica. A equipe se comprometeu a aplicar o DoD aos casos de uso desenvolvidos.
-    - **Fluxo de desenvolvimento (Git):** Ficou definido que:
-        1. Cada desenvolvedor criará uma **branch** a partir da `developer` com nome autoexplicativo (ex.: `feat/usuarios-turmas-etapas`).
-        2. O desenvolvimento ocorrerá nessa branch.
-        3. Ao final do ciclo, será aberto um **PR (Pull Request)** para a `developer`.
-        4. Após testes, a `developer` será mergeada na `main` (ou branch principal) por Gabriel.
-    - **Testes unitários:** Gabriel solicitou que os desenvolvedores backend já escrevam **testes unitários** usando **Pytest**. A meta é cobrir 100% das funções, conforme orientação do professor. A equipe pode usar IA para auxiliar na geração dos testes.
-    - **Prazos e cronograma:** A equipe está no **Ciclo 5**, com prazo até **05/11**. A meta é concluir os casos de uso 1, 2 e 4 até essa data. Para as **issues do monitor** (correções), a meta é **07/11** (sábado), com cada membro pegando no mínimo 2 issues para revisar.
-
-    ## Decisões
-
-    1. **Exportação de PDF:** adotar a stack **Jinja2 + WeasyPrint**, com templates HTML customizados para cada ficha. A assinatura será via Gov.br ou impressão/digitalização.
-    2. **Perfis de acesso:** implementar **dois perfis** (Administrador e Secretaria), modelados como um campo booleano `is_admin` na entidade `Usuario`. O Administrador pode gerenciar usuários; a Secretaria, não.
-    3. **Modelagem da entidade `Usuario`:** campos `id` (PK), `nome`, `email` (único), `senha` e `is_admin`. CPF não será utilizado.
-    4. **ORM e banco:** utilizar **SQLAlchemy** com migrations para o banco de dados. A modelagem é feita via classes Python, sem necessidade de desenhar tabelas manualmente em SGBD.
-    5. **Escopo do Ciclo 5:** focar no backend do **UC01 (Autenticação)** e **UC02 (Gerenciar Usuários)** , e adiantar o **UC06 (Turmas e Etapas)** , que é independente. O **UC04 (Fichas)** também integra o escopo.
-    6. **Fluxo de Git:** branches por funcionalidade a partir da `developer`, PRs ao final do ciclo, e merge para a branch principal somente após testes.
-    7. **Testes unitários:** obrigatórios para o backend, com **Pytest** e meta de 100% de cobertura.
-    8. **Issues do monitor:** cada membro deve pegar no mínimo **2 issues** para corrigir até **07/11**. As correções devem ser comunicadas no grupo.
-    9. **DoD:** aplicar o Definition of Done acordado, desconsiderando critérios que não se aplicam a casos de uso. A validação com a cliente será feita em reunião separada.
-    10. **Reunião de validação com a cliente:** Gabriel agendará uma reunião com a Letícia para validar a prototipação e os casos de uso de forma justificativa (não apenas "gostei/não gostei"), conforme orientação do professor.
-
-    ## Tarefas realizadas
-
-    - Foi apresentada a solução de exportação de PDF (Jinja2 + WeasyPrint), conduziu as decisões de modelagem e fluxo de Git, e organizará as issues no GitHub.
-    - Foi apresentado a prototipação no Figma e concedeu acesso de edição à equipe; ficou responsável por adicionar o campo de tipo de usuário no fluxo de cadastro.
-    - Também teve contribuição com a definição do ORM (SQLAlchemy), explicou o funcionamento de migrations e reforçou a necessidade de testes unitários.
-    - João informou que já está trabalhando no diagrama de banco (Draw.io) e se comprometeu a declarar as entidades `Usuario`, `Turma` e `Etapa` no código.
-    - Lucas participou das decisões e confirmou que iniciará o desenvolvimento no dia seguinte (31/10).
-
-    ## Pendências
-
-    - **Gabriel:** criar as issues de backend e frontend no GitHub (incluindo a lista de issues do professor para escolha da equipe), organizar a estrutura de pastas do repositório, e enviar o arquivo `.zip` com o exemplo de backend (modelagem, schemas, rotas) para João.
-    - **Jorge:** adicionar o campo de seleção de perfil (Administrador/Secretaria) no modal de cadastro de usuário no Figma.
-    - **João:** finalizar o diagrama de banco e iniciar a declaração das entidades `Usuario`, `Turma` e `Etapa` no código (SQLAlchemy).
-    - **Pedro Lucas e Lucas Peixoto:** iniciar o desenvolvimento do backend do UC01 e UC02 (autenticação e gerenciamento de usuários) assim que o repositório for liberado.
-    - **Bryan e Jorge:** iniciar o desenvolvimento do frontend das telas de login e cadastro de usuário, seguindo o Figma.
-    - **Equipe:** corrigir as issues do monitor até **07/11** (mínimo de 2 por membro) e comunicar no grupo.
-    - **Equipe:** escrever testes unitários (Pytest) para todas as funções backend desenvolvidas.
-    - **Gabriel:** agendar reunião com a cliente para validação da prototipação e dos casos de uso.
-
-
-=== "04/11/2026 - Reunião de validação do protótipo (telas) com a cliente"
-    # Ata: Alinhamento para Início do Desenvolvimento Backend
-
-    **Tema:** alinhamento interno sobre prototipação concluída e início do desenvolvimento do backend.  
-    **Data:** 04/11/2026 · **Duração:** ~55 min (parte do tempo foi conversa informal, omitida desta ata).  
-    **Link do vídeo:** [Gravação da reunião](https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261104%5F194626%2DMeeting%20Recording%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Efee94704%2D3f9c%2D4bf6%2Db694%2Deb1c112b5345)
-
-    ## Participantes
-
-    | Nome | Papel |
-    |-|-|
-    | Gabriel Vieira Octacilio Pinheiro (condutor) | Representante de desenvolvimento e time |
-    | Letícia Pretto | Cliente/representante da creche |
-    | Lucas Peixoto Rodrigues | Equipe de desenvolvimento |
-    | João Gabriel Rolim Veiga | Equipe de desenvolvimento |
-    | Jorge Vasquez | Equipe de desenvolvimento |
-
-    ## Pautas
-
-    - **Prototipação concluída:** Gabriel informou que as telas do sistema já foram desenhadas e apresentou a prototipação à cliente.
-    - **Início do backend:** Gabriel perguntou se a equipe (Pedro Lucas e Lucas Peixoto) já pode iniciar o desenvolvimento do backend com base nos tipos de dados definidos.
-    - **Compartilhamento de material técnico:** Gabriel mencionou que enviará um arquivo `.zip` (já compartilhado anteriormente com João no grupo) contendo modelagem do banco, esquemas e rotas até a controller — o processo completo do backend. Também há dois arquivos Markdown explicando como foi feito.
-    - **Prazo:** meta de entregar o produto funcional até o dia 10.
-    - **Canal de comunicação:** Gabriel reforçou que dúvidas sobre desenvolvimento podem ser enviadas no WhatsApp ou no grupo.
-
-    ## Objeto e tipo da validação
-
-    - **Objeto avaliado:** análise da prototipação concluída das telas do sistema, não o sistema implementado.
-    - **Recorte aprovado anteriormente:** o MVP já havia sido aprovado em 06/10/2026 e está registrado em [Validação do MVP](../doc-visao/10_backlog.md).
-    - **Participantes registrados:** Gabriel Vieira Octacilio Pinheiro, Letícia Pretto, Lucas Peixoto Rodrigues, João Gabriel Rolim Veiga e Jorge Vasquez.
-    - **Resultado registrado:** protótipo validado pela cliente.
-    - **Detalhes não recuperáveis desta ata:** a ata não enumera todos os fluxos examinados, comentários individuais ou versões específicas das telas. 
-
-    ## Decisões
-
-    1. **Backend pode ser iniciado** com base nos tipos de dado já definidos na prototipação.
-    2. **Gabriel enviará o `.zip`** com modelagem de banco, esquemas e rotas para Lucas Peixoto e Pedro Lucas, acompanhado de dois Markdowns explicativos.
-    3. **Lucas Peixoto e Pedro Lucas** ficam responsáveis por iniciar o backend.
-    4. **Prazo de entrega:** dia 10/11.
-    5. **Comunicação de dúvidas** deve ser feita no WhatsApp ou no grupo, para que todos possam opinar.
-
-    ## Tarefas realizadas
-
-    - Foi concluida a prototipação das telas, apresentou à cliente e alinhou o início do backend com a equipe; comprometeu-se a enviar o `.zip` com o processo completo do backend.
-    - A cliente validou o prototipo apresentado.
-    - Os demais membros responsáveis pelo backend confirmaram o início do backend.
-
-    ## Pendências
-
-    - **Gabriel:** enviar o `.zip` com modelagem do banco, esquemas e rotas para Lucas Peixoto (e Pedro Lucas).
-    - **Lucas Peixoto e Pedro Lucas:** iniciar o desenvolvimento do backend com base no material compartilhado.
-    - **Equipe:** entregar o produto funcional até o dia 10.
-    - **Equipe:** comunicar dúvidas de desenvolvimento no WhatsApp ou no grupo.
-
-    ## Relação com os protótipos (complemento de 29/11/2026)
-
-    Complemento incluído na revisão da Issue #118. O registro original acima não foi alterado.
-
-    - **Telas apresentadas:** a ata não lista as telas. As figuras publicadas nos casos de uso foram exportadas do Figma em 14/11/2026, depois desta reunião, e não há registro de que sejam a mesma versão apresentada. A validação vale para a prototipação como um todo.
-    - **Ajustes decorrentes:** nenhum ajuste de tela foi registrado nesta reunião. O único ajuste de protótipo registrado em ata é o campo de tipo de conta no cadastro de usuário, pedido na reunião interna de 30/10/2026.
-    - **Diferenças conhecidas:** as diferenças entre o protótipo e as decisões vigentes estão em [Protótipos e validação](../doc-visao/casos-uso/index.md#prototipos-e-validacao).
-    - **Para completar o registro:** transcrever da gravação quais telas e fluxos foram mostrados e os comentários da cliente sobre cada um.
-
-=== "12/10/2026 - Ensaio da apresentação da Unidade 2"
+=== "12/10/2026 — [Interna] Ensaio da apresentação (Unidade 2)"
 
     # Ata: Ensaio/Apresentação da Unidade 2 — Requisitos, DoR/DoD, Backlog e Casos de Uso
 

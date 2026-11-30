@@ -39,7 +39,7 @@ A avaliação do DoR deverá ser registrada individualmente para cada Caso de Us
 - Pendências identificadas e respectivas justificativas;
 - Resultado final da avaliação: Ready ou Not Ready.
 
-Um Caso de Uso ou conjunto de fluxos somente será considerado Ready quando todos os critérios aplicáveis estiverem atendidos. Critérios não aplicáveis deverão possuir justificativa registrada, enquanto pendências que impeçam o início seguro do desenvolvimento deverão ser resolvidas antes da seleção do item para a iteração.
+Um Caso de Uso ou conjunto de fluxos somente será considerado Ready quando todos os critérios aplicáveis estiverem atendidos. Critérios não aplicáveis deverão possuir justificativa registrada, enquanto pendências que impeçam o início seguro do desenvolvimento deverão ser resolvidas antes da seleção do item para a iteração. Quando houver **liberação explícita da cliente** para entrega incremental de fluxos já especificados enquanto um detalhe pontual aguarda validação final (como no `UC05` em `RF15`), essa autorização deve ser registrada no DoR do Caso de Uso e condicionada à homologação.
 
 ---
 
@@ -138,7 +138,7 @@ Devem permanecer separados os seguintes objetos:
 3. **Avaliação do sistema implementado:** demonstração dos fluxos implementados e registro do resultado do incremento.
 4. **Homologação final:** aceitação formal prevista para a Iteração 9 / Transição.
 
-A validação registrada em 04/11/2026 corresponde à análise da prototipação concluída e não foi uma homologação nem uma avaliação final do sistema implementado. A [ata dessa reunião](../reunioes/ata1.md) e a gravação nela vinculada devem ser usadas como referência; os detalhes de fluxos examinados, comentários e decisões que não constarem da ata precisam ser transcritos ou vinculados diretamente ao registro.
+A validação registrada em 04/11/2026 corresponde à análise da prototipação concluída e não foi uma homologação nem uma avaliação final do sistema implementado. A [ata dessa reunião](../reunioes/unidade3.md#__tabbed_1_2) e a gravação nela vinculada devem ser usadas como referência; os detalhes de fluxos examinados, comentários e decisões que não constarem da ata precisam ser transcritos ou vinculados diretamente ao registro.
 
 
 ### Situações utilizadas no acompanhamento das iterações

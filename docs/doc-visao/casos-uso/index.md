@@ -67,8 +67,11 @@ Os diagramas de atividades ficam na seção 6.1 de cada especificação. Cada um
 |---|---|---|---|
 | [UC01](uc01.md#61-diagrama-de-atividades) | 1 | Todos: FP01, FA01, FA02 e FE01 a FE05 | Nenhum |
 | [UC02](uc02.md#61-diagrama-de-atividades) | 2 | Diagrama 1: FP01, FA01 e FE01 a FE04. Diagrama 2: FA02, FA03, FE05 e FE06 | Nenhum (os dois juntos cobrem o caso de uso) |
+| [UC04](uc04.md#61-diagrama-de-atividades) | 1 | FP01, FA01, FA04, FA05 e FE01 a FE04 (recorte MVP) | FA02 e FA03 (Pós-MVP: inativar e reativar matrícula) |
+| [UC05](uc05.md#61-diagrama-de-atividades) | 1 | Todos: FP01, FA01, FA02 e FE01 a FE03 | Nenhum (exclusão não integra o escopo; retenção em RF15 a definir) |
 | [UC06](uc06.md#61-diagrama-de-atividades) | 2 | FP01, FA01, FA02, FE01 a FE04 e FE06 | FA03 e FA04 (Pós-MVP) e FE05, que só ocorre no FA03 |
-| UC04, UC05, UC07 e UC08 | — | Sem diagrama de atividades; os fluxos estão descritos nas seções 4 a 6 | — |
+| [UC07](uc07.md#61-diagrama-de-atividades) | 1 | Todos: FP01, FA01, FA02 e FE01 a FE06 | Nenhum |
+| [UC08](uc08.md#61-diagrama-de-atividades) | 1 | Todos: FP01, FA01 e FE01 a FE04 | Nenhum |
 
 Os diagramas de atividades em PDF de 16/11/2026 (UC01, UC02 e UC06) foram substituídos pelos diagramas das páginas e estão arquivados no [histórico de versões](../../versoes/index.md). O do UC01 ainda tratava a resposta acima de 2 segundos como falha de conexão.
 
@@ -80,8 +83,8 @@ Os protótipos de alta fidelidade foram feitos no [Figma](https://www.figma.com/
 
 | Data | Reunião | Participantes da creche | O que foi apresentado, segundo a ata | Resultado e ajustes decorrentes |
 |---|---|---|---|---|
-| 30/10/2026 | [Alinhamento técnico (Ciclo 5)](../../reunioes/ata1.md), interna | Nenhum | Primeira versão da prototipação no Figma, apresentada por Jorge Vásquez. A ata cita o login por e-mail e senha, os perfis de usuário e o cadastro de usuário. | Decididos dois perfis (Administrador e Secretaria) e pedido o campo de tipo de conta no cadastro de usuário. O campo "Administrador: Sim/Não" aparece no modal de novo usuário ([UC02, Figura 2](uc02.md#9-prototipo)). |
-| 04/11/2026 | [Análise da prototipação](../../reunioes/ata1.md), com a cliente | Letícia Pretto | "Prototipação concluída das telas do sistema", apresentada por Gabriel Octacilio. A ata não enumera as telas nem os fluxos examinados. | "Protótipo validado pela cliente". Nenhum ajuste de tela registrado. Decidido iniciar o backend com os tipos de dados definidos na prototipação. |
+| 30/10/2026 | [Alinhamento técnico (Ciclo 5)](../../reunioes/unidade3.md#__tabbed_1_1), interna | Nenhum | Primeira versão da prototipação no Figma, apresentada por Jorge Vásquez. A ata cita o login por e-mail e senha, os perfis de usuário e o cadastro de usuário. | Decididos dois perfis (Administrador e Secretaria) e pedido o campo de tipo de conta no cadastro de usuário. O campo "Administrador: Sim/Não" aparece no modal de novo usuário ([UC02, Figura 2](uc02.md#9-prototipo)). |
+| 04/11/2026 | [Análise da prototipação](../../reunioes/unidade3.md#__tabbed_1_2), com a cliente | Letícia Pretto | "Prototipação concluída das telas do sistema", apresentada por Gabriel Octacilio. A ata não enumera as telas nem os fluxos examinados. | "Protótipo validado pela cliente". Nenhum ajuste de tela registrado. Decidido iniciar o backend com os tipos de dados definidos na prototipação. |
 
 Como a ata de 04/11 não lista as telas, os registros atuais não permitem dizer quais figuras a cliente viu, nem se a versão exportada em 14/11 é a mesma que foi apresentada. A validação de 04/11 vale, portanto, para a prototipação como um todo, e não para cada figura. Para relacionar cada tela à reunião, é preciso transcrever esse trecho da gravação vinculada à ata, como pede a [seção 9.3 do DoR e DoD](../9_dor_dod.md#validacoes-com-a-representante-do-projeto). Até 29/11/2026 não há registro de avaliação do sistema implementado com a cliente.
 

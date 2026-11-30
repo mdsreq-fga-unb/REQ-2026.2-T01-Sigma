@@ -12,7 +12,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Resultado esperado:** Requisitos de alto nível identificados e contexto do problema de gestão de matrículas compreendido. Os resultados obtidos estão na [Seção 5.2.1](#521-fontes-de-elicitacao-e-onde-foram-incorporadas).
 - **Evidências:**
     - [Gravação da reunião de levantamento de 24/08/2026](https://drive.google.com/file/d/1EugRqtDabhgezjH6jpZ7e9RNyV-RaA_2/view)
-    - [Ata da reunião de levantamento](../reunioes/ata1.md#__tabbed_1_1)
+    - [Ata da reunião de levantamento](../reunioes/unidade1.md)
     - [Resultados e onde foram incorporados (Seção 5.2.1)](#521-fontes-de-elicitacao-e-onde-foram-incorporadas)
     - [Modelo de documentos](https://drive.google.com/drive/folders/1R6TWeKyvV99bJH4uQt0hzWzE3_3MuSq_?usp=sharing)
     - [Resultado da Análise Documental](https://drive.google.com/drive/folders/1qECWguOMe9hr9VL2HkD24GLw3UuwnfSp?usp=sharing)
@@ -46,7 +46,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Como foi aplicado:** Foi criada a estrutura de rastreabilidade dos requisitos funcionais e não funcionais do sistema. Além disso, os primeiros requisitos estabelecidos foram organizados nesta mesma estrutura.
 - **Resultado esperado:** Catálogo inicial de requisitos estruturado.
 - **Evidências:**
-    - [Link para árvore de rastreabilidade](https://miro.com/app/board/uXjVEbrie7A=/?inviteKey=UkgxV1pUVE1OMGlNZysxSnRHbTBtSTRsbWR3UEI3T252ekJ5Tm1xb0YxOTlTVHpyRm5VdTRRMlFKOEVkc0svZFNGbUtUbkV0TlZqMSszVkVLV2w5YVc4QnZUb2VsQVFzc1FYMEErNjMzOUpqVjcyVGNycXNVNmRuWlNtMFZIK1FNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE%3D)
+    - [Árvore de Rastreabilidade no Catálogo Unificado (Seção 8.2)](8_requisitos.md#82-arvore-de-rastreabilidade) ([versão histórica inicial no Miro](https://miro.com/app/board/uXjVEbrie7A=/?inviteKey=UkgxV1pUVE1OMGlNZysxSnRHbTBtSTRsbWR3UEI3T252ekJ5Tm1xb0YxOTlTVHpyRm5VdTRRMlFKOEVkc0svZFNGbUtUbkV0TlZqMSszVkVLV2w5YVc4QnZUb2VsQVFzc1FYMEErNjMzOUpqVjcyVGNycXNVNmRuWlNtMFZIK1FNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE%3D))
 
 ---
 
@@ -57,15 +57,15 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Como foi aplicado:** Os requisitos levantados na Concepção foram esclarecidos e detalhados em reuniões com a representante da creche: na validação do MVP (06/10/2026), em que ela aprovou o recorte e pediu o registro do histórico de dados alterados, e na validação do protótipo (04/11/2026). Não há registro de novas entrevistas além da reunião de levantamento de 24/08/2026.
 - **Resultado esperado:** Requisitos refinados e compreendidos em detalhe para mitigar riscos durante a implementação. Os resultados obtidos estão nas Seções [5.2.1](#521-fontes-de-elicitacao-e-onde-foram-incorporadas) e [5.2.2](#522-validacoes-com-a-cliente).
 - **Evidências:**
-    - [Ata da validação do MVP (06/10/2026)](../reunioes/ata1.md#__tabbed_1_3)
-    - [Ata da validação do protótipo (04/11/2026)](../reunioes/ata1.md#__tabbed_1_7)
+    - [Ata da validação do MVP (06/10/2026)](../reunioes/ata1.md#__tabbed_1_2)
+    - [Ata da validação do protótipo (04/11/2026)](../reunioes/unidade3.md#__tabbed_1_2)
 
 #### Prática: Análise e Consenso
 - **Técnicas aplicadas e a aplicar:** Análise de Impacto e Priorização (Realizadas); Prototipação para Alinhamento (Em atualização).
 - **Como foi aplicado:** Os requisitos foram analisados para identificar conflitos, ambiguidades e dependências, sendo novamente priorizados com base no valor para a instituição e nos riscos de implementação. Além disso, foram criados protótipos preliminares e apresentados aos stakeholders, como ferramenta de apoio visual para facilitar a compreensão, o debate e a obtenção de consenso sobre a estrutura da solução.
 - **Resultado esperado:** Conflitos resolvidos e consenso estabelecido sobre a viabilidade técnica da implementação e fluxos da interface.
 - **Evidências:**
-    - [Ata da reunião de analise de impacto e priorização](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-Sigma/reunioes/ata1/#__tabbed_1_2)
+    - [Ata da reunião de analise de impacto e priorização](../reunioes/ata1.md#__tabbed_1_1)
     - [Análise de impacto](https://drive.google.com/drive/folders/1k8KviR3GCRpRtQArNYIqqjm4O9Rca81Z?usp=sharing)
     - [Protótipo de Alta Fidelidade](https://www.figma.com/design/99K50wj2mkeuIdAPWrpCBr/Sigma---prot%C3%B3tipo--plano-free-?node-id=6-4&t=SsVQTnArufZAsepm-1)
 
@@ -83,7 +83,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Evidências:**
     - [Protótipo de Alta Fidelidade](https://www.figma.com/design/99K50wj2mkeuIdAPWrpCBr/Sigma---prot%C3%B3tipo--plano-free-?node-id=6-4&t=SsVQTnArufZAsepm-1)
     - [Casos de Uso com protótipos e fluxos](casos-uso/index.md)
-    - [Árvore de Rastreabilidade (Seção 8.2)](8_requisitos.md#83-arvore-de-rastreabilidade)
+    - [Árvore de Rastreabilidade (Seção 8.2)](8_requisitos.md#82-arvore-de-rastreabilidade)
 
 
 #### Prática: Verificação e Validação
@@ -93,7 +93,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Evidências:**
     - [Link de validação do MVP](https://unbbr-my.sharepoint.com/:v:/g/personal/242004706_aluno_unb_br/IQBXti2dM-CuR44I9bXe8Ka9AedalX9A8_pG9i43LaH3-cA?e=P1HCHE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
     - [Critérios iniciais de DoR e DoD (v2.0 — 10/10/2026)](../versoes/v2/9_dor_dod.md)
-    - [Atas de Reunião e Revisões](../reunioes/ata1.md)
+    - [Atas de Reunião e Revisões](../reunioes/index.md)
     - [Validações com a cliente (Seção 5.2.2)](#522-validacoes-com-a-cliente)
     - [Revisões internas dos artefatos (Seção 5.2.3)](#523-revisoes-internas-dos-artefatos)
 
@@ -102,7 +102,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Como está sendo aplicado:** A Árvore de Rastreabilidade está sendo mantida em atualização contínua. Conforme os requisitos são refinados, as alterações de escopo, novas dependências e repriorizações são registradas para manter o controle e o histórico do projeto. Paralelamente, a equipe preserva **baselines (snapshots)** por marco de entrega (como `v1.0` e `v2.0`) em repositório separado do escopo vigente, além de manter o **Histórico de Versões** em cada documento com autor, revisor e justificativa das mudanças.
 - **Resultado esperado:** Alterações de escopo e novas dependências documentadas, preservando a memória das decisões e mantendo o escopo vigente limpo e coerente.
 - **Evidências:**
-    - [Árvore de rastreabilidade](https://miro.com/app/board/uXjVEbrie7A=/)
+    - [Árvore de Rastreabilidade vigente (Catálogo Unificado — Seção 8.2)](8_requisitos.md#82-arvore-de-rastreabilidade) ([versão histórica no Miro](https://miro.com/app/board/uXjVEbrie7A=/))
     - [Repositório de Versões Arquivadas (Baselines v1.0, v2.0 e v2.1)](../versoes/index.md)
 
 ---
@@ -116,7 +116,7 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 - **Evidências:**
     - [Acompanhamento das Iterações](4_estrategias.md#45-acompanhamento-das-iteracoes)
     - [Validações com a cliente (Seção 5.2.2)](#522-validacoes-com-a-cliente)
-    - [Ata da validação do protótipo em 04/11](../reunioes/ata1.md#__tabbed_1_7) e [cronograma](6_cronograma.md#iteracoes)
+    - [Ata da validação do protótipo em 04/11](../reunioes/unidade3.md#__tabbed_1_2) e [cronograma](6_cronograma.md#iteracoes)
 
 #### Prática: Análise e Consenso
 - **Técnicas em aplicação:** Avaliação de Mudanças (Análise de Impacto).
@@ -143,9 +143,9 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
     - [Casos de Uso com protótipos e fluxos](casos-uso/index.md)
 
 #### Prática: Verificação e Validação
-- **Técnicas em aplicação:** Checklist de DoR e DoD (Verificação), Testes Baseados em Requisitos (Verificação) e Validação do Protótipo e dos Checklists Funcionais com a Cliente (Validação).
-- **Técnicas previstas:** Walkthroughs com a Cliente (pelo sistema) e Demonstrações Incrementais, previstos para a Iteração 9 e ainda sem registro.
-- **Como está sendo aplicado:** Antes de selecionar um Caso de Uso para a iteração, a equipe aplica o checklist de **Definition of Ready (DoR)** para verificar se a especificação, regras de negócio, critérios de aceitação e protótipos estão prontos. Durante a construção, o software implementado é verificado por testes baseados em requisitos e avaliado pelos critérios do **Definition of Done (DoD)** (revisão de código, integração, testes e conformidade com RNFs). Em paralelo, na Construção, a cliente validou o **protótipo** das telas em 04/11/2026 e os checklists funcionais de UC01, UC02 e UC06 foram validados com a representante ([Seção 5.2.2](#522-validacoes-com-a-cliente)). Os **walkthroughs com a cliente pelo sistema implementado** e as demonstrações incrementais ainda não têm registro: a ata de 04/11 trata do protótipo, e não do sistema, e a execução está prevista para a Iteração 9 (UAT).
+- **Técnicas em aplicação:** Checklist de DoR e DoD (Verificação), Testes Baseados em Requisitos (Verificação), Validação do Protótipo (04/11) e Walkthrough pelo sistema com Checklists Funcionais de UC01, UC02 e UC06 (16/11).
+- **Técnicas em conclusão na Transição:** Walkthrough completo pelo sistema e UAT dos demais fluxos do MVP (UC04, UC05, UC07 e UC08), previstos para a apresentação/homologação de 30/11/2026 (Iteração 9).
+- **Como foi aplicado:** Antes de selecionar um Caso de Uso para a iteração, aplicamos o checklist de **Definition of Ready (DoR)** para verificar especificação, regras de negócio, critérios de aceitação e protótipos. Durante a Construção, verificamos o backend por testes automatizados (Pytest) e avaliamos os critérios do **Definition of Done (DoD)**. Em 04/11/2026, a cliente validou o **protótipo** das telas e, após a entrega de UC01, UC02 e UC06, realizamos em **16/11/2026** o **walkthrough pelo sistema** com validação dos checklists funcionais desses três casos de uso ([Seção 5.2.2](#522-validacoes-com-a-cliente)). A Iteração 8 (Construção, 20/11 a 26/11) foi encerrada com entregas parciais, e as integrações restantes foram concluídas na Iteração 9 (30/11/2026), cuja apresentação/validação final com a cliente ocorre hoje, 30/11/2026.
 - **Resultado esperado:** Funcionalidades verificadas segundo os critérios de DoR/DoD e validadas em uso real com a cliente, com feedback recolhido para ajustes contínuos.
 - **Evidências:**
     - [Critérios de DoR e DoD (v2.1 — PR #39)](9_dor_dod.md)
@@ -169,43 +169,43 @@ Nesta seção, detalhamos a aplicação das práticas de Engenharia de Requisito
 ### 5.1.4 Transição
 
 #### Prática: Verificação e Validação
-- **Técnicas a serem aplicadas:** Testes de Aceitação do Usuário (UAT), Aplicação final de DoD (Homologação), Walkthroughs com a Cliente (pelo sistema) e Validação com Stakeholders.
-- **Como será aplicado:** Serão realizados testes de aceitação e **walkthroughs com a cliente pelo sistema** (com as principais usuárias, as secretárias) para verificar se as funcionalidades implementadas atendem aos requisitos e às necessidades reais da rotina administrativa da creche. A homologação seguirá os critérios de registro do **DoD**, avaliando a solução junto à direção, coordenação e secretárias antes da sua utilização definitiva para identificar e corrigir ajustes finais.
-- **Resultado esperado:** Sistema validado de forma definitiva pelas usuárias finais no ambiente real da instituição.
+- **Técnicas aplicadas e em andamento:** Testes de Aceitação do Usuário (UAT), Aplicação final de DoD (Homologação), Walkthrough com a Cliente pelo sistema completo e Validação com Stakeholders.
+- **Como está sendo aplicado:** Com a Iteração 8 (Construção, 20/11 a 26/11) encerrada e os ajustes de integração finalizados na `developer` em 30/11/2026 (`PR #145`, `PR #158`, `PR #159`), a **Iteração 9 (Transição, 27/11 a 01/12)** encontra-se em andamento, com a apresentação e validação do sistema completo agendadas para **30/11/2026** junto à representante da creche (cobrindo UC04, UC05, UC07 e UC08, além dos já validados UC01, UC02 e UC06). A homologação seguirá os critérios do **DoD** antes da liberação do piloto.
+- **Resultado esperado:** Sistema validado de forma definitiva pelas usuárias finais para o piloto de 5 fichas e operação futura.
 - **Evidências:**
-    - *Sem registro até o momento (prevista para a Iteração 9 — Transição, 27/11 a 01/12, conforme o [cronograma](6_cronograma.md#iteracoes); nela serão registrados o Relatório de UAT e o Termo de Homologação e Aceite Final).*
+    - *Apresentação e validação do sistema completo agendadas para 30/11/2026 (Iteração 9 — Transição, 27/11 a 01/12, conforme o [cronograma](6_cronograma.md#iteracoes)); registro de UAT e Termo de Homologação serão anexados após a execução.*
 
 #### Prática: Organização e Atualização
-- **Técnicas a serem aplicadas:** Gestão de Conhecimento e Registro de Melhorias Futuras.
-- **Como será aplicado:** As necessidades, novas ideias ou funcionalidades que não forem essenciais para o MVP (versão atual) serão formalmente registradas e organizadas no backlog para possíveis iterações e evoluções futuras.
+- **Técnicas em aplicação:** Gestão de Conhecimento e Registro de Melhorias Futuras.
+- **Como está sendo aplicado:** As necessidades e funcionalidades fora do recorte do MVP (`UC03` e fluxos de inativação/reativação `RF11`, `RF12`, `RF19`, `RF20`) permanecem registradas e organizadas no backlog Pós-MVP para evoluções futuras.
 - **Resultado esperado:** Novas demandas e melhorias não críticas registradas e organizadas para futuras versões do sistema.
 - **Evidências:**
-    - *Sem registro até o momento (prevista para a Iteração 9 — Transição, 27/11 a 01/12, junto à finalização da documentação; itens fora do MVP já mapeados no [Catálogo Unificado](8_requisitos.md)).*
+    - Itens fora do MVP mapeados no [Catálogo Unificado](8_requisitos.md) e na seção [10.2.1 do Backlog](10_backlog.md#1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues); finalização da documentação em curso na Iteração 9 (27/11 a 01/12).
 
 
 ## 5.2 Resultados e Evidências das Técnicas de ER
 
-Esta seção registra o que cada técnica produziu e onde o resultado foi incorporado à documentação. As atas e as gravações citadas na Seção 5.1 comprovam que as reuniões ocorreram; as tabelas abaixo indicam o que foi obtido, o que foi decidido e quais artefatos foram afetados.
+Esta seção registra o que cada técnica produziu, como os retornos da creche alteraram o planejamento ou o escopo e onde cada resultado foi incorporado à documentação e à implementação.
 
 ### 5.2.1 Fontes de elicitação e onde foram incorporadas
 
 | Fonte | Data e participantes | O que foi obtido | Onde foi incorporado | Dúvidas e decisões resultantes |
 |---|---|---|---|---|
-| Reunião de levantamento ([ata](../reunioes/ata1.md#__tabbed_1_1)) | 24/08/2026, Teams. Diretora Cirlene e secretária Letícia Pretto (conforme [1.4](1_cenarioAtual.md#14-identificacao-da-oportunidade-ou-problema)); Gabriel e equipe (ata) | 202 alunos; de 200 a 300 fichas novas por ano; 2 secretárias entre cerca de 25 funcionárias; de 4 a 10 minutos para localizar uma ficha; de 4 a 6 fichas perdidas ou deterioradas por ano (estimativas relatadas, sem medição sistemática); fichas em dois armários (cerca de 8,8 m³), incluindo o "arquivo morto" | [1.2 a 1.5](1_cenarioAtual.md) e metas em [2.7.1](2_solucao.md#271-beneficios-para-o-cliente) | Escopo limitado às fichas de 2026, confirmado em 06/10 |
-| Análise documental das fichas físicas (pasta [Modelo de documentos](https://drive.google.com/drive/folders/1R6TWeKyvV99bJH4uQt0hzWzE3_3MuSq_?usp=sharing) e [Resultado da Análise Documental](https://drive.google.com/drive/folders/1qECWguOMe9hr9VL2HkD24GLw3UuwnfSp?usp=sharing)) | **[a confirmar: data e responsável]** | Fichas e termos exigidos pela creche, que definiram os cinco documentos obrigatórios da matrícula: Requerimento de Matrícula, Ficha Socioeconômica, Termo de Autorização de Uso de Imagem, Termo de Autorização de Saída e Termo de Compromisso Escolar **[a confirmar a origem da lista]** | RF08, RF09 e RN03 no [Catálogo](8_requisitos.md); [UC04](casos-uso/uc04.md) (FP01) | Desafio de entender formatos e campos das fichas ([1.5](1_cenarioAtual.md)) |
-| Reunião de validação do MVP ([ata](../reunioes/ata1.md#__tabbed_1_3)) | 06/10/2026. Letícia Pretto, Gabriel, João, Bryan e Jorge | Pedido de histórico de dados alterados (dados antigos mantidos como inativos, consultáveis por busca específica); digitalização só das fichas de 2026; chat e quadro de avisos fora do MVP; hospedagem em nuvem (cerca de US$ 5/mês, até 20 GB) com login obrigatório e bloqueio por inatividade | RF17 e UC04 (histórico); [2.4](2_solucao.md#24-tecnologias-a-serem-utilizadas) e [2.6](2_solucao.md#26-viabilidade-da-proposta); UC03 e CP6 fora do MVP ([10. Backlog](10_backlog.md)); RN17 ([UC01](casos-uso/uc01.md)) | Tempo de bloqueio "a definir" na ata, depois definido em 30 minutos (RN17); provedor de nuvem a definir |
-| Formulário de priorização ([atividade 4](../atividades/atividade_4.md)) | Diretora e coordenadora | Valor de negócio dos requisitos | [10. Backlog](10_backlog.md) | Dificuldade de explicar o MoSCoW em formulário assíncrono, com quase tudo apontado como essencial ([11. Lições Aprendidas](11_licoes.md)) |
+| Reunião de levantamento ([ata](../reunioes/unidade1.md)) | 24/08/2026, Teams. Diretora Cirlene e secretária Letícia Pretto (conforme [1.4](1_cenarioAtual.md#14-identificacao-da-oportunidade-ou-problema)); Gabriel e equipe (ata) | 202 alunos; de 200 a 300 fichas novas por ano; 2 secretárias entre cerca de 25 funcionárias; de 4 a 10 minutos para localizar uma ficha; de 4 a 6 fichas perdidas ou deterioradas por ano (estimativas relatadas, sem medição sistemática); fichas em dois armários (cerca de 8,8 m³), incluindo o "arquivo morto" | [1.2 a 1.5](1_cenarioAtual.md) e metas em [2.7.1](2_solucao.md#271-beneficios-para-o-cliente) | Escopo limitado às fichas de 2026, confirmado em 06/10 |
+| Análise documental das fichas físicas (pasta [Modelo de documentos](https://drive.google.com/drive/folders/1R6TWeKyvV99bJH4uQt0hzWzE3_3MuSq_?usp=sharing) e [Resultado da Análise Documental](https://drive.google.com/drive/folders/1qECWguOMe9hr9VL2HkD24GLw3UuwnfSp?usp=sharing)) | 24/08 a 07/09/2026 (Concepção). Equipe SIGMA, a partir das fichas enviadas pela responsável da creche | Levantamento dos campos e termos exigidos pela instituição, que definiu os cinco documentos obrigatórios da matrícula: Requerimento de Matrícula, Ficha Socioeconômica, Termo de Autorização de Uso de Imagem, Termo de Autorização de Saída e Termo de Compromisso Escolar | `RF08`, `RF09` e `RN03` no [Catálogo](8_requisitos.md); [UC04](casos-uso/uc04.md) (`FP01`); implementados no backend e frontend de `UC04` (PRs `#94`–`#99`, `#128`, `#130`, `#140`, `#159`) | Desafio de padronizar formatos e campos das fichas ([1.5](1_cenarioAtual.md)), resolvido com templates padronizados no `PR #159` |
+| Reunião de validação do MVP ([ata](../reunioes/ata1.md#__tabbed_1_2)) | 06/10/2026. Letícia Pretto, Gabriel, João, Bryan e Jorge | Pedido de histórico de dados alterados (dados antigos mantidos como inativos, consultáveis por busca específica); digitalização só das fichas de 2026; chat e quadro de avisos fora do MVP; hospedagem em nuvem (cerca de US$ 5/mês, até 20 GB) com login obrigatório e bloqueio por inatividade | **Mudança no plano e escopo:** inclusão de `RF17` e `UC04` (histórico, implementado nos PRs `#133`, `#135`, `#145`); `UC03` e `CP6` movidos para Pós-MVP ([10. Backlog](10_backlog.md)); `RN17` ([UC01](casos-uso/uc01.md)); [2.4](2_solucao.md#24-tecnologias-a-serem-utilizadas) e [2.6](2_solucao.md#26-viabilidade-da-proposta) | Tempo de bloqueio "a definir" na ata, depois definido em 30 minutos (`RN17`); provedor de nuvem a definir |
+| Formulário de priorização ([atividade 4](../atividades/atividade_4.md)) | Diretora e coordenadora | Valor de negócio dos requisitos | [10. Backlog](10_backlog.md) | Dificuldade de explicar o MoSCoW em formulário assíncrono, com quase tudo apontado como essencial ([11. Lições Aprendidas](11_licoes.md)), levando à validação síncrona em 06/10 |
 
 ### 5.2.2 Validações com a cliente
 
 | Data | Tipo | Participantes | Objeto e versão | Observações | Encaminhamento |
 |---|---|---|---|---|---|
-| 06/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_3)) | Validação do MVP (apresentação oral) | Letícia Pretto (secretária e representante da creche), Gabriel, João, Bryan e Jorge | Recorte do MVP (características de produto, requisitos e hospedagem). Não houve demonstração do sistema | Nada urgente faltando; pediu o histórico de dados alterados | MVP aprovado; histórico entra como requisito; chat e quadro de avisos fora; nuvem; migrar só as fichas de 2026; prototipação |
-| 04/11/2026 ([ata](../reunioes/ata1.md#__tabbed_1_7)) | Validação do protótipo | Letícia Pretto, Gabriel, Lucas Peixoto, João e Jorge | Protótipo das telas no Figma, e não o sistema implementado. A ata não registra os fluxos examinados nem a versão das telas | Protótipo validado pela cliente; a ata não detalha comentários | Início do backend autorizado |
-| **[a registrar]** | Checklists funcionais de UC01, UC02 e UC06 | **[a registrar]** | PDFs nos [registros de DoD](registros-dod/index.md) | **[a registrar]** | **[a registrar]** |
-| 27/11 a 01/12/2026 (**prevista**) | UAT e walkthrough pelo sistema | Secretárias | Sistema em pré-produção ([6. Cronograma](6_cronograma.md#iteracoes), Iteração 9) | Sem registro até o momento | Homologação e aceite final |
+| 06/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_2)) | Validação do MVP (apresentação oral) | Letícia Pretto (secretária e representante da creche), Gabriel, João, Bryan e Jorge | Recorte do MVP (características de produto, requisitos e hospedagem). Não houve demonstração do sistema | Nada urgente faltando; pediu o histórico de dados alterados | MVP aprovado; histórico (`RF17`) entra como requisito; chat e quadro de avisos fora; nuvem; migrar só as fichas de 2026; prototipação |
+| 04/11/2026 ([ata](../reunioes/unidade3.md#__tabbed_1_2)) | Validação do protótipo | Letícia Pretto, Gabriel, Lucas Peixoto, João e Jorge | Protótipo das telas no Figma, e não o sistema implementado. A ata não detalha os fluxos examinados | Protótipo validado pela cliente | Início do backend autorizado |
+| 16/11/2026 ([registros de DoD](registros-dod/index.md)) | Walkthrough pelo sistema e checklists funcionais | Equipe SIGMA e representante da creche | Sistema implementado na Iteração 6 para `UC01`, `UC02` e `UC06` (PDFs publicados nos registros de DoD em 16/11) | Fluxos principais de autenticação, usuários e estrutura escolar validados no sistema | Seguiu-se a construção de `UC04`, `UC05`, `UC07` e `UC08`; pendência de complementar evidências técnicas de testes/RNFs nos registros |
+| 30/11/2026 (**agendada para hoje**) | Apresentação do sistema completo e UAT | Equipe SIGMA e representante da creche | Sistema completo na `developer` após os merges de 30/11 (`PR #145`, `#158`, `#159`), cobrindo `UC04`, `UC05`, `UC07` e `UC08` | Aguardando realização da apresentação na data de hoje (30/11/2026) | Registrar resultado, homologação e aceite final ([6. Cronograma](6_cronograma.md#iteracoes), Iteração 9) |
 
-A reunião de 30/10/2026, apesar do título na ata, foi interna (ver Seção 5.2.3). Demonstrações do sistema implementado à cliente não têm registro até o momento. Se ocorreram, devem ser acrescentadas a esta tabela com data, participantes e encaminhamentos.
+A reunião de 30/10/2026, apesar do título anterior na ata, foi interna (ver Seção 5.2.3).
 
 ### 5.2.3 Revisões internas dos artefatos
 
@@ -213,17 +213,15 @@ Estas revisões ocorreram em reuniões da equipe, a partir da documentação. As
 
 | Data | Artefato revisado | Participantes | Dúvidas e correções resultantes | Onde foi incorporado |
 |---|---|---|---|---|
-| 23/09/2026 ([ata](../reunioes/ata1.md#__tabbed_1_2)) | Matriz valor × esforço e lista de 34 requisitos | Gabriel, Pedro, João, Lucas Peixoto, Bryan, Jorge e o monitor Lucas Meireles | RF5 corrigido (cadastro de contas administrativas); RF24 mantido só como "cadastrar etapa"; texto de justificativa revisado; registrado que a cliente estava ausente e a validação seria feita depois | [8. Requisitos](8_requisitos.md) e [atividade 4](../atividades/atividade_4.md) |
-| 11/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_4)) | Relação características de produto × requisitos do MVP e árvore de rastreabilidade | Gabriel, João e Lucas Peixoto | RF7 ausente na árvore; lista de RFs do MVP fora de ordem e sem nome; RF11, RF12, CP6 e CP7 (RF19 e RF20) fora do MVP | [10. Backlog](10_backlog.md) e árvore no Miro |
-| 12/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_5)) | Casos de uso × RFs do MVP e backlog | Gabriel, João, Lucas Peixoto, Pedro, Bryan e Jorge | RF16 não aparecia em nenhuma lista (hoje no UC05); RF21 e RF22 compartilhados entre UC07 e UC08; média do primeiro caso de uso corrigida de 2,60 para 2; fora do MVP: RF11, RF12, RF19 e RF20 | [10. Backlog](10_backlog.md), [UC05](casos-uso/uc05.md), [UC07](casos-uso/uc07.md) e [UC08](casos-uso/uc08.md) |
-| 30/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_6)) | Primeira versão do protótipo no Figma e DoD | Gabriel, Pedro, Lucas Peixoto, João, Jorge e Bryan | Campo de tipo de usuário no cadastro; dois perfis (Administrador e Secretaria, com `is_admin`); critérios do DoD que não se aplicam a casos de uso | [UC02](casos-uso/uc02.md) e [9. DoR e DoD](9_dor_dod.md) |
+| 23/09/2026 ([ata](../reunioes/ata1.md#__tabbed_1_1)) | Matriz valor × esforço e lista de 34 requisitos | Gabriel, Pedro, João, Lucas Peixoto, Bryan, Jorge e o monitor Lucas Meireles | RF5 corrigido (cadastro de contas administrativas); RF24 mantido só como "cadastrar etapa"; texto de justificativa revisado; registrado que a cliente estava ausente e a validação seria feita depois | [8. Requisitos](8_requisitos.md) e [atividade 4](../atividades/atividade_4.md) |
+| 11/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_3)) | Relação características de produto × requisitos do MVP e árvore de rastreabilidade | Gabriel, João e Lucas Peixoto | RF7 ausente na árvore; lista de RFs do MVP fora de ordem e sem nome; RF11, RF12, CP6 e CP7 (RF19 e RF20) fora do MVP | [10. Backlog](10_backlog.md) e árvore histórica no Miro |
+| 12/10/2026 ([ata](../reunioes/ata1.md#__tabbed_1_4)) | Casos de uso × RFs do MVP e backlog | Gabriel, João, Lucas Peixoto, Pedro, Bryan e Jorge | RF16 não aparecia em nenhuma lista (hoje no UC05); RF21 e RF22 compartilhados entre UC07 e UC08; média do primeiro caso de uso corrigida de 2,60 para 2; fora do MVP: RF11, RF12, RF19 e RF20 | [10. Backlog](10_backlog.md), [UC05](casos-uso/uc05.md), [UC07](casos-uso/uc07.md) e [UC08](casos-uso/uc08.md) |
+| 30/10/2026 ([ata](../reunioes/unidade3.md#__tabbed_1_1)) | Primeira versão do protótipo no Figma e DoD | Gabriel, Pedro, Lucas Peixoto, João, Jorge e Bryan | Campo de tipo de usuário no cadastro; dois perfis (Administrador e Secretaria, com `is_admin`); critérios do DoD que não se aplicam a casos de uso | [UC02](casos-uso/uc02.md) e [9. DoR e DoD](9_dor_dod.md) |
 
-### Registros a completar pela equipe
+### Registros a completar após a apresentação de hoje (30/11/2026)
 
-- Data e responsável pela análise documental das fichas físicas e confirmação de que a lista dos cinco documentos veio dela.
-- Observações e versão do protótipo na validação de 04/11/2026.
-- Data e participantes da validação dos checklists funcionais de UC01, UC02 e UC06.
-- Demonstrações do sistema implementado à cliente, se houver, e os walkthroughs da Iteração 9.
+- Observações e versão do protótipo na validação de 04/11/2026 (transcrição da gravação).
+- Ata/evidência da apresentação e validação do sistema completo realizada hoje (30/11/2026) com a cliente.
 
 ---
 
@@ -238,4 +236,5 @@ Estas revisões ocorreram em reuniões da equipe, a partir da documentação. As
 | 2.3 | 16/11/2026 | Inclusão das técnicas de Organização e Atualização aplicadas na Elaboração e Construção (Catálogo Unificado, Baselines/Versionamento, Histórico de Versões e rastreamento por Iterações/PRs). | Pedro Luca | Equipe SIGMA |
 | 2.4 | 16/11/2026 | Inclusão de DoR/DoD (a partir da Elaboração/Unidade 2) e de walkthroughs com a equipe pela documentação (Elaboração) e com a cliente pelo sistema (Construção e Transição) nas práticas de Verificação e Validação. | Pedro Luca | Equipe SIGMA |
 | [2.5](../versoes/v2_5/5_requisitos.md) | 16/11/2026 | Inclusão das técnicas de Representação nas fases de Concepção, Elaboração e Construção (representações gráficas de contexto, diagramas de fluxo e protótipo de alta fidelidade). | Pedro Luca | Equipe SIGMA |
-| **2.6 (Atual)** | 29/11/2026 | Correção da revisão da Engenharia de Requisitos (Issue #114): nova Seção 5.2 com os resultados das técnicas (fontes de elicitação, validações com a cliente e revisões internas); distinção entre validação do protótipo e demonstração do sistema; walkthroughs pelo sistema marcados como previstos; datas da Transição alinhadas ao cronograma (Iteração 9, 27/11 a 01/12).  Alinhamento da referência vigente da Árvore de Rastreabilidade (Catálogo Unificado, Seção 8.2) e explicitação da propagação de mudanças entre requisitos, regras, casos de uso, DoR e planejamento (Issue #120). | Equipe SIGMA | A definir |
+| 2.6 | 29/11/2026 | Correção da revisão da Engenharia de Requisitos (Issues #114 e #120): nova Seção 5.2, alinhamento da Árvore de Rastreabilidade para Seção 8.2 e datas da Transição. | Equipe SIGMA | A definir |
+| **2.7 (Atual)** | 30/11/2026 | Substituição dos links do Miro na 5.1.1 e 5.1.2 pela Árvore de Rastreabilidade do site (Issue #120); registro da análise documental (24/08–07/09), do walkthrough de UC01/UC02/UC06 em 16/11 e da apresentação do sistema completo agendada para 30/11 na Iteração 9; reforço do impacto das técnicas no escopo e código (Issue #114). | Equipe SIGMA | A definir |
