@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -944,6 +944,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -951,7 +1007,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1210,27 +1294,27 @@
 <td><strong>UC01 — Gerenciar Autenticação</strong></td>
 <td>Login, logout, credenciais inválidas, acesso não autenticado, falha de conexão, bloqueio temporário e conta inativa.</td>
 <td>Checklist de funcionalidades do UC01, versão do PDF correspondente a UC01 v2.0.</td>
-<td>Não registrado no conteúdo do PDF.</td>
-<td>Apenas os cenários descritos no checklist são recuperáveis; aprovação/rejeição individual não consta do PDF.</td>
-<td>Relacionar ata e gravação, se houver validação desse objeto.</td>
+<td>Equipe SIGMA e representante da creche (validado em <strong>16/11/2026</strong>).</td>
+<td>Cenários funcionais validados em walkthrough pelo sistema em 16/11/2026.</td>
+<td>Complementar registro técnico com resultados da apresentação final de 30/11.</td>
 <td><a href="pdfs/UC01_Gerenciar_Autenticar.pdf">Abrir PDF</a></td>
 </tr>
 <tr>
 <td><strong>UC02 — Gerenciar Usuários Administrativos</strong></td>
 <td>Cadastro, cancelamento, inativação e reativação, e-mail, campos obrigatórios, senha e conectividade.</td>
 <td>Checklist de funcionalidades do UC02, versão do PDF correspondente a UC02 v2.0.</td>
-<td>Não registrado no conteúdo do PDF.</td>
-<td>Os fluxos estão descritos; aprovação/rejeição individual não consta do PDF.</td>
-<td>Os fluxos inativação/reativação devem permanecer vinculados à especificação do UC02 até serem formalmente revisados.</td>
+<td>Equipe SIGMA e representante da creche (validado em <strong>16/11/2026</strong>).</td>
+<td>Cenários funcionais validados em walkthrough pelo sistema em 16/11/2026.</td>
+<td>Fluxos de inativação/reativação seguem vinculados à especificação; redefinição de senha integrada no PR <code>#145</code>.</td>
 <td><a href="pdfs/UC02_Gerenciar_Usuarios_Administrativos.pdf">Abrir PDF</a></td>
 </tr>
 <tr>
 <td><strong>UC06 — Gerenciar Estrutura Escolar</strong></td>
 <td>Cadastro de etapas e turmas, cancelamento, operações pós-MVP e requisitos não funcionais.</td>
 <td>Checklist atualizado do UC06, versão do PDF atualizada.</td>
-<td>Não registrado no conteúdo do PDF.</td>
-<td>Os cenários e a separação Pós-MVP estão descritos; aprovação/rejeição individual não consta do PDF.</td>
-<td>Vincular os cenários aprovados à ata, à versão do caso de uso e aos testes/PRs correspondentes.</td>
+<td>Equipe SIGMA e representante da creche (validado em <strong>16/11/2026</strong>).</td>
+<td>Cenários e separação Pós-MVP (<code>FA03</code>/<code>FA04</code>) validados em 16/11/2026.</td>
+<td>Medição de <code>RNF07</code> registrada em 30/11 (<code>p95 &lt;= 1,26 s</code>); aguarda fechamento geral da entrega.</td>
 <td><a href="pdfs/UC06_Gerenciar_Estrutura_Escolar_atualizado.pdf">Abrir PDF</a></td>
 </tr>
 </tbody>
@@ -1272,33 +1356,69 @@ Caso a visualização incorporada não esteja disponível no navegador, <a href=
 <thead>
 <tr>
 <th>Caso de Uso</th>
-<th>Fluxos no checklist validado</th>
-<th>Implementação (PRs)</th>
-<th>Demais evidências do DoD</th>
+<th>Fluxos no recorte do MVP</th>
+<th>Implementação (PRs na <code>developer</code>)</th>
+<th>Evidências técnicas e de RNFs (30/11/2026)</th>
+<th>Lacunas de DoD em aberto</th>
 <th>Situação conforme o DoD</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>UC01</strong></td>
-<td>FP01, FA01, FE01 a FE05, sessão de 30 min (RN17) e restrição a usuários autenticados (RNF01)</td>
-<td>Backend: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a>. Telas: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td>Sem registro de testes, integração, revisão e RNFs. O <a href="uc01-gerenciar_autenticar/">registro de DoD do UC01</a> existe, mas todos os campos estão "A preencher"</td>
-<td>Implementado, com validação funcional. Conclusão técnica pendente de evidências</td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE05</code> (<code>RN16</code>, <code>RN17</code>, <code>RNF01</code>, <code>RNF05</code>)</td>
+<td>Backend: <code>#55</code>, <code>#65</code>; Telas: <code>#43</code>, <code>#60</code></td>
+<td>Checklist validado em <code>16/11</code>; testes <code>tests/test_auth.py</code> e <code>tests/test_security.py</code>; <code>RNF02</code> (<code>401</code>) verificado em <code>30/11</code>; <code>RNF05</code> medido em <code>30/11</code> (<code>3,09</code>–<code>6,52 s</code>, <code>FA02</code>)</td>
+<td>Sem testes automatizados de frontend; revisão por pares não registrada nos PRs</td>
+<td>Implementado e validado em <code>16/11</code>; conclusão técnica parcial (sem testes front)</td>
 </tr>
 <tr>
 <td><strong>UC02</strong></td>
-<td>FP01, FA01 a FA03, FE01 a FE06 e restrição ao Administrador</td>
-<td>Backend: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>. Telas: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td>Sem registro de testes, integração, revisão e RNFs</td>
-<td>Implementado, com validação funcional. Conclusão técnica pendente de evidências</td>
+<td><code>FP01</code>, <code>FA01</code>–<code>FA03</code>, <code>FE01</code>–<code>FE06</code> (<code>RNF02</code>, <code>RN18</code>, <code>RN20</code>)</td>
+<td>Backend: <code>#61</code>, <code>#153</code>; Telas: <code>#60</code>, <code>#145</code></td>
+<td>Checklist validado em <code>16/11</code>; testes <code>tests/test_usuario.py</code> e <code>tests/test_redefinir_senha.py</code></td>
+<td>Sem testes automatizados de frontend; validação da tela de redefinição de senha prevista para <code>30/11</code></td>
+<td>Implementado e integrado; pendente validação final da troca de senha (<code>30/11</code>)</td>
+</tr>
+<tr>
+<td><strong>UC04</strong></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>, <code>FE01</code>–<code>FE04</code> (<code>FA02</code>/<code>FA03</code> Pós-MVP)</td>
+<td>Backend: <code>#93</code>–<code>#99</code>, <code>#111</code>, <code>#128</code>, <code>#130</code>, <code>#133</code>, <code>#159</code>; Telas: <code>#71</code>, <code>#78</code>, <code>#106</code>, <code>#127</code>, <code>#135</code>, <code>#140</code>, <code>#145</code></td>
+<td>Testes <code>tests/test_aluno_card.py</code>, <code>test_requerimento.py</code>, <code>test_socioeconomica.py</code>, <code>test_termo_*.py</code>, <code>test_historico_*.py</code>, <code>test_service_pdf.py</code></td>
+<td>Sem testes automatizados de frontend; medição de <code>RNF08</code> (<code>&lt; 5 s</code>) e aceite da cliente previstos para <code>30/11</code>; ajuste de nome do PDF (<code>#136</code>)</td>
+<td>Implementado e integrado; pendente <code>#136</code>, medição <code>RNF08</code> e validação (<code>30/11</code>)</td>
+</tr>
+<tr>
+<td><strong>UC05</strong></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE03</code> (<code>RF14</code>–<code>RF16</code>, <code>RN05</code>)</td>
+<td>Backend: <code>#149</code>, <code>#153</code>; Telas: <code>#142</code>, <code>#145</code></td>
+<td>Testes <code>tests/test_documentos.py</code>, <code>tests/test_documentos_pdf_reais.py</code>, <code>tests/test_documentos_tipo.py</code></td>
+<td>Sem testes automatizados de frontend; decisão final de retenção em <code>RF15</code> e aceite da cliente previstos para <code>30/11</code></td>
+<td>Implementado e integrado com liberação incremental; pendente validação (<code>30/11</code>)</td>
 </tr>
 <tr>
 <td><strong>UC06</strong></td>
-<td>FP01, FA01, FA02 e FE01 a FE06; RNF02 e RNF07. O FA03 e o FA04 são pós-MVP e não são considerados concluídos</td>
-<td>Backend: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/57">PR #57</a>. Telas: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td>Sem registro de testes, integração, revisão e RNFs; o carregamento em menos de 2 s (RNF07) não tem medição registrada</td>
-<td>Implementado, com validação funcional. Conclusão técnica pendente de evidências</td>
+<td><code>FP01</code>, <code>FP02</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE06</code> (<code>FA03</code>/<code>FA04</code> Pós-MVP)</td>
+<td>Backend: <code>#57</code>, <code>#65</code>; Telas: <code>#53</code>, <code>#60</code></td>
+<td>Checklist validado em <code>16/11</code>; revisão aprovada no <code>#57</code> e <code>#65</code>; <code>tests/test_turmas_etapas.py</code>; <code>RNF07</code> medido em <code>30/11</code> (<code>p95 = 1,26 s</code> turmas / <code>1,06 s</code> etapas)</td>
+<td>Sem testes automatizados de frontend</td>
+<td>Implementado e validado em <code>16/11</code>; <code>RNF07</code> verificado</td>
+</tr>
+<tr>
+<td><strong>UC07</strong></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE06</code> (<code>RF13</code>, <code>RN02</code>)</td>
+<td>Backend: <code>#148</code>; Telas: <code>#71</code>, <code>#145</code></td>
+<td>Testes <code>tests/test_alocacao_turma.py</code>; <code>RNF06</code> (<code>p95 = 1,75 s</code>) e <code>RNF07</code> (<code>p95 &lt;= 1,26 s</code>) medidos em <code>30/11</code></td>
+<td>Sem testes automatizados de frontend; validação com a cliente prevista para <code>30/11</code></td>
+<td>Implementado e integrado; pendente validação (<code>30/11</code>)</td>
+</tr>
+<tr>
+<td><strong>UC08</strong></td>
+<td><code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE04</code> (<code>RF21</code>, <code>RF22</code>)</td>
+<td>Backend: <code>#148</code>, <code>#153</code>; Telas: <code>#53</code>, <code>#71</code>, <code>#129</code>, <code>#145</code></td>
+<td>Testes <code>tests/test_lista_alunos.py</code>, <code>tests/test_integracao_frontend.py</code>; <code>RNF06</code> (<code>p95 = 1,75 s</code>) e <code>RNF07</code> (<code>p95 &lt;= 1,26 s</code>) medidos em <code>30/11</code></td>
+<td>Sem testes automatizados de frontend; validação com a cliente prevista para <code>30/11</code></td>
+<td>Implementado e integrado; pendente validação (<code>30/11</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1369,10 +1489,10 @@ Caso a visualização incorporada não esteja disponível no navegador, <a href=
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/modal.js"></script>
       

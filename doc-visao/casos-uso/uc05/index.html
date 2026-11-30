@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -836,6 +836,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -843,7 +899,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1066,6 +1150,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#61-diagrama-de-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Diagrama de Atividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#7-regras-de-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1196,6 +1291,28 @@
 <li>O sistema informa que não foi possível concluir a operação e orienta o ator a tentar novamente.</li>
 <li>O sistema não apresenta a operação como concluída sem a confirmação do registro.</li>
 </ol>
+<h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
+<p>O diagrama a seguir representa <strong>todos os fluxos</strong> deste caso de uso (integralmente no MVP): o fluxo principal de anexar documento (<code>FP01</code>), a substituição de documento (<code>FA01</code> — com decisão pendente junto à creche sobre retenção ou remoção do arquivo anterior em <code>RF15</code>), o download individual (<code>FA02</code>) e os fluxos de exceção (<code>FE01</code> a <code>FE03</code>). A exclusão de documentos não integra o escopo. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo.</p>
+<pre class="mermaid-caminho"><code>flowchart TD
+    inicio(( )) --&gt; e1["Acessar aba Documentos no card do aluno"]
+    e1 --&gt; dc1{"Ação do ator"}
+    dc1 -- "Anexar (FP01) ou&lt;br/&gt;Substituir (FA01)" --&gt; e2["Selecionar tipo e arquivo PDF"]
+    e2 --&gt; d1{"Arquivo é PDF&lt;br/&gt;válido? (RN05)"}
+    d1 -- não --&gt; fe01["FE01 - 'Formato de arquivo inválido'"]
+    d1 -- sim --&gt; d2{"Upload e gravação&lt;br/&gt;concluídos?"}
+    d2 -- não --&gt; fe03["FE03 - Interromper operação e&lt;br/&gt;manter arquivo anterior inalterado"]
+    d2 -- sim --&gt; s1["Vincular PDF ao card&lt;br/&gt;(RF14 / RF15 — retenção a definir)"]
+    s1 --&gt; fim((( )))
+    dc1 -- "Baixar PDF (FA02)" --&gt; d3{"Arquivo disponível&lt;br/&gt;no armazenamento?"}
+    d3 -- não --&gt; fe02["FE02 - Exibir erro de arquivo&lt;br/&gt;indisponível no momento"]
+    d3 -- sim --&gt; s2["Iniciar download do PDF (RF16)"]
+    s2 --&gt; fim
+
+    classDef ponto fill:#1a202c,stroke:#94a3b8
+    class inicio,fim ponto
+    class e1,e2 cls_cp
+    class s1,s2 cls_uc
+    class fe01,fe02,fe03 cls_pos</code></pre>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
 <thead>
@@ -1329,15 +1446,15 @@
 <tr>
 <td>DOR04</td>
 <td>As regras de negócio necessárias foram compreendidas, registradas e verificadas quanto a contradições ou decisões essenciais em aberto?</td>
-<td>☑ Não atendido</td>
-<td>Seção 7 deste arquivo e <code>RN05, RN10</code> no <a href="../../8_requisitos/">Catálogo Unificado</a>.</td>
-<td>Decisão em aberto sobre substituição (<code>RF15</code>): tratamento do arquivo anterior (descarte ou retenção) a ser acordado com a creche, sem presumir retenção de versões anteriores. O comportamento diante de falha está definido em <code>FE03</code>.</td>
+<td>☑ Atendido (com ressalva acordada)</td>
+<td>Seção 7 deste arquivo, <code>RN05, RN10</code> no <a href="../../8_requisitos/">Catálogo Unificado</a> e liberação incremental acordada com a cliente.</td>
+<td><code>RF14</code> (anexar) e <code>RF16</code> (baixar) totalmente definidos; <code>FE03</code> trata falhas de upload/substituição. Para <code>RF15</code> (substituir), a cliente autorizou a entrega incremental com substituição direta provisória (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>), condicionando a decisão definitiva sobre retenção do arquivo anterior à validação final de <code>30/11/2026</code>.</td>
 </tr>
 <tr>
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>Seção 9 deste arquivo (Figuras 1 e 2 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/unidade3/#__tabbed_1_2">ata</a>).</td>
 <td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>). O texto das telas sobre o arquivo anterior antecipa uma decisão ainda pendente (aviso na seção 9).</td>
 </tr>
 <tr>
@@ -1364,11 +1481,10 @@
 <h3 id="resultado-da-avaliacao">Resultado da avaliação</h3>
 <ul>
 <li><strong>Resultado histórico (05/11/2026):</strong> ☑ Not Ready (pendências à época: detalhar o fluxo de download <code>RF16</code> e definir o tratamento do arquivo anterior em <code>RF15</code>).</li>
-<li><strong>Resultado atual (Reavaliação em 29/11/2026):</strong> ☑ Not Ready para <code>RF15</code> (a pendência de <code>RF16</code> foi resolvida com <code>FA02</code>/<code>FE02</code>, mas <code>DOR04</code> permanece não atendido até o registro da decisão com a creche sobre o arquivo anterior).</li>
-<li><strong>Pendência impeditiva atual:</strong> Registrar a decisão acordada com a creche sobre o tratamento do arquivo anterior na substituição (<code>RF15</code>).</li>
-<li><strong>Pendências não impeditivas:</strong> Nenhuma adicional após resolução dos itens impeditivos.</li>
+<li><strong>Resultado atual (Reavaliação em 30/11/2026):</strong> ☑ <strong>Ready com ressalva acordada para entrega incremental</strong> — <code>RF14</code> e <code>RF16</code> atendem integralmente ao DoR; para <code>RF15</code>, a cliente liberou a implementação incremental em modo provisório de substituição direta (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>), ficando a definição final sobre retenção ou descarte do arquivo anterior condicionada à validação de hoje (<code>30/11/2026</code>).</li>
+<li><strong>Pendência não impeditiva para entrega incremental:</strong> Confirmar na validação de <code>30/11/2026</code> se a substituição definitiva (<code>RF15</code>) mantém apenas o arquivo atual ou arquiva versões anteriores.</li>
 <li><strong>Responsável pelo acompanhamento:</strong> Lucas Peixoto</li>
-<li><strong>Data prevista para reavaliação:</strong> Após o registro da decisão acordada com a creche sobre <code>RF15</code></li>
+<li><strong>Data prevista para reavaliação final:</strong> <code>30/11/2026</code> (após validação com a cliente)</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> O resultado <strong>Ready</strong> somente poderá ser marcado
@@ -1437,10 +1553,10 @@ essenciais ou contradições impeditivas em aberto.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/modal.js"></script>
       

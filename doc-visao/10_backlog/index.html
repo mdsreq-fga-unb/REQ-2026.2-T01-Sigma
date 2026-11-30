@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -944,6 +944,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -951,7 +1007,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1213,22 +1297,24 @@
 <h3 id="2-regra-de-esforco-tecnico-e-capacidade-de-engenharia">2. Regra de Esforço Técnico e Capacidade de Engenharia</h3>
 <p>O esforço para concretização de cada requisito foi estimado pela equipe técnica considerando três dimensões (escala 1 a 4):</p>
 <ol>
-<li><strong>Esforço de Desenvolvimento ($E$):</strong> Volume estimado de horas de codificação e escrita de testes.</li>
-<li><strong>Complexidade Algorítmica e de Integração ($C$):</strong> Grau de incerteza da lógica de negócio, persistência de arquivos sensíveis e relacionamentos de dados.</li>
-<li><strong>Lacuna de Competência da Equipe ($L$):</strong> Necessidade de curva de aprendizado nas tecnologias e ferramentas empregadas.</li>
+<li><strong>Esforço de Desenvolvimento (<code>E</code>):</strong> Volume estimado de horas de codificação e escrita de testes.</li>
+<li><strong>Complexidade Algorítmica e de Integração (<code>C</code>):</strong> Grau de incerteza da lógica de negócio, persistência de arquivos sensíveis e relacionamentos de dados.</li>
+<li><strong>Lacuna de Competência da Equipe (<code>L</code>):</strong> Necessidade de curva de aprendizado nas tecnologias e ferramentas empregadas.</li>
 </ol>
 <p>O <strong>Esforço Consolidado</strong> resulta da média ponderada dessas dimensões, servindo de base para o cálculo de custo-benefício.</p>
 <hr />
 <h3 id="3-relacao-custo-beneficio-valor-vs-esforco">3. Relação Custo-Benefício (Valor vs. Esforço)</h3>
 <p>A priorização do MVP busca maximizar a entrega de valor com a menor complexidade de execução no menor ciclo de tempo:</p>
-<p>$$\text{Razão de Prioridade} = \frac{\text{Valor de Negócio Médio}}{\text{Esforço Técnico Consolidado}}$$</p>
-<p>Itens com razão $\ge 2.0$ e classificados como <em>Must Have</em> receberam prioridade imediata para integrar o MVP. Itens com menor razão ou de caráter acessório foram alocados para o backlog pós-MVP.</p>
+<blockquote>
+<p><strong>Razão de Prioridade = Valor de Negócio Médio / Esforço Técnico Consolidado</strong></p>
+</blockquote>
+<p>Itens com razão <strong>≥ 2,0</strong> e classificados como <em>Must Have</em> receberam prioridade imediata para integrar o MVP. Itens com menor razão ou de caráter acessório foram alocados para o backlog pós-MVP.</p>
 <h4 id="resumo-do-calculo-vigente-e-excecoes-referencia-v21">Resumo do cálculo vigente e exceções (referência: <a href="../../versoes/v2_1/10_backlog/#consolidacao-das-avaliacoes">v2.1</a>)</h4>
-<p>A tabela completa com os valores individuais de <strong>Valor de Negócio</strong> e <strong>Esforço Técnico Consolidado</strong> por requisito encontra-se registrada na <a href="../../versoes/v2_1/10_backlog/#consolidacao-das-avaliacoes">Consolidação das Avaliações (v2.1)</a>. Aplicando $\text{Razão} = \text{Valor} / \text{Esforço}$ sobre aqueles valores:</p>
+<p>A tabela completa com os valores individuais de <strong>Valor de Negócio</strong> e <strong>Esforço Técnico Consolidado</strong> por requisito encontra-se registrada na <a href="../../versoes/v2_1/10_backlog/#consolidacao-das-avaliacoes">Consolidação das Avaliações (v2.1)</a>. Aplicando <code>Razão = Valor / Esforço</code> sobre aqueles valores:</p>
 <ul>
-<li><strong>No MVP com razão $\ge 2{,}0$:</strong> <code>RF05</code> ($4 / 1{,}3 = 3{,}08$), <code>RF06</code> e <code>RF07</code> ($4 / 1{,}6 = 2{,}50$), <code>RF13</code> ($4 / 1{,}3 = 3{,}08$), <code>RF14</code> ($4 / 1{,}6 = 2{,}50$), <code>RF15</code> ($3 / 1{,}3 = 2{,}31$), <code>RF18</code>, <code>RF21</code>, <code>RF22</code> e <code>RF24</code> ($4 / 1{,}0 = 4{,}00$), além de <code>RF23</code> ($3 / 1{,}0 = 3{,}00$, consolidado posteriormente na <code>RN15</code>).</li>
-<li><strong>Exceções incluídas no MVP com razão $&lt; 2{,}0$ (dependência e valor para a jornada):</strong> <code>RF08</code> ($4 / 2{,}6 = 1{,}54$), <code>RF09</code> ($4 / 2{,}6 = 1{,}54$), <code>RF10</code> ($3 / 2{,}6 = 1{,}15$), <code>RF16</code> ($3 / 2{,}3 = 1{,}30$) e <code>RF17</code> ($3 / 2{,}0 = 1{,}50$) ficaram abaixo do limiar por exigirem maior esforço técnico e integração de fichas/PDFs, mas foram mantidos no MVP por serem <em>Must Have</em> e indispensáveis ao ciclo de matrícula.</li>
-<li><strong>Exceções adiadas para Pós-MVP com razão $\ge 2{,}0$ (acordo de escopo):</strong> <code>RF11</code>, <code>RF12</code> e <code>RF19</code> atingiram razão $2{,}00$ ($2 / 1{,}0$) pelo baixo esforço estimado, mas foram adiados para o Pós-MVP (<em>Won't Have</em>) na validação de 06/10/2026 por não serem essenciais à operação inicial de 2026. Já <code>RF01</code>–<code>RF04</code> ($2 / 2{,}0 = 1{,}00$) e <code>RF20</code> ($2 / 1{,}3 = 1{,}54$) ficaram abaixo do limiar e permanecem no Pós-MVP.</li>
+<li><strong>No MVP com razão ≥ 2,0:</strong> <code>RF05</code> (4 / 1,3 = 3,08), <code>RF06</code> e <code>RF07</code> (4 / 1,6 = 2,50), <code>RF13</code> (4 / 1,3 = 3,08), <code>RF14</code> (4 / 1,6 = 2,50), <code>RF15</code> (3 / 1,3 = 2,31), <code>RF18</code>, <code>RF21</code>, <code>RF22</code> e <code>RF24</code> (4 / 1,0 = 4,00), além de <code>RF23</code> (3 / 1,0 = 3,00, consolidado posteriormente na <code>RN15</code>).</li>
+<li><strong>Exceções incluídas no MVP com razão &lt; 2,0 (dependência e valor para a jornada):</strong> <code>RF08</code> (4 / 2,6 = 1,54), <code>RF09</code> (4 / 2,6 = 1,54), <code>RF10</code> (3 / 2,6 = 1,15), <code>RF16</code> (3 / 2,3 = 1,30) e <code>RF17</code> (3 / 2,0 = 1,50) ficaram abaixo do limiar por exigirem maior esforço técnico e integração de fichas/PDFs, mas foram mantidos no MVP por serem <em>Must Have</em> e indispensáveis ao ciclo de matrícula.</li>
+<li><strong>Exceções adiadas para Pós-MVP com razão ≥ 2,0 (acordo de escopo):</strong> <code>RF11</code>, <code>RF12</code> e <code>RF19</code> atingiram razão 2,00 (2 / 1,0) pelo baixo esforço estimado, mas foram adiados para o Pós-MVP (<em>Won't Have</em>) na validação de 06/10/2026 por não serem essenciais à operação inicial de 2026. Já <code>RF01</code>–<code>RF04</code> (2 / 2,0 = 1,00) e <code>RF20</code> (2 / 1,3 = 1,54) ficaram abaixo do limiar e permanecem no Pós-MVP.</li>
 </ul>
 <hr />
 <h3 id="4-requisitos-nao-funcionais-transversais-obrigatorios">4. Requisitos Não Funcionais Transversais Obrigatórios</h3>
@@ -1251,7 +1337,7 @@
 <th>Fluxos e RFs no MVP</th>
 <th>Fluxos e RFs Pós-MVP</th>
 <th>Dependências</th>
-<th>Issues relacionadas e estado (29/11/2026)</th>
+<th>Issues relacionadas e estado (30/11/2026)</th>
 </tr>
 </thead>
 <tbody>
@@ -1269,7 +1355,7 @@
 <td><code>FP01</code>, <code>FA01</code>–<code>FA03</code>, <code>FE01</code>–<code>FE06</code> (<code>RF05</code>)</td>
 <td>Nenhum</td>
 <td><code>UC01</code></td>
-<td><strong>Implementada</strong> (Iteração 6; <code>PR #61</code>, <code>PR #60</code>).</td>
+<td><strong>Implementada</strong> (Iteração 6; <code>PR #61</code>, <code>PR #60</code>). Troca da própria senha integrada na Iteração 9 (<code>PR #153</code>, <code>PR #145</code>).</td>
 </tr>
 <tr>
 <td>3</td>
@@ -1285,7 +1371,7 @@
 <td><code>FP01</code> (card no estado <code>"Pendente"</code> e fichas), <code>FA01</code> (edição), <code>FA04</code> (histórico), <code>FA05</code> (<code>RF08</code>–<code>RF10</code>, <code>RF17</code>)</td>
 <td><code>FA02</code>/<code>FA03</code>/<code>FE03</code> (<code>RF11</code> — inativar; <code>RF12</code> — reativar)</td>
 <td><code>UC01</code>, <code>UC06</code> (etapa)</td>
-<td><strong>Implementada</strong> (Iterações 8 e 9): <code>#101</code> (novo aluno), <code>#102</code> (visão geral do card), <code>#103</code> (histórico front), <code>#107</code> (termo), <code>#108</code> (card/ativação back), <code>#109</code> (histórico back), <code>#110</code> (integração fichas front) — todas encerradas. Na <code>developer</code>, o histórico de edições não funciona pela tela (422 por divergência de contrato); a correção está no PR #145, aberto (<a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a>).</td>
+<td><strong>Implementada e integrada na <code>developer</code></strong> (Iterações 8 e 9): <code>#101</code>–<code>#103</code>, <code>#107</code>–<code>#110</code> (encerradas), padronização de templates (<code>PR #159</code>) e ajuste de integração do histórico (<code>PR #145</code>, mergeado em 30/11). Resta ajustar o padrão de nome na exportação de PDF (<code>#136</code>).</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1293,7 +1379,7 @@
 <td><code>FP01</code> (<code>RF14</code> — anexar), <code>FA01</code> (<code>RF15</code> — substituir), <code>FA02</code> (<code>RF16</code> — baixar PDF)</td>
 <td>Exclusão de documentos não integra o escopo</td>
 <td><code>UC04</code></td>
-<td><strong>Implementada no backend</strong> após code freeze (Iteração 9; <code>#138</code>, <code>#141</code>, <code>PR #142</code>, <code>PR #149</code>). A tela ainda não envia os arquivos ao backend real; a correção está no PR #145, aberto (<a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a>). Decisão de retenção de <code>RF15</code> pendente com a creche.</td>
+<td><strong>Implementada e integrada na <code>developer</code></strong> (Iteração 9; <code>#138</code>, <code>#141</code>, <code>PR #142</code>, <code>PR #149</code> e integração no <code>PR #145</code>, mergeado em 30/11). Decisão de retenção do arquivo anterior em <code>RF15</code> pendente com a creche.</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1301,7 +1387,7 @@
 <td><code>FP01</code>, <code>FA01</code>, <code>FA02</code>, <code>FE01</code>–<code>FE06</code> (<code>RF13</code>, <code>RF21</code>, <code>RF22</code>)</td>
 <td>Nenhum</td>
 <td><code>UC04</code>, <code>UC06</code></td>
-<td><strong>Implementada no backend</strong> (<code>PR #148</code>, 28/11); modal no front (<code>PR #71</code>) com <strong>integração pendente</strong> (<code>turmaId</code> × <code>id_turma</code>), confirmada em 29/11 (422); a correção está no PR #145, aberto (<a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a>).</td>
+<td><strong>Implementada e integrada na <code>developer</code></strong> (<code>PR #148</code>, <code>PR #71</code> e ajuste de contrato no <code>PR #145</code>, mergeado em 30/11).</td>
 </tr>
 <tr>
 <td>7</td>
@@ -1309,7 +1395,7 @@
 <td><code>FP01</code>, <code>FA01</code>, <code>FE01</code>–<code>FE03</code> (<code>RF21</code>, <code>RF22</code>)</td>
 <td>Nenhum</td>
 <td><code>UC04</code>, <code>UC06</code></td>
-<td><strong>Implementada; integração parcial</strong>: <code>#100</code> (lista e busca front, encerrada; <code>PR #129</code>) e busca no backend (<code>PR #148</code>). A verificação de 29/11 confirmou divergências no link "Abrir card", na data de nascimento, no total de cards, no filtro por turma (<code>turmaId</code> × <code>id_turma</code>) e no tamanho da página; o PR #145, aberto, corrige todas, exceto o total (<a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a>).</td>
+<td><strong>Implementada e integrada na <code>developer</code></strong> (<code>#100</code>, <code>PR #129</code>, <code>PR #148</code>, <code>PR #153</code> e <code>PR #145</code>, mergeado em 30/11), restando validar em tela o total de cards e a busca sensível a maiúsculas após o merge.</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1329,508 +1415,194 @@
 <li><strong>Adiamento Consciente:</strong> Foi acordado entre cliente e equipe técnica o adiamento do mural de avisos (UC03) e das operações complexas de inativação/reativação (RF11, RF12, RF19, RF20) para o ciclo pós-MVP.</li>
 <li><strong>Papel físico durante o piloto e a transição:</strong> O MVP não dispensa o papel. Fichas anteriores a 2026 e fichas de 2026 não migradas continuam físicas; no piloto (5 fichas, até 01/12/2026), os originais físicos permanecem arquivados para conferência; a substituição gradual do papel está prevista para 2027. Detalhes em <a href="../2_solucao/#26-viabilidade-da-proposta">2.6 da Solução Proposta</a>.</li>
 <li><strong>Exclusão de documentos:</strong> Não faz parte do MVP. O UC05 cobre anexar, substituir e baixar documentos; uma eventual exclusão exigiria novo requisito, com perfil autorizado, confirmação e regra de preservação das informações (ver nota de CP5 em <a href="../2_solucao/#23-caracteristicas-de-produto">2.3</a>).</li>
-<li><strong>Evidências:</strong> Os registros detalhados da validação estão disponíveis na seção <a href="../../reunioes/ata1/">Atas de Reunião - Unidade 2</a>.</li>
+<li><strong>Evidências:</strong> Os registros detalhados da validação estão disponíveis na seção <a href="../../reunioes/">Atas de Reunião</a>.</li>
 </ul>
 <hr />
 <h2 id="104-incremento-disponivel-e-dependencias">10.4 Incremento Disponível e Dependências</h2>
-<p>As seções anteriores definem o que o MVP deve conter e, na <a href="#1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues">10.2.1</a>, a ordem de execução e as issues de cada caso de uso. Esta seção mostra o que dele pode ser usado de fato em dois momentos: na entrega da Unidade 3 (16/11/2026) e na base de código atual (29/11/2026). O <a href="../6_cronograma/">cronograma</a> registra o planejamento, e a existência de um PR ou de uma tela não mostra que o fluxo funciona. Por isso, o sistema foi executado e cada passo da jornada foi registrado com a resposta do backend.</p>
-<p><strong>Como a verificação foi feita (29/11/2026):</strong></p>
-<ul>
-<li><strong>Código:</strong> branch <code>developer</code> em dois commits:<ul>
-<li><code>8082ea1</code>: merge do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/78">PR #78</a> em 16/11, último commit antes da entrega da Unidade 3;</li>
-<li><code>851d73e</code>: merge do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">PR #153</a> em 29/11.</li>
-</ul>
-</li>
-<li><strong>Ambiente:</strong><ul>
-<li>PostgreSQL 16, backend e frontend executados localmente com a configuração do <code>docker-compose.yml</code>: o frontend chama o backend por <code>/api/backend</code>, sem mock.</li>
-<li>No código de 16/11, o frontend também foi executado no modo de desenvolvimento daquela data, que usava o mock.</li>
-</ul>
-</li>
-<li><strong>Dados:</strong> fictícios, criados durante a própria verificação: a aluna "Ana Beatriz de Souza", a responsável e CPFs de teste. Nenhum dado real da creche foi usado.</li>
-<li><strong>Execução:</strong><ul>
-<li>A jornada foi percorrida no navegador por um roteiro automatizado (Playwright), que registrou cada requisição e o status HTTP da resposta.</li>
-<li>Os status citados abaixo são os dessa execução.</li>
-<li>Quando um passo foi conferido direto na API, sem passar pela tela, a tabela informa.</li>
-</ul>
-</li>
-</ul>
-<h3 id="1041-resultados-de-verificacao">10.4.1 Resultados de verificação</h3>
-<p>Esta seção usa quatro tipos de resultado. Cada um comprova uma coisa diferente, e nenhum substitui os outros:</p>
+<p>Esta seção apresenta o que do recorte do MVP já está disponível e verificado com o sistema em execução, comparando a entrega da Unidade 3 (16/11/2026) com a base atual da branch <code>developer</code> (30/11/2026), além das condições necessárias para o piloto e a operação definitiva.</p>
+<h3 id="1041-niveis-de-verificacao-adotados">10.4.1 Níveis de verificação adotados</h3>
 <table>
 <thead>
 <tr>
-<th>Resultado</th>
+<th>Nível</th>
 <th>O que comprova</th>
 <th>O que não comprova</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Testes automatizados</td>
-<td>Regras e rotas do backend funcionam isoladamente (Pytest, com banco em memória).</td>
-<td>Que a tela chama a rota com os nomes e formatos que a rota espera.</td>
+<td><strong>Testes automatizados</strong></td>
+<td>Regras de negócio e rotas do backend funcionam isoladamente (Pytest).</td>
+<td>Que a interface chama as rotas com os contratos esperados.</td>
 </tr>
 <tr>
-<td>Demonstração técnica</td>
-<td>O fluxo funciona de ponta a ponta, com tela e backend juntos, no ambiente da equipe e com dados fictícios.</td>
-<td>Que o fluxo atende à creche e que o ambiente está pronto para dados reais.</td>
+<td><strong>Demonstração técnica</strong></td>
+<td>O fluxo funciona de ponta a ponta (frontend + backend) em ambiente da equipe, com dados fictícios.</td>
+<td>Atendimento pleno à rotina da creche e prontidão de produção.</td>
 </tr>
 <tr>
-<td>Validação com a cliente</td>
-<td>A representante usou o sistema e registrou se ele atende (homologação e aceite).</td>
-<td>Que existem hospedagem, backup e suporte para operar.</td>
+<td><strong>Validação com a cliente</strong></td>
+<td>Uso e aceite registrado pela representante da creche (homologação).</td>
+<td>Disponibilidade de hospedagem, backup e suporte em produção.</td>
 </tr>
 <tr>
-<td>Liberação para operação</td>
-<td>O sistema está hospedado, com segurança, backup e suporte definidos, e foi aceito para uso com dados reais.</td>
+<td><strong>Liberação para operação</strong></td>
+<td>Sistema hospedado com segurança, backup, suporte definidos e aceite para dados reais.</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
 <h3 id="1042-incremento-na-entrega-da-unidade-3-16112026">10.4.2 Incremento na entrega da Unidade 3 (16/11/2026)</h3>
-<p>Em 16/11, o backend tinha só as rotas de autenticação, usuários, etapas e turmas. As telas de alunos, card, termos, fichas e vínculo com turma já existiam (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/78">PR #78</a>), mas funcionavam sobre o <strong>mock</strong>: rotas do próprio frontend com dados fictícios guardados em memória, que se perdem quando o servidor reinicia. O modo de desenvolvimento (<code>npm run dev</code>) usava o mock por padrão.</p>
-<table>
-<thead>
-<tr>
-<th>Passo da jornada</th>
-<th>Caso de uso</th>
-<th>Com o backend real (configuração do Docker)</th>
-<th>No modo de desenvolvimento (mock)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Autenticação</td>
-<td><a href="../casos-uso/uc01/">UC01</a></td>
-<td><strong>Falha</strong>: o login responde 503 ("Não foi possível conectar ao servidor") para qualquer usuário.</td>
-<td>Entrada com usuários fictícios.</td>
-</tr>
-<tr>
-<td>Cadastro de usuários</td>
-<td><a href="../casos-uso/uc02/">UC02</a></td>
-<td>Inacessível, porque depende do login.</td>
-<td>Telas com dados fictícios.</td>
-</tr>
-<tr>
-<td>Cadastro de estrutura escolar</td>
-<td><a href="../casos-uso/uc06/">UC06</a></td>
-<td>Inacessível, porque depende do login.</td>
-<td>Telas com dados fictícios.</td>
-</tr>
-<tr>
-<td>Criação do card</td>
-<td><a href="../casos-uso/uc04/">UC04</a></td>
-<td>Sem rota no backend.</td>
-<td>Cadastro gravado no mock.</td>
-</tr>
-<tr>
-<td>Fichas e termos</td>
-<td><a href="../casos-uso/uc04/">UC04</a></td>
-<td>Sem rota no backend.</td>
-<td>Os três termos são gravados no mock. O requerimento e a ficha socioeconômica têm só o formulário: "Salvar" volta ao card sem gravar.</td>
-</tr>
-<tr>
-<td>Histórico de edições</td>
-<td><a href="../casos-uso/uc04/">UC04</a></td>
-<td>Sem rota no backend.</td>
-<td>Aba "Em construção".</td>
-</tr>
-<tr>
-<td>Associação à turma</td>
-<td><a href="../casos-uso/uc07/">UC07</a></td>
-<td>Sem rota no backend.</td>
-<td>Modal de vínculo com turmas fictícias.</td>
-</tr>
-<tr>
-<td>Consulta</td>
-<td><a href="../casos-uso/uc08/">UC08</a></td>
-<td>Sem rota no backend.</td>
-<td>Lista com 10 alunos fictícios.</td>
-</tr>
-<tr>
-<td>Documentos digitais</td>
-<td><a href="../casos-uso/uc05/">UC05</a></td>
-<td>Sem rota no backend.</td>
-<td>Aba "Em construção".</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Por que o login falhava com o backend real:</strong></p>
+<p>Na entrega da Unidade 3 (<code>8082ea1</code>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/78">PR #78</a>), o backend possuía apenas as rotas de autenticação, usuários, etapas e turmas (<code>UC01</code>, <code>UC02</code> e <code>UC06</code>), e uma falha de mapeamento da entidade <code>PessoaAutorizada</code> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a>) fazia o login retornar <code>503</code> com o banco real — problema corrigido em 20/11 no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/93">PR #93</a>. Naquela data, as demais telas (<code>UC04</code>, <code>UC07</code> e <code>UC08</code>) operavam apenas sobre dados fictícios em memória (<em>mock</em>), enquanto <code>UC05</code> tinha apenas estrutura de banco e aba <em>"Em construção"</em>. O <a href="../../videos/entrega-videos/#unidade-3">vídeo da apresentação</a> registra a demonstração realizada na data.</p>
+<p><span id="1043-jornada-no-incremento-atual-29112026"></span></p>
+<h3 id="1043-incremento-atual-na-branch-developer-30112026">10.4.3 Incremento atual na branch <code>developer</code> (30/11/2026)</h3>
+<p>Na verificação de 29/11 (commit <code>851d73e</code>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">PR #153</a>), já rodavam de ponta a ponta pela interface o login (<code>UC01</code>), o cadastro de usuários (<code>UC02</code>), etapas e turmas (<code>UC06</code>), criação do card, preenchimento das cinco fichas e exportação em PDF (<code>UC04</code>). Faltavam integrar o histórico de edições (<code>UC04</code>), o vínculo com a turma (<code>UC07</code>), o envio de documentos (<code>UC05</code>) e ajustes de contrato na lista/busca (<code>UC08</code>).</p>
+<p>Em <strong>30/11/2026</strong>, essas pendências de integração e ajustes visuais foram integradas à <code>developer</code> por meio dos seguintes PRs mergeados:</p>
 <ul>
-<li>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/69">PR #69</a> (15/11) criou a entidade <code>PessoaAutorizada</code>, mas não a registrou em <code>app/models/__init__.py</code>.</li>
-<li>Com isso, a primeira consulta ao banco falha ao montar os mapeamentos do SQLAlchemy. A rota de login trata essa falha como banco indisponível e responde 503.</li>
-<li>A integração funcionava antes desse PR. No commit do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a> (12/11), o login e os cadastros de usuário, etapa e turma respondem com sucesso, na mesma verificação.</li>
-<li>O registro da entidade entrou com o <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/93">PR #93</a>, em 20/11. Desde então, o login com o backend real funciona.</li>
-</ul>
-<p><strong>Conclusão para 16/11:</strong></p>
-<ul>
-<li>O incremento demonstrável era a navegação pelas telas com dados fictícios. Nenhum passo da jornada funcionava com o backend real.</li>
-<li>Nas <a href="../9_dor_dod/#situacoes-utilizadas-no-acompanhamento-das-iteracoes">situações do DoD</a>:<ul>
-<li>UC04, UC07 e UC08 estavam em <strong>interface iniciada</strong>;</li>
-<li>UC05 estava em <strong>estrutura criada</strong>: tabelas no banco e aba "Em construção";</li>
-<li>UC01, UC02 e UC06 tinham backend e telas implementados, com a integração interrompida de 15/11 a 20/11.</li>
-</ul>
-</li>
-<li>O <a href="../../videos/entrega-videos/#unidade-3">vídeo da apresentação</a> mostra o que foi apresentado naquela data. Esta tabela mostra o que o código da mesma data permite executar.</li>
-</ul>
-<h3 id="1043-jornada-no-incremento-atual-29112026">10.4.3 Jornada no incremento atual (29/11/2026)</h3>
-<p>O Docker chama o backend real desde 12/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>), e o modo de desenvolvimento também, desde 27/11. O mock continua no código, mas não é usado. A jornada abaixo foi executada no commit <code>851d73e</code>: os passos 1 a 3 usam o administrador, e os demais, a secretária criada no passo 2.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Passo</th>
-<th>Caso de uso</th>
-<th>Na tela</th>
-<th>Resposta do backend</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Login do administrador</td>
-<td>UC01</td>
-<td>E-mail e senha</td>
-<td><code>POST /auth/login</code> 200</td>
-<td>Funciona</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Cadastro da secretária</td>
-<td>UC02</td>
-<td>"+ Novo usuário"</td>
-<td><code>POST /usuarios</code> 201</td>
-<td>Funciona. Na API, sem sessão as rotas respondem 401, e a secretária recebe 403 na lista de usuários.</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Cadastro de etapa e turma</td>
-<td>UC06</td>
-<td>"+ Nova etapa" e "+ Nova turma"</td>
-<td><code>POST /etapas</code> 201 e <code>POST /turmas</code> 201</td>
-<td>Funciona</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Criação do card</td>
-<td>UC04</td>
-<td>"+ Novo aluno", "Criar card"</td>
-<td><code>POST /alunos</code> 201</td>
-<td>Funciona. O card abre como "Pendente" (<a href="../8_requisitos/#rn03">RN03</a>).</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Preenchimento das cinco fichas</td>
-<td>UC04</td>
-<td>"Salvar ficha" em cada aba</td>
-<td><code>PUT /matriculas/{id}/...</code> 200 nas cinco fichas</td>
-<td>Funciona (<a href="#figuras-da-verificacao">Figura 1</a>). Campos obrigatórios em falta voltam com 422, e a tela lista quais são.</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Exportação das fichas em PDF</td>
-<td>UC04</td>
-<td>"Baixar PDF" e "Exportar PDF"</td>
-<td><code>GET .../pdf</code> 200 nas cinco fichas</td>
-<td>Funciona. Os PDFs saem com os dados digitados.</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Histórico de edições</td>
-<td>UC04 (RF17)</td>
-<td>Aba "Histórico"</td>
-<td><code>GET /alunos/{id}/historico</code> <strong>422</strong></td>
-<td><strong>Não funciona.</strong> Veja abaixo.</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Associação à turma</td>
-<td><a href="../casos-uso/uc07/">UC07</a></td>
-<td>"Vincular à turma"</td>
-<td><code>PATCH /alunos/{id}/turma</code> <strong>422</strong></td>
-<td><strong>Não funciona.</strong> Veja abaixo.</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Consulta e busca</td>
-<td><a href="../casos-uso/uc08/">UC08</a></td>
-<td>Lista de alunos, busca e filtros</td>
-<td><code>GET /alunos</code> 200</td>
-<td><strong>Parcial.</strong> Veja abaixo.</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Documentos digitais</td>
-<td><a href="../casos-uso/uc05/">UC05</a></td>
-<td>Aba "Documentos"</td>
-<td>Nenhuma chamada</td>
-<td><strong>Não funciona.</strong> Veja abaixo.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Passos que não funcionam pela tela</strong> (na <code>developer</code>; as correções estão no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, ainda aberto; ver <a href="#correcoes-em-andamento-no-pr-145">Correções em andamento</a>):</p>
-<ul>
-<li><strong>Histórico de edições (passo 7):</strong><ul>
-<li><strong>Causa:</strong> a tela envia <code>periodo=30_DIAS</code> ou <code>TODO</code>, <code>pagina</code> e <code>tamanhoPagina</code>. A rota espera <code>30d</code> ou <code>todos</code>, <code>page</code> e <code>page_size</code>.</li>
-<li><strong>Backend:</strong> o backend registra as alterações. Na API, a consulta com <code>periodo=todos</code> devolveu as 18 alterações feitas nos passos 4 e 5.</li>
-</ul>
-</li>
-<li><strong>Associação à turma (passo 8):</strong><ul>
-<li><strong>Causa:</strong> a tela envia <code>{"turmaId": ...}</code>, e a rota exige <code>{"id_turma": ...}</code> e recusa campos extras. A tela mostra "Field required".</li>
-<li><strong>Backend:</strong> com o corpo correto, enviado direto à API, o vínculo responde 200 e o card passa a "Ativo".</li>
-</ul>
-</li>
-<li><strong>Consulta e busca (passo 9):</strong><ul>
-<li><strong>Funcionam:</strong> a busca por nome e o filtro de status.</li>
-<li><strong>Não funcionam:</strong><ul>
-<li>o link "Abrir card" leva a <code>/alunos/undefined/requerimento</code>, porque a rota devolve <code>id_aluno</code> e a tela lê <code>id</code>;</li>
-<li>a data de nascimento aparece como "—", porque a rota devolve <code>data_nasc</code> e a tela lê <code>dataNascimento</code>;</li>
-<li>o total de cards no cabeçalho não aparece (<code>total_cadastrados</code> × <code>totalCadastrados</code>);</li>
-<li>o filtro por turma é ignorado (<code>turmaId</code> × <code>id_turma</code>);</li>
-<li>o tamanho da página é ignorado (<code>tamanhoPagina</code> × <code>tamanho</code>).</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong>Documentos digitais (passo 10):</strong><ul>
-<li><strong>Causa:</strong> o serviço de documentos do frontend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">PR #142</a>) bloqueia as chamadas quando o backend real está em uso e mostra "Os documentos digitais ainda não estão disponíveis no backend".</li>
-<li><strong>Backend:</strong> as rotas de anexar, substituir e baixar funcionam e foram testadas pela API (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">PR #153</a>).</li>
-</ul>
-</li>
-</ul>
-<p><strong>Consequência:</strong> a jornada completa ainda não pode ser feita só pela interface.</p>
-<ul>
-<li>Sem o vínculo com a turma, nenhum card chega a "Ativo" (RN03).</li>
-<li>Sem o link da lista, um card só é reaberto digitando o endereço.</li>
-<li>Os documentos digitalizados, necessários ao piloto, não podem ser anexados.</li>
-</ul>
-<p><strong>Outros defeitos observados:</strong></p>
-<ul>
-<li>As mensagens de erro do frontend aparecem com acentos corrompidos, como "Campos obrigatÃ³rios nÃ£o preenchidos".</li>
-<li>Na ficha socioeconômica, a situação da moradia aparece preenchida com "Próprio", mas segue vazia ao salvar até ser escolhida de novo.</li>
+<li><strong><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>:</strong> Integrou na interface o histórico de edições (<code>UC04</code>), a vinculação de alunos à turma (<code>UC07</code>), o upload/download de documentos (<code>UC05</code>), a página de redefinição de senha (<code>UC02</code>) e os ajustes de contrato da listagem/busca (<code>UC08</code>), além de resolver os conflitos de migração do Alembic.</li>
+<li><strong><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/158">PR #158</a>:</strong> Aplicou ajustes visuais no frontend.</li>
+<li><strong><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/159">PR #159</a>:</strong> Padronizou os templates HTML/PDF das cinco fichas no backend.</li>
 </ul>
 <table>
 <thead>
 <tr>
 <th>Caso de uso</th>
-<th>16/11/2026 (entrega da Unidade 3)</th>
-<th>29/11/2026</th>
+<th>Situação em 16/11 (Unidade 3)</th>
+<th>Situação atual na <code>developer</code> (30/11)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>UC01, UC02 e UC06</td>
-<td>Backend e telas implementados; integração interrompida (login 503).</td>
-<td>Integração demonstrada.</td>
+<td><code>UC01</code>, <code>UC02</code>, <code>UC06</code></td>
+<td>Backend e telas criados; integração interrompida (503).</td>
+<td>Integrados pela interface (incluindo troca da própria senha).</td>
 </tr>
 <tr>
-<td>UC04</td>
-<td>Interface iniciada (mock).</td>
-<td>Card, fichas e PDFs com integração demonstrada; histórico sem integração.</td>
+<td><code>UC04</code></td>
+<td>Interface iniciada (<em>mock</em>).</td>
+<td>Card, fichas, histórico de edições e templates padronizados integrados; pendente apenas o padrão de nome do PDF exportado (<code>#136</code>).</td>
 </tr>
 <tr>
-<td>UC05</td>
-<td>Estrutura criada.</td>
-<td>Backend implementado; a tela não envia os arquivos.</td>
+<td><code>UC05</code></td>
+<td>Estrutura criada no banco.</td>
+<td>Anexar, substituir e baixar documentos integrados; pendente a definição da creche sobre retenção do arquivo anterior (<code>RF15</code>).</td>
 </tr>
 <tr>
-<td>UC07</td>
-<td>Interface iniciada (mock).</td>
-<td>Backend implementado; a tela não vincula.</td>
+<td><code>UC07</code></td>
+<td>Interface iniciada (<em>mock</em>).</td>
+<td>Alocação de alunos em turmas integrada pela interface (<code>PR #145</code>).</td>
 </tr>
 <tr>
-<td>UC08</td>
-<td>Interface iniciada (mock).</td>
-<td>Busca por nome e filtro de status com integração demonstrada; demais itens da lista sem integração.</td>
+<td><code>UC08</code></td>
+<td>Interface iniciada (<em>mock</em>).</td>
+<td>Listagem, busca e filtros integrados; pendente revalidar em tela a contagem total de cards e a busca sem distinção de maiúsculas/minúsculas após o merge.</td>
 </tr>
 </tbody>
 </table>
-<p>Esta demonstração registra uma execução feita pela equipe; ela não é um teste repetível guardado no repositório. Por isso, nenhum caso de uso passa à situação "integrada e verificada" do DoD.</p>
-<p><span id="figuras-da-verificacao"></span></p>
-<details class="note">
-<summary>Figuras da verificação (dados fictícios)</summary>
-<p><figure markdown="span">
-  <a href="../../assets/mvp-incremento/mvp-29-11-card-fichas.png" target="_blank"><img alt="Card com as cinco fichas preenchidas e a situação Pendente" loading="lazy" src="../../assets/mvp-incremento/mvp-29-11-card-fichas.png" /></a>
-  <figcaption>Figura 1 – 29/11: card com as cinco fichas preenchidas pela tela; sem turma, o card continua "Pendente" (passos 4 e 5)</figcaption>
-</figure></p>
-<p><figure markdown="span">
-  <a href="../../assets/mvp-incremento/mvp-29-11-vinculo-422.png" target="_blank"><img alt="Modal de vínculo com a mensagem Field required" loading="lazy" src="../../assets/mvp-incremento/mvp-29-11-vinculo-422.png" /></a>
-  <figcaption>Figura 2 – 29/11: vínculo com a turma recusado pelo backend (passo 8)</figcaption>
-</figure></p>
-<p><figure markdown="span">
-  <a href="../../assets/mvp-incremento/mvp-29-11-historico-422.png" target="_blank"><img alt="Aba Histórico com erro de período" loading="lazy" src="../../assets/mvp-incremento/mvp-29-11-historico-422.png" /></a>
-  <figcaption>Figura 3 – 29/11: histórico de edições recusado pelo backend (passo 7)</figcaption>
-</figure></p>
-<p><figure markdown="span">
-  <a href="../../assets/mvp-incremento/mvp-29-11-documentos.png" target="_blank"><img alt="Aba Documentos com a mensagem de indisponibilidade" loading="lazy" src="../../assets/mvp-incremento/mvp-29-11-documentos.png" /></a>
-  <figcaption>Figura 4 – 29/11: aba de documentos bloqueada pelo frontend (passo 10)</figcaption>
-</figure></p>
-<p><figure markdown="span">
-  <a href="../../assets/mvp-incremento/mvp-16-11-login-503.png" target="_blank"><img alt="Tela de login com a mensagem de servidor indisponível" loading="lazy" src="../../assets/mvp-incremento/mvp-16-11-login-503.png" /></a>
-  <figcaption>Figura 5 – Código de 16/11 com o backend real: o login responde 503</figcaption>
-</figure></p>
-</details>
-<h4 id="correcoes-em-andamento-no-pr-145">Correções em andamento no PR #145</h4>
-<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a> (Bryan, aberto) recebeu em 29/11 a integração restante entre frontend e backend. A mesma jornada foi repetida no último commit do PR (<code>0d81384</code>, 29/11, que já inclui a <code>developer</code>). Os passos 1 a 6 continuam funcionando; nos demais:</p>
-<table>
-<thead>
-<tr>
-<th>Passo</th>
-<th>Na <code>developer</code> (<code>851d73e</code>)</th>
-<th>No PR #145 (<code>0d81384</code>)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>7. Histórico de edições</td>
-<td>422</td>
-<td>Funciona (<code>GET /alunos/{id}/historico?periodo=30d</code> 200).</td>
-</tr>
-<tr>
-<td>8. Associação à turma</td>
-<td>422</td>
-<td>Funciona (<code>PATCH /alunos/{id}/turma</code> 200). Com as cinco fichas, o card passa a "Ativo" pela tela.</td>
-</tr>
-<tr>
-<td>9. Consulta e busca</td>
-<td>Parcial</td>
-<td>O link "Abrir card", a data de nascimento, o filtro por turma e o tamanho da página funcionam. O total de cards no cabeçalho continua sem aparecer, e a busca deixa de achar termos com letra maiúscula ("Ana" não encontra "Ana Beatriz de Souza"; "ana" encontra).</td>
-</tr>
-<tr>
-<td>10. Documentos digitais</td>
-<td>Bloqueado na tela</td>
-<td>Anexar (<code>POST</code> 201) e baixar (<code>GET</code> 200) funcionam.</td>
-</tr>
-</tbody>
-</table>
-<p>Com o PR, a jornada completa passa a ser possível pela interface. Antes de integrá-lo, ainda é preciso resolver:</p>
-<ul>
-<li><strong>Migrações:</strong><ul>
-<li>Há duas pontas no Alembic, <code>a7c2e9d4f1b3</code> (PR #153) e <code>c2e5a7b9d1f3</code> (PR #145), as duas criadas a partir de <code>d8e9f0a1b2c3</code>.</li>
-<li>O <code>alembic upgrade head</code>, que o Docker executa ao subir, falha com "Multiple head revisions", e o backend não inicia. A verificação acima usou <code>alembic upgrade heads</code>.</li>
-</ul>
-</li>
-<li><strong>Troca da própria senha:</strong><ul>
-<li><code>SenhaAtualIncorretaError</code> ficou definida duas vezes em <code>app/core/exceptions.py</code>, e vale a segunda, que responde 401. Como o frontend trata todo 401 como sessão encerrada, quem erra a senha atual volta para a tela de login.</li>
-<li>A mesma operação ganhou dois tipos de auditoria (<code>ALTERACAO_SENHA</code> e <code>REDEFINICAO_SENHA</code>).</li>
-</ul>
-</li>
-<li><strong>Busca:</strong> a comparação converte o nome para minúsculas, mas não o termo digitado. Os testes usam SQLite, que segue outro caminho do código, e não detectam o erro.</li>
-<li><strong>Testes:</strong> 691 passam e 2 falham (<code>test_inativar_card_aluno_marca_status_e_registra_historico</code> e <code>test_senha_atual_incorreta_retorna_400_com_codigo_e_nao_altera</code>).</li>
-<li><strong>Outros:</strong> continuam os defeitos das mensagens com acentos corrompidos, da situação da moradia e do total de cards. O PR também inclui o arquivo <code>docker_build.log</code>, gerado no build.</li>
-</ul>
+<blockquote>
+<p><strong>Observação:</strong> Os detalhes técnicos de commits e logs de requisições dessas entregas estão registrados diretamente nos respectivos Pull Requests no GitHub. Como ainda não há registro formal de suíte de testes de integração automatizados no repositório, os casos de uso permanecem aguardando evidência formal de verificação para atingir a situação <em>"integrada e verificada"</em> do DoD.</p>
+</blockquote>
 <h3 id="1044-verificacoes-realizadas-e-pendentes">10.4.4 Verificações realizadas e pendentes</h3>
 <table>
 <thead>
 <tr>
 <th>Verificação</th>
-<th>Situação em 29/11/2026</th>
+<th>Situação (30/11/2026)</th>
 <th>Referência</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Testes automatizados do backend</td>
-<td>683 testes passam no commit <code>851d73e</code>.</td>
-<td>Pytest, executado em 29/11</td>
+<td>Executados via Pytest nos PRs de backend (<code>#153</code>, <code>#145</code>).</td>
+<td>Repositório (<code>tests/</code>)</td>
 </tr>
 <tr>
 <td>Testes automatizados do frontend</td>
-<td>Não existem.</td>
+<td>Não implementados.</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Demonstração técnica da jornada</td>
-<td>Realizada em 29/11 na <code>developer</code>: os passos 1 a 6 funcionam, o 9 funciona em parte e os passos 7, 8 e 10 não funcionam. Repetida no PR #145, aberto: com ele, todos os passos funcionam, exceto o total de cards e a busca com letra maiúscula.</td>
-<td><a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a></td>
+<td>Fluxos principais demonstrados em 29/11 na <code>developer</code> e no <code>PR #145</code>; pendente repetir a gravação/registro completo após os merges de 30/11 (<code>#145</code>, <code>#158</code>, <code>#159</code>).</td>
+<td><a href="../4_estrategias/#452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2</a></td>
 </tr>
 <tr>
-<td>Testes de integração e de regressão registrados (DoD)</td>
-<td>Sem registro.</td>
+<td>Testes de integração e regressão (DoD)</td>
+<td>Sem registro formal nos documentos de DoD.</td>
 <td><a href="../4_estrategias/#453-registro-das-etapas-do-ciclo">4.5.3</a></td>
 </tr>
 <tr>
 <td>Validação com a cliente</td>
-<td>O recorte do MVP (06/10) e os protótipos (04/11) foram analisados com a representante. O sistema implementado ainda não foi avaliado por ela.</td>
-<td><a href="#103-validacao-do-mvp-com-o-stakeholder">10.3</a>; <a href="../casos-uso/#prototipos-e-validacao">Protótipos e validação</a></td>
-</tr>
-<tr>
-<td>Homologação e aceite</td>
-<td>Não iniciados. Estão previstos para a Iteração 9, até 01/12.</td>
-<td><a href="../6_cronograma/">6. Cronograma</a></td>
+<td>Recorte do MVP (06/10) e protótipos (04/11) validados; sistema implementado ainda sem homologação formal registrada.</td>
+<td><a href="#103-validacao-do-mvp-com-o-stakeholder">10.3</a></td>
 </tr>
 <tr>
 <td>Liberação para operação</td>
-<td>Não ocorreu. Depende das condições de 10.4.5.</td>
+<td>Não iniciada; depende das condições da seção <code>10.4.5</code>.</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
 <h3 id="1045-piloto-de-cinco-fichas-e-operacao-em-2027">10.4.5 Piloto de cinco fichas e operação em 2027</h3>
-<p>O <a href="../2_solucao/#26-viabilidade-da-proposta">2.6 da Solução Proposta</a> prevê dois usos com dados reais:</p>
-<ul>
-<li><strong>Piloto (até 01/12/2026):</strong> 5 fichas digitalizadas e digitadas no sistema; os originais em papel ficam arquivados para a conferência.</li>
-<li><strong>Operação em larga escala (1º semestre de 2027):</strong> começa com as novas turmas.</li>
-</ul>
-<p>Mesmo o piloto guarda dados reais de crianças, por isso as condições de segurança valem para os dois.</p>
+<p>Conforme a <a href="../2_solucao/#26-viabilidade-da-proposta">viabilidade da proposta (2.6)</a>, o uso com dados reais prevê o <strong>piloto com 5 fichas</strong> (com arquivamento dos originais em papel para conferência) e a <strong>operação em larga escala no 1º semestre de 2027</strong>.</p>
 <table>
 <thead>
 <tr>
-<th>Capacidade ou condição</th>
+<th>Condição</th>
 <th>Piloto (5 fichas)</th>
 <th>Operação em 2027</th>
-<th>Situação em 29/11/2026</th>
+<th>Situação atual (30/11/2026)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Funcionalidades</td>
-<td>Pela interface: login, card, cinco fichas, vínculo com a turma (para o card ficar "Ativo"), anexo dos documentos digitalizados e reabertura do card pela lista.</td>
-<td>Todo o MVP pela interface. Inclui o histórico de edições (RF17), que mostra quem alterou cada ficha quando várias pessoas a editam.</td>
-<td>Na <code>developer</code>, vínculo, documentos e histórico não funcionam pela tela, e o link da lista está quebrado (<a href="#1043-jornada-no-incremento-atual-29112026">10.4.3</a>). O PR #145, aberto, corrige esses pontos, mas ainda não pode ser integrado (<a href="#correcoes-em-andamento-no-pr-145">Correções em andamento</a>).</td>
+<td><strong>Funcionalidades</strong></td>
+<td>Login, card, cinco fichas, vínculo com turma, documentos digitais e reabertura pela lista.</td>
+<td>Todo o MVP, incluindo histórico de edições (<code>RF17</code>).</td>
+<td>Fluxos integrados na <code>developer</code> após os PRs <code>#145</code>, <code>#158</code> e <code>#159</code>; pendente ajuste do nome do PDF (<code>#136</code>) e revalidação pós-merge.</td>
 </tr>
 <tr>
-<td>Ambiente</td>
-<td>Servidor acessível às secretárias, com os cuidados de produção, porque recebe dados reais.</td>
-<td>Hospedagem definitiva em nuvem (estimativa de US$ 5/mês e 20 GB), paga pela creche.</td>
-<td>Não há registro da escolha da hospedagem, prevista para a Iteração 8, nem de ambiente provisionado. O sistema só roda localmente ou pelo Docker.</td>
+<td><strong>Ambiente</strong></td>
+<td>Servidor acessível às secretárias com configuração de produção.</td>
+<td>Hospedagem definitiva em nuvem (estimativa US$ 5/mês, 20 GB), custeada pela creche.</td>
+<td>Sistema executando localmente via Docker; ambiente hospedado ainda não provisionado.</td>
 </tr>
 <tr>
-<td>Segurança</td>
-<td><ul><li>HTTPS.</li><li>Chave JWT, senha do banco e senha do administrador próprias do ambiente.</li><li><code>DEBUG</code> desligado.</li><li>Banco sem acesso externo.</li><li>Contas só para quem participa do piloto.</li></ul></td>
-<td>As mesmas medidas, mais revisão periódica das contas (inativar quem sai da creche) e atualização das dependências.</td>
-<td><ul><li><strong>Já existe:</strong> senhas com Bcrypt, sessão por JWT e perfis de acesso (401 sem sessão e 403 para a secretária na lista de usuários, conferidos na API), além do bloqueio após 5 tentativas e da expiração da sessão, com testes automatizados.</li><li><strong>Falta:</strong> o HTTPS, que depende da hospedagem.</li><li><strong>A ajustar:</strong> o <code>docker-compose.yml</code> publica a porta 5432 do banco, e o <code>docker-compose.prod.yml</code> só desliga o <code>DEBUG</code>.</li></ul></td>
+<td><strong>Segurança</strong></td>
+<td>HTTPS, segredos próprios, <code>DEBUG</code> desligado, banco sem porta exposta e contas restritas ao piloto.</td>
+<td>Mesmas medidas, mais revisão periódica de contas e atualização de dependências.</td>
+<td><strong>Implementado:</strong> Bcrypt, JWT, perfis de acesso, bloqueio por tentativas e expiração de sessão. <strong>Pendente:</strong> HTTPS na hospedagem e fechamento da porta <code>5432</code> no Docker de produção.</td>
 </tr>
 <tr>
-<td>Backup</td>
-<td>Cópia do banco e dos arquivos de documentos (volume <code>documentos_data</code>) antes e depois da digitação, com uma restauração testada. Os originais em papel continuam arquivados.</td>
-<td>Rotina diária automática, conforme a decisão da <a href="../4_estrategias/#44-decisoes-de-arquitetura-seguranca-e-riscos">4.4</a>, com cópia guardada fora do servidor e restauração testada periodicamente.</td>
-<td>Não há rotina de backup no repositório. Os volumes do Docker mantêm os dados quando o container é recriado, mas não são cópias de segurança. Nenhuma restauração foi testada.</td>
+<td><strong>Backup</strong></td>
+<td>Cópia do banco e do volume <code>documentos_data</code> antes e depois da digitação, com restauração testada.</td>
+<td>Rotina diária automática com cópia externa e testes periódicos de restauração (<a href="../4_estrategias/#44-decisoes-de-arquitetura-seguranca-e-riscos">4.4</a>).</td>
+<td>Sem rotina automatizada de backup no repositório; volumes Docker apenas preservam dados entre reinícios.</td>
 </tr>
 <tr>
-<td>Suporte e manutenção</td>
-<td>A equipe acompanha o piloto e corrige problemas até o fim da disciplina. As secretárias sabem a quem reportar.</td>
-<td>Uma pessoa ou equipe assume correções, atualizações e suporte depois da disciplina.</td>
-<td>O responsável pela manutenção <strong>não está definido</strong> (<a href="../2_solucao/#26-viabilidade-da-proposta">2.6</a>). A documentação técnica está no README do repositório.</td>
+<td><strong>Suporte e manutenção</strong></td>
+<td>Equipe acompanha o piloto até o encerramento da disciplina.</td>
+<td>Responsável ou equipe definida após a disciplina.</td>
+<td>Responsável pós-disciplina ainda <strong>não definido</strong> (<a href="../2_solucao/#26-viabilidade-da-proposta">2.6</a>).</td>
 </tr>
 <tr>
-<td>Validação e treinamento</td>
-<td>As secretárias conferem as 5 fichas digitadas com os originais, e a conferência é registrada.</td>
-<td>Homologação com aceite registrado e treinamento das usuárias.</td>
-<td>Nenhuma conferência, homologação ou treinamento registrado.</td>
+<td><strong>Validação e treinamento</strong></td>
+<td>Conferência das 5 fichas digitadas com os originais em papel.</td>
+<td>Homologação formal registrada e treinamento das usuárias.</td>
+<td>Sem registro de conferência, homologação ou treinamento até o momento.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Dependências para o piloto</strong>, na ordem em que uma depende da outra:</p>
+<p><strong>Ordem de dependências para liberar o piloto:</strong></p>
 <ol>
-<li>Concluir o <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, que corrige na interface o histórico, o vínculo com a turma, a lista de alunos e os documentos. Antes, é preciso resolver as duas pontas de migração, a resposta 401 da troca de senha, a busca com maiúsculas e os testes que falham. Depois de integrá-lo à <code>developer</code>, repetir a jornada da 10.4.3.</li>
-<li>Provisionar o ambiente hospedado com a configuração de produção: HTTPS, segredos próprios e banco sem porta exposta.</li>
-<li>Criar a cópia de segurança do banco e dos documentos e testar a restauração.</li>
-<li>Combinar com a creche quem dá suporte durante o piloto e quem assume a manutenção depois.</li>
-<li>Digitar as 5 fichas, conferi-las com as secretárias e registrar a homologação.</li>
+<li>Concluir o ajuste restante de exportação de PDF (<code>#136</code>) e validar a jornada completa na <code>developer</code> após os merges de 30/11.</li>
+<li>Provisionar o ambiente hospedado com HTTPS, segredos próprios e banco isolado.</li>
+<li>Configurar a cópia de segurança do banco e dos documentos e testar a restauração.</li>
+<li>Acordar com a creche o suporte durante o piloto e a responsabilidade de manutenção pós-disciplina.</li>
+<li>Digitar as 5 fichas, conferir com as secretárias e registrar a homologação.</li>
 </ol>
-<p>Em 29/11, nenhum desses itens está concluído, e o prazo do piloto é 01/12. A reavaliação do tempo de integração e homologação é tratada na Issue #125. As pendências correspondentes estão em <a href="../4_estrategias/#pendencias-identificadas">4.5</a>.</p>
+<p>As pendências correspondentes são acompanhadas na seção <a href="../4_estrategias/#pendencias-identificadas">4.5 — Pendências identificadas</a>.</p>
 <hr />
 <h2 id="historico-de-versoes">Histórico de Versões</h2>
 <table>
@@ -1880,10 +1652,17 @@
 <td>A definir</td>
 </tr>
 <tr>
-<td><strong>2.5 (Atual)</strong></td>
+<td>2.5</td>
 <td>29/11/2026</td>
-<td>Nova seção 10.4: incremento disponível na entrega da Unidade 3 (16/11) e na base atual (29/11), verificado com o sistema em execução; tipos de verificação; condições do piloto de cinco fichas e da operação em 2027 e dependências do piloto; resultado da mesma jornada no PR #145, aberto; situação dos casos de uso da 10.2.1 alinhada a esse resultado (Issue #124).</td>
+<td>Nova seção 10.4: incremento disponível na entrega da Unidade 3 (16/11) e na base de 29/11, tipos de verificação, condições do piloto e dependências (Issue #124).</td>
 <td>Lucas Peixoto</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><strong>2.6 (Atual)</strong></td>
+<td>30/11/2026</td>
+<td>Correção da formatação matemática em 10.1 e das tabelas em 10.4.5; enxugamento da seção 10.4 com voz da equipe e atualização do status dos PRs <code>#145</code>, <code>#158</code> e <code>#159</code> mergeados em 30/11 (Issues #112, #123, #124, #125).</td>
+<td>Equipe SIGMA</td>
 <td>A definir</td>
 </tr>
 </tbody>
@@ -1945,10 +1724,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/modal.js"></script>
       

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -999,6 +999,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -1006,7 +1062,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1559,19 +1643,75 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Backup</strong></td>
-<td style="text-align: left;">Rotina de backup diário do banco de dados via volumes do Docker.</td>
-<td style="text-align: left;">Mitiga a perda de dados em caso de falha no servidor.</td>
+<td style="text-align: left;">Rotina de backup lógico do PostgreSQL (<code>pg_dump</code>) e cópia dos arquivos anexados (<code>/app/uploads</code>, volume <code>documentos_data</code>), com cópia externa ao servidor e teste periódico de restauração em banco limpo.</td>
+<td style="text-align: left;">Mitiga a perda de dados em caso de falha no servidor e garante recuperabilidade (<code>RNF10</code>, <code>RNF11</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Hospedagem</strong></td>
-<td style="text-align: left;">Conteinerização com Docker.</td>
-<td style="text-align: left;">Garante que o sistema rode de forma idêntica em qualquer ambiente.</td>
+<td style="text-align: left;">Conteinerização com Docker. Durante a Transição/homologação, o sistema opera em <strong>ambiente de testes gratuito</strong> na Vercel (<code>https://sigma-req.vercel.app</code>) com HTTPS e proxy <code>/api/backend</code>; após a Transição, a equipe da Creche Estação Vida contratará o <strong>plano pago em nuvem de até US$ 5/mês (20 GB)</strong> já previsto em <a href="../2_solucao/#26-viabilidade-da-proposta">2.6</a> e <a href="../10_backlog/#1045-piloto-de-cinco-fichas-e-operacao-em-2027">10.4.5</a>, com desempenho superior e sem limitações de camada gratuita.</td>
+<td style="text-align: left;">Garante acesso remoto seguro às secretárias em ambiente padronizado e separa o ambiente de testes da hospedagem definitiva.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="441-mecanismos-de-seguranca-backup-e-verificacao-dos-rnfs">4.4.1 Mecanismos de segurança, backup e verificação dos RNFs</h3>
+<p>Para tornar os compromissos não funcionais verificáveis, relacionamos abaixo os mecanismos implementados, a forma de medição e os resultados obtidos no <strong>ambiente de testes hospedado</strong> (<code>https://sigma-req.vercel.app</code>, em <strong>30/11/2026</strong>) e na suíte automatizada (<code>tests/</code>). Vale destacar que as medições abaixo refletem a <strong>infraestrutura gratuita de testes</strong> utilizada na Transição; com a contratação do <strong>plano pago em nuvem de até US$ 5/mês</strong> pela Creche Estação Vida após a Transição (conforme <a href="../2_solucao/#26-viabilidade-da-proposta">2.6</a>), espera-se desempenho superior (sem <em>cold start</em> nem sobrecarga de proxy da camada gratuita).</p>
+<table>
+<thead>
+<tr>
+<th>RNF</th>
+<th>Métrica / Critério verificável</th>
+<th>Mecanismo e forma de verificação</th>
+<th>Resultado e evidência (30/11/2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RNF01 / RNF02</strong> (Acesso e privacidade)</td>
+<td>100% das rotas internas bloqueadas sem token válido (<code>401</code>) e rotas administrativas restritas ao perfil Administrador (<code>403</code>).</td>
+<td>JWT + Bcrypt + middleware de autenticação/perfis (<code>is_admin</code>), bloqueio por 5 tentativas (<code>RN16</code>) e expiração em 30 min (<code>RN17</code>). Verificado via <code>tests/test_security.py</code>, <code>tests/test_auth.py</code> e chamada HTTP sem token.</td>
+<td><strong>Atendido:</strong> <code>GET /api/backend/alunos</code> sem token retornou <code>401</code> (<code>332,8 ms</code>) em produção; regras de <code>401</code>/<code>403</code>, hash Bcrypt e bloqueio cobertos por testes Pytest.</td>
+</tr>
+<tr>
+<td><strong>RNF03 / RNF04</strong> (Integridade e auditoria)</td>
+<td>Toda criação/edição de card, ficha, documento ou senha registra operação e autor (<code>RF17</code>), sem salvar dados parciais em erro.</td>
+<td>Transações SQLAlchemy + tabela de operações (<code>operacao</code>) e histórico de campos. Verificado via <code>tests/test_historico_card.py</code>, <code>tests/test_historico_valores.py</code> e <code>tests/test_redefinir_senha.py</code>.</td>
+<td><strong>Atendido no backend:</strong> cobertura automatizada em Pytest; conferência visual integrada prevista na apresentação de <code>30/11</code>.</td>
+</tr>
+<tr>
+<td><strong>RNF05</strong> (Desempenho no login)</td>
+<td>Meta: <code>&lt; 2 s</code> sob conexão estável (<code>timeout</code> configurado em <code>10 s</code>, <code>FA02</code>).</td>
+<td>5 chamadas <code>POST /api/backend/auth/login</code> no ambiente de testes (<code>https://sigma-req.vercel.app/api/backend</code>).</td>
+<td><strong>Desvio registrado (<code>FA02</code>):</strong> <code>mín = 3,09 s</code>, <code>média = 3,81 s</code>, <code>máx = 6,52 s</code> (acima da meta de <code>2 s</code> devido ao ambiente de testes gratuito com proxy + Bcrypt, mas dentro do <code>timeout</code> de <code>10 s</code>; plano definitivo de até US$ 5/mês tende a eliminar essa latência).</td>
+</tr>
+<tr>
+<td><strong>RNF06</strong> (Busca de alunos)</td>
+<td>Meta: <code>&lt; 2 s</code> para 95% das requisições (<code>p95</code>).</td>
+<td>20 chamadas <code>GET /api/backend/alunos?pagina=1&amp;tamanho=20</code> em produção.</td>
+<td><strong>Atendido:</strong> <code>mín = 1,36 s</code>, <code>média = 1,43 s</code>, <strong><code>p95 = 1,75 s</code></strong>, <code>máx = 1,76 s</code> (<code>200 OK</code>).</td>
+</tr>
+<tr>
+<td><strong>RNF07</strong> (Busca de turmas e etapas)</td>
+<td>Meta: <code>&lt; 2 s</code> para 95% das requisições (<code>p95</code>).</td>
+<td>20 chamadas <code>GET /api/backend/turmas</code> e 20 chamadas <code>GET /api/backend/etapas</code> em produção.</td>
+<td><strong>Atendido:</strong> turmas <strong><code>p95 = 1,26 s</code></strong> (<code>máx = 1,27 s</code>); etapas <strong><code>p95 = 1,06 s</code></strong> (<code>máx = 1,19 s</code>), todas <code>200 OK</code>.</td>
+</tr>
+<tr>
+<td><strong>RNF08</strong> (Salvamento de ficha)</td>
+<td>Meta: <code>&lt; 5 s</code> para 95% dos salvamentos.</td>
+<td>Medição do <code>PUT /matriculas/{id}/...</code> em ambiente com dados de teste.</td>
+<td><strong>Pendente de medição</strong> em ambiente hospedado (não executado com escrita em produção para preservar a base da apresentação de <code>30/11</code>).</td>
+</tr>
+<tr>
+<td><strong>RNF09–RNF12</strong> (Disponibilidade, backup e retenção)</td>
+<td>Rotina de <code>pg_dump</code> + cópia de <code>/app/uploads</code> com restauração testada em banco limpo; retenção de dados conforme política da creche.</td>
+<td>Execução manual/agendada de <code>pg_dump</code> e validação de <code>psql</code>/<code>pg_restore</code> antes do piloto; definição de retenção em <code>RF15</code>.</td>
+<td><strong>Pendente de execução/registro:</strong> procedimento definido; restauração de backup e decisão final de retenção em <code>RF15</code> aguardando execução/validação de <code>30/11</code>.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="45-acompanhamento-das-iteracoes">4.5 Acompanhamento das Iterações</h2>
 <p>Esta seção registra o <strong>resultado</strong> de cada iteração. A numeração, o período, a fase e o escopo planejado são os do <a href="../6_cronograma/">6. Cronograma e Entregas</a>, que é a referência dos ciclos; as mudanças de plano estão em <a href="../6_cronograma/#replanejamentos">Replanejamentos</a>. Para cada iteração, a tabela informa o que foi realizado, as evidências de construção e verificação, a avaliação interna e a validação registradas e a decisão de continuidade ou de replanejamento.</p>
-<p>A situação das funcionalidades segue as <a href="../9_dor_dod/#situacoes-utilizadas-no-acompanhamento-das-iteracoes">situações definidas no DoD (9.2)</a>. Quando uma etapa do ciclo não tem registro (ata, teste, revisão), a tabela diz <strong>sem registro</strong>, em vez de presumir que ela ocorreu. Levantamento feito em 29/11/2026 a partir do repositório (branches <code>developer</code> e <code>docs</code>), das issues e das <a href="../../reunioes/ata1/">atas de reunião</a>.</p>
+<p>A situação das funcionalidades segue as <a href="../9_dor_dod/#situacoes-utilizadas-no-acompanhamento-das-iteracoes">situações definidas no DoD (9.2)</a>. Quando uma etapa do ciclo não tem registro (ata, teste, revisão), a tabela diz <strong>sem registro</strong>, em vez de presumir que ela ocorreu. Levantamento feito em 29/11/2026 a partir do repositório (branches <code>developer</code> e <code>docs</code>), das issues e das <a href="../../reunioes/">atas de reunião</a>.</p>
 <h3 id="451-resultados-por-iteracao">4.5.1 Resultados por iteração</h3>
 <table>
 <thead>
@@ -1589,7 +1729,7 @@
 <td style="text-align: left;"><strong>1</strong> (13/08 a 08/09)</td>
 <td style="text-align: left;">Documento de Visão e Rich Picture entregues em 07/09.</td>
 <td style="text-align: left;"><a href="../../versoes/">Versões arquivadas v1</a>.</td>
-<td style="text-align: left;">Reunião de levantamento com a diretora em 24/08 (<a href="../../reunioes/ata1/">ata</a>).</td>
+<td style="text-align: left;">Reunião de levantamento com a diretora em 24/08 (<a href="../../reunioes/unidade1/">ata</a>).</td>
 <td style="text-align: left;">Sem decisão registrada; a Iteração 2 seguiu o cronograma.</td>
 <td style="text-align: left;">Gabriel Octacilio, João Rolim, Jorge Vásquez, Bryan, Pedro Luca</td>
 </tr>
@@ -1597,7 +1737,7 @@
 <td style="text-align: left;"><strong>2</strong> (09/09 a 29/09)</td>
 <td style="text-align: left;">Requisitos documentados (v2.0, 24/09) e matriz de priorização.</td>
 <td style="text-align: left;"><a href="../../versoes/v2/8_requisitos/">Requisitos v2.0</a>, <a href="../../atividades/atividade_2/">Atividade 2</a>.</td>
-<td style="text-align: left;">Reunião interna de priorização com o monitor em 23/09 (<a href="../../reunioes/ata1/">ata</a>).</td>
+<td style="text-align: left;">Reunião interna de priorização com o monitor em 23/09 (<a href="../../reunioes/ata1/#__tabbed_1_1">ata</a>).</td>
 <td style="text-align: left;">Matriz de priorização ajustada após feedback (ajustes publicados em 12/10); proposta de MVP levada à cliente na Iteração 3.</td>
 <td style="text-align: left;">Equipe SIGMA</td>
 </tr>
@@ -1612,7 +1752,7 @@
 <tr>
 <td style="text-align: left;"><strong>4</strong> (20/10 a 29/10)</td>
 <td style="text-align: left;"><strong>Sem registro no repositório</strong> (nenhum commit entre 13/10 e 29/10). O trabalho do período foi apresentado em 30/10: primeira versão dos protótipos (Figma), solução de exportação em PDF (Jinja2 + WeasyPrint) e diagrama do banco em andamento.</td>
-<td style="text-align: left;">Apresentações registradas na <a href="../../reunioes/ata1/">ata de 30/10</a>.</td>
+<td style="text-align: left;">Apresentações registradas na <a href="../../reunioes/unidade3/#__tabbed_1_1">ata de 30/10</a>.</td>
 <td style="text-align: left;">A reunião interna de 30/10 avaliou esses resultados e planejou o ciclo seguinte.</td>
 <td style="text-align: left;">Decisões de 30/10: dois perfis de acesso, entidade <code>Usuario</code>, SQLAlchemy com migrações, branches e PRs para a <code>developer</code>, testes com Pytest obrigatórios no backend. A preparação do ambiente passou para a Iteração 5.</td>
 <td style="text-align: left;">Jorge Vásquez (protótipos), Gabriel Octacilio (PDF), João Rolim (banco)</td>
@@ -1621,7 +1761,7 @@
 <td style="text-align: left;"><strong>5</strong> (30/10 a 05/11)</td>
 <td style="text-align: left;">Estrutura do repositório e dos testes: <strong>estrutura criada</strong>. UC01 e UC02: <strong>interface iniciada</strong> (telas com mocks). Catálogo Unificado publicado. Backend de UC01, UC02 e UC04 (meta do ciclo) e adiantamento do backend de UC06: <strong>não iniciados</strong> no período.</td>
 <td style="text-align: left;">Commits <code>6b12574</code>, <code>ea24ba0</code> (30/10), <code>09a5f3e</code>, <code>3ba3173</code>, <code>85b737f</code>, <code>11edec2</code>, <code>108f8ac</code> (02/11), <code>0bad795</code> (04/11); telas integradas depois pelo <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>.</td>
-<td style="text-align: left;">Planejamento do ciclo em 30/10; <strong>análise dos protótipos</strong> com a representante da creche em 04/11, com resultado "protótipo validado" (<a href="../../reunioes/ata1/">ata de 04/11</a>).</td>
+<td style="text-align: left;">Planejamento do ciclo em 30/10; <strong>análise dos protótipos</strong> com a representante da creche em 04/11, com resultado "protótipo validado" (<a href="../../reunioes/unidade3/#__tabbed_1_2">ata de 04/11</a>).</td>
 <td style="text-align: left;">Em 04/11: iniciar o backend (Lucas Peixoto e Pedro Luca) com meta de produto funcional até 10/11. O backend de UC01, UC02 e UC06 passou para a Iteração 6; o do UC04 teve a estrutura de banco nas Iterações 6 e 7 e foi implementado na Iteração 8.</td>
 <td style="text-align: left;">Gabriel Octacilio, Jorge Vásquez, Pedro Luca</td>
 </tr>
@@ -1651,16 +1791,16 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>9</strong> (27/11 a 01/12)</td>
-<td style="text-align: left;"><strong>Em andamento.</strong> Até 29/11: UC05 <strong>implementada</strong> no backend, com a tela criada, mas ainda sem enviar os arquivos ao backend real; UC07 e busca do UC08 <strong>implementadas</strong> no backend; filtro de status e total de cards na busca e troca da própria senha no backend (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">PR #153</a>); tela do histórico de edições, ligação do termo de compromisso e do cadastro de alunos às rotas reais. Homologação, migração piloto, backup e implantação: <strong>sem registro</strong>.</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/140">#140</a> (27/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">#142</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">#148</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">#149</a> (28/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">#153</a> (29/11), com testes Pytest nos PRs de backend; issues #136, #138, #139 e #141.</td>
-<td style="text-align: left;">Demonstração técnica da jornada em 29/11, com o sistema em execução: login, usuários, estrutura escolar, card, fichas e PDFs funcionam pela tela; histórico, vínculo com a turma e documentos não; a busca funciona em parte (<a href="../10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a>). Sem homologação até 29/11.</td>
-<td style="text-align: left;">Corrigir as divergências de contrato e registrar os testes antes da homologação (ver pendências).</td>
+<td style="text-align: left;"><strong>Em andamento.</strong> Em 30/11: concluídas na <code>developer</code> as integrações de <code>UC05</code>, <code>UC07</code>, <code>UC08</code>, histórico do <code>UC04</code> e redefinição de senha (<code>PR #145</code>), ajustes visuais (<code>PR #158</code>) e padronização de templates das fichas (<code>PR #159</code>). Resta ajustar o nome do arquivo PDF na exportação (<code>#136</code>). Homologação, migração piloto, backup e implantação: <strong>sem registro</strong>.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/140">#140</a> (27/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">#142</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">#148</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">#149</a> (28/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">#153</a> (29/11); <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">#145</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/158">#158</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/159">#159</a> (30/11), com testes Pytest nos PRs de backend.</td>
+<td style="text-align: left;">Demonstração técnica iniciada em 29/11 (<a href="../10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a>); pendente nova execução completa após os merges de 30/11 e homologação com a cliente.</td>
+<td style="text-align: left;">Validar a jornada completa na <code>developer</code>, concluir <code>#136</code> e registrar as evidências de DoD e homologação.</td>
 <td style="text-align: left;">Jorge Vásquez, Gabriel Octacilio, Bryan, Pedro Luca, Lucas Peixoto</td>
 </tr>
 </tbody>
 </table>
-<h3 id="452-situacao-de-cada-caso-de-uso-do-mvp-29112026">4.5.2 Situação de cada caso de uso do MVP (29/11/2026)</h3>
-<p>Um PR, uma tabela ou uma tela mostram avanço, mas não comprovam sozinhos que a capacidade de negócio funciona de ponta a ponta. Por isso a tabela separa backend, frontend, integração e validação. Nenhum caso de uso tem registro de testes de integração ou de regressão, portanto nenhum chegou a "integrada e verificada". A coluna de integração traz também o resultado da demonstração técnica de 29/11, em que a jornada foi executada com o sistema em funcionamento (<a href="../10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a>).</p>
+<h3 id="452-situacao-de-cada-caso-de-uso-do-mvp-30112026">4.5.2 Situação de cada caso de uso do MVP (30/11/2026)</h3>
+<p>Separamos o acompanhamento entre backend, frontend, integração e validação porque um PR ou uma tela isolados não comprovam o funcionamento de ponta a ponta. Como ainda não há registro formal de testes de integração ou regressão nos documentos de DoD, nenhum caso de uso atingiu a situação <em>"integrada e verificada"</em>.</p>
 <table>
 <thead>
 <tr>
@@ -1677,61 +1817,60 @@
 <td style="text-align: left;"><a href="../casos-uso/uc01/">UC01</a> — Autenticação</td>
 <td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/55">PR #55</a>, com testes</td>
 <td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/43">PR #43</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td style="text-align: left;">Integração via Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>), interrompida de 15/11 a 20/11; login e perfis demonstrados em 29/11; sem registro de teste integrado</td>
+<td style="text-align: left;">Integração via Docker (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/65">PR #65</a>); login e perfis demonstrados em 29/11; sem registro formal de teste integrado</td>
 <td style="text-align: left;">Checklist funcional (<a href="../registros-dod/">registros de DoD</a>)</td>
 <td style="text-align: left;">Implementada</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc02/">UC02</a> — Usuários</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>, com testes</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td style="text-align: left;">Cadastro demonstrado em 29/11; sem registro de teste integrado</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/61">PR #61</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">#153</a></td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">#145</a></td>
+<td style="text-align: left;">Cadastro demonstrado em 29/11 e redefinição de senha integrada em 30/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>); sem registro formal de teste integrado</td>
 <td style="text-align: left;">Checklist funcional</td>
 <td style="text-align: left;">Implementada</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc04/">UC04</a> — Fichas de matrícula</td>
-<td style="text-align: left;">PRs #93, #94, #97, #98, #99, #111, #128, #130 e #133, com testes</td>
-<td style="text-align: left;">PRs #43, #71, #78, #95, #96, #106, #127, #135 e #140</td>
-<td style="text-align: left;">Card, cinco fichas e PDFs demonstrados em 29/11. <strong>Histórico de edições com divergência de contrato</strong>, confirmada em 29/11 (422 por período e paginação com nomes diferentes; tela do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/135">PR #135</a> × rota do <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/133">PR #133</a>); correção no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, aberto</td>
+<td style="text-align: left;">PRs #93, #94, #97–#99, #111, #128, #130, #133, #159</td>
+<td style="text-align: left;">PRs #43, #71, #78, #95, #96, #106, #127, #135, #140, #145</td>
+<td style="text-align: left;">Card, fichas e PDFs demonstrados em 29/11; histórico integrado em 30/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>). Pendente ajuste no nome do PDF exportado (<code>#136</code>)</td>
 <td style="text-align: left;">Protótipo analisado em 04/11; sistema implementado ainda não avaliado</td>
-<td style="text-align: left;">Implementada; integração do histórico pendente</td>
+<td style="text-align: left;">Implementada e integrada; ajuste de PDF pendente</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc05/">UC05</a> — Documentos digitais</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>, com testes</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">PR #142</a></td>
-<td style="text-align: left;"><strong>A tela não envia os arquivos</strong>: o serviço de documentos do frontend bloqueia as chamadas quando o backend real está em uso (confirmado em 29/11). As rotas funcionam pela API. Correção no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, aberto</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/149">PR #149</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">#153</a></td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/142">PR #142</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">#145</a></td>
+<td style="text-align: left;">Integração concluída em 30/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>); pendente validação pós-merge e decisão da creche sobre <code>RF15</code></td>
 <td style="text-align: left;">Não avaliado</td>
-<td style="text-align: left;">Implementada no backend (após o code freeze); integração pendente</td>
+<td style="text-align: left;">Implementada e integrada; pendente validação</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc06/">UC06</a> — Estrutura escolar</td>
 <td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/57">PR #57</a>, com testes e revisão aprovada</td>
 <td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/60">PR #60</a></td>
-<td style="text-align: left;">Cadastro de etapa e turma demonstrado em 29/11; sem registro de teste integrado</td>
+<td style="text-align: left;">Cadastro de etapa e turma demonstrado em 29/11; sem registro formal de teste integrado</td>
 <td style="text-align: left;">Checklist funcional</td>
 <td style="text-align: left;">Implementada</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc07/">UC07</a> — Alocação em turmas</td>
 <td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>, com testes</td>
-<td style="text-align: left;">Modal de vínculo (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>)</td>
-<td style="text-align: left;"><strong>Divergência de contrato</strong>: a tela envia <code>turmaId</code> e a rota exige <code>id_turma</code> (confirmada em 29/11: 422). Correção no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, aberto</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">#145</a></td>
+<td style="text-align: left;">Integração concluída em 30/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>); pendente revalidação em tela</td>
 <td style="text-align: left;">Não avaliado</td>
-<td style="text-align: left;">Implementada no backend; integração pendente</td>
+<td style="text-align: left;">Implementada e integrada; pendente validação</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../casos-uso/uc08/">UC08</a> — Consulta</td>
-<td style="text-align: left;">Busca no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>, com testes</td>
-<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">PR #71</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/129">PR #129</a></td>
-<td style="text-align: left;">Busca por nome e filtro de status demonstrados em 29/11 (status compatível desde o <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">PR #153</a>). <strong>Divergem</strong>: identificador do aluno (link "Abrir card" quebrado), data de nascimento, total de cards, filtro por turma e tamanho da página. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, aberto, corrige todos, exceto o total de cards</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/148">PR #148</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/153">#153</a></td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/53">PR #53</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/71">#71</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/129">#129</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">#145</a></td>
+<td style="text-align: left;">Integração concluída em 30/11 (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>); pendente conferir em tela o total de cards e a busca com maiúsculas</td>
 <td style="text-align: left;">Não avaliado</td>
-<td style="text-align: left;">Implementada; integração parcial</td>
+<td style="text-align: left;">Implementada e integrada; pendente validação</td>
 </tr>
 </tbody>
 </table>
-<p>As divergências de contrato foram identificadas em 29/11 pela leitura do código da <code>developer</code> (serviços do frontend e rotas do backend) e confirmadas no mesmo dia com o sistema em execução (<a href="../10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a>). A execução também mostrou o bloqueio da tela de documentos e as divergências da lista de alunos. Todas precisam ser corrigidas e verificadas com um teste do fluxo completo.</p>
 <h3 id="453-registro-das-etapas-do-ciclo">4.5.3 Registro das etapas do ciclo</h3>
 <p>O <a href="../6_cronograma/#ciclo-de-cada-iteracao">ciclo de cada iteração</a> e a <a href="../7_interacao/">seção 7</a> preveem planejamento, avaliação interna e validação ao final das iterações. Os registros existentes são:</p>
 <table>
@@ -1771,7 +1910,7 @@
 </tbody>
 </table>
 <h3 id="pendencias-identificadas">Pendências identificadas</h3>
-<p>A classificação abaixo é uma proposta, a ser confirmada pela equipe. Pendências impeditivas permanecem visíveis até serem resolvidas.</p>
+<p>Mantemos abaixo o acompanhamento das pendências técnicas e de documentação em aberto, classificadas quanto ao impacto para a entrega:</p>
 <table>
 <thead>
 <tr>
@@ -1782,58 +1921,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Testes integrados e de regressão do MVP (nenhum registro)</td>
-<td>Impeditiva para "integrada e verificada" e para a homologação</td>
-<td>Iteração 9, antes da homologação</td>
+<td>Testes automatizados de frontend, revisão por pares registrada nos PRs, medição de <code>RNF08</code> (<code>&lt; 5 s</code>) e execução de backup/restauração (<code>pg_dump</code>)</td>
+<td>Impeditiva para "integrada e verificada" e conclusão técnica plena</td>
+<td>Medir <code>RNF08</code> e validar restauração antes do piloto; manter acompanhamento nos <a href="../registros-dod/">registros de DoD</a> e na <a href="#441-mecanismos-de-seguranca-backup-e-verificacao-dos-rnfs">seção 4.4.1</a></td>
 </tr>
 <tr>
-<td>Divergências entre frontend e backend, confirmadas com o sistema em execução em 29/11 (<a href="../10_backlog/#1043-jornada-no-incremento-atual-29112026">10.4.3</a>): histórico de edições (PR #135 × PR #133; correção no PR #145, aberto), alocação (PR #71 × PR #148), lista e busca (identificador do aluno, data de nascimento, total de cards, filtro por turma e tamanho da página; PR #129 × PR #148) e tela de documentos que não chama o backend (PR #142). O PR #145, aberto, corrige quase todas, mas antes de ser integrado precisa resolver as duas pontas de migração (o Docker não sobe), a resposta 401 da troca de senha (encerra a sessão) e a busca com maiúsculas (<a href="../10_backlog/#correcoes-em-andamento-no-pr-145">10.4.3</a>)</td>
-<td>Impeditiva: RF17, a alocação e o anexo de documentos são fluxos essenciais do MVP e do piloto</td>
-<td>Concluir e integrar o PR #145 na Iteração 9 e repetir a jornada da 10.4.3, registrando o teste de cada fluxo</td>
+<td>Ajustes finais no código pós-merge do <code>PR #145</code>: padrão de nome na exportação de PDF (<code>#136</code>) e revalidação em tela do total de cards e busca com maiúsculas (<code>UC08</code>)</td>
+<td>Impeditiva para o fechamento técnico do MVP</td>
+<td>Concluir <code>#136</code> na <code>developer</code> e validar a jornada completa</td>
 </tr>
 <tr>
-<td>Registros de DoD de UC04, UC05, UC07 e UC08 (não existem) e evidências complementares de UC01, UC02 e UC06 (testes, integração, revisão e RNFs)</td>
-<td>Impeditiva para a conclusão técnica</td>
-<td>Preencher os <a href="../registros-dod/">registros de DoD</a></td>
+<td>Homologação com a representante da creche (apresentação de <code>30/11</code>), migração piloto (5 fichas) e definição do responsável pela manutenção pós-disciplina</td>
+<td>Impeditiva para a Transição e operação em 2027</td>
+<td>Registrar aceite da apresentação de <code>30/11</code> e formalizar manutenção com a creche (<a href="../10_backlog/#1045-piloto-de-cinco-fichas-e-operacao-em-2027">10.4.5</a>)</td>
 </tr>
 <tr>
-<td>Homologação com a representante, migração piloto (5 fichas) e verificação de backup e restauração</td>
-<td>Impeditiva para a Transição</td>
-<td>Iteração 9 (até 01/12); tempo disponível reavaliado na Issue #125</td>
-</tr>
-<tr>
-<td>Ambiente hospedado com configuração de produção: HTTPS, segredos próprios do ambiente e banco sem porta exposta (hoje o <code>docker-compose.yml</code> publica a porta 5432)</td>
-<td>Impeditiva para o piloto, que usa dados reais</td>
-<td>Iteração 9 (ver <a href="../10_backlog/#1045-piloto-de-cinco-fichas-e-operacao-em-2027">10.4.5</a>)</td>
-</tr>
-<tr>
-<td>Responsável pela manutenção e pelo suporte após a disciplina</td>
-<td>Impeditiva para a operação em 2027; para o piloto, basta definir o suporte durante a disciplina</td>
-<td>Confirmar com a cliente até o aceite (ver <a href="../2_solucao/#26-viabilidade-da-proposta">2.6</a>)</td>
-</tr>
-<tr>
-<td>Tratamento do arquivo anterior na substituição de documentos (UC05, RF15)</td>
-<td>Não impeditiva para anexar e baixar; define o comportamento final de RF15</td>
-<td>Decisão da creche (ver <a href="../casos-uso/uc05/">UC05</a>)</td>
-</tr>
-<tr>
-<td>Protótipos que divergem das decisões vigentes: card "Ativo" com fichas pendentes (o sistema usa "Pendente"), texto da regra de senha e remoção do arquivo anterior na substituição de documentos</td>
-<td>Não impeditiva</td>
-<td>Atualizar no Figma e exportar de novo (ver <a href="../casos-uso/#prototipos-e-validacao">Protótipos e validação</a>)</td>
-</tr>
-<tr>
-<td>Telas apresentadas à cliente em 04/11 não registradas na ata</td>
-<td>Não impeditiva</td>
-<td>Transcrever da gravação as telas e os comentários (ver <a href="../../reunioes/ata1/">ata de 04/11</a>)</td>
-</tr>
-<tr>
-<td>Mensagens de erro do frontend com acentos corrompidos e situação da moradia, na ficha socioeconômica, que aparece preenchida mas segue vazia ao salvar</td>
-<td>Não impeditiva</td>
-<td>Corrigir junto com as divergências de contrato</td>
+<td>Documentação pós-apresentação de <code>30/11</code>: registrar resultado da validação, decisão final de retenção em <code>RF15</code> (<code>UC05</code>), transcrição das telas de <code>04/11</code> e sincronização do Figma</td>
+<td>Não impeditiva para execução do piloto; necessária para fechamento documental</td>
+<td>Atualizar <a href="../../reunioes/unidade3/#__tabbed_1_4">ata de 30/11</a>, <a href="../casos-uso/uc05/#10-aplicacao-do-dor">DoR do UC05</a> e imagens do Figma (<a href="../casos-uso/#prototipos-e-validacao">Protótipos e validação</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Resolvidas desde a versão anterior: backend e tela do histórico de edições (issues #103 e #109; PRs #133 e #135), integração das fichas do UC04 (issue #110; PR #140) e implementação de anexar, substituir e baixar documentos (issues #138 e #141; PRs #149 e #142). Na versão 3.4 (Issue #118): valor do timeout do login registrado no UC01 (10 segundos, conforme a implementação) e nome "Pendente" para o estado anterior à ativação, adotado na implementação (PR #128). A verificação integrada dessas entregas continua nas pendências acima. Na versão 3.5 (Issue #124): divergências confirmadas com o sistema em execução e ampliadas com a lista de alunos e a tela de documentos; incluídos o ambiente hospedado, o responsável pela manutenção e os defeitos de mensagens.</p>
+<p>Resolvidas desde a versão anterior: integração na <code>developer</code> do histórico de edições (<code>UC04</code>), alocação em turmas (<code>UC07</code>), envio de documentos (<code>UC05</code>), redefinição de senha (<code>UC02</code>) e ajustes de contrato da busca (<code>UC08</code>) via <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145">PR #145</a>, além dos ajustes visuais (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/158">PR #158</a>) e padronização das fichas (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/159">PR #159</a>).</p>
 <hr />
 <h2 id="historico-de-versoes">Histórico de Versões</h2>
 <table>
@@ -1918,10 +2027,17 @@
 <td>A definir</td>
 </tr>
 <tr>
-<td><strong>3.5 (Atual)</strong></td>
+<td>3.5</td>
 <td>29/11/2026</td>
-<td>Resultado da demonstração técnica de 29/11 (seção 10.4) levado ao acompanhamento: interrupção da integração de 15/11 a 20/11 na Iteração 7; Iteração 9 com o PR #153 e a demonstração; 4.5.2 corrigida (a tela de documentos não chama o backend) e com as divergências confirmadas; pendências do ambiente hospedado, da manutenção e de mensagens; situação das correções do PR #145, aberto (Issue #124).</td>
+<td>Resultado da demonstração técnica de 29/11 levado ao acompanhamento e tabela de pendências ampliada (Issue #124).</td>
 <td>Lucas Peixoto</td>
+<td>A definir</td>
+</tr>
+<tr>
+<td><strong>3.6 (Atual)</strong></td>
+<td>30/11/2026</td>
+<td>Atualização de 4.5.2 e pendências após os merges dos PRs <code>#145</code>, <code>#158</code> e <code>#159</code> na <code>developer</code>; ajuste de voz para a equipe e inclusão das pendências de documentação na tabela (Issues #113, #124).</td>
+<td>Equipe SIGMA</td>
 <td>A definir</td>
 </tr>
 </tbody>
@@ -1983,10 +2099,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/modal.js"></script>
       

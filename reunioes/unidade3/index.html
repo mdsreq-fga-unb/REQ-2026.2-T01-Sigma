@@ -1,0 +1,1381 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação de requisitos de software para o projeto SIGMA">
+      
+      
+        <meta name="author" content="Equipe SIGMA">
+      
+      
+      
+        <link rel="prev" href="../ata1/">
+      
+      
+        <link rel="next" href="../../doc-visao/casos-uso/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Unidade 3 — Construção e Transição (30/10 a 30/11) - SIGMA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atas-de-reuniao-unidade-3-construcao-e-transicao" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="SIGMA" class="md-header__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SIGMA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unidade 3 — Construção e Transição (30/10 a 30/11)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SIGMA" class="md-nav__button md-logo" aria-label="SIGMA" data-md-component="logo">
+      
+  <img src="../../assets/logo-dark.png" alt="logo">
+
+    </a>
+    SIGMA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e Projeto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão do Produto e Projeto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/1_cenarioAtual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Cenário Atual do Cliente e do Negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/2_solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Solução Proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/3_intervencao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Intervenção Social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/4_estrategias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Estratégias de engenharia de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/5_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/6_cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Cronograma e entregas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/7_interacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Interação entre Equipe e Cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/8_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 Catálogo Unificado de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/9_dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 DoR & DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/10_backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/11_licoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 Lições Aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/registros-dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 Registros de DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atividades/atividade_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atividades/atividade_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atividade 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atividades/atividade_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    atividade 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ata1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Especificação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doc-visao/casos-uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Casos de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videos/entrega-videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega de vídeos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="atas-de-reuniao-unidade-3-construcao-e-transicao">Atas de Reunião — Unidade 3 (Construção e Transição)</h1>
+<p>Registros das reuniões técnicas, validações de protótipo, <em>walkthrough</em> do sistema e homologação da Unidade 3, em ordem cronológica.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">30/10/2026 — [Interna] Alinhamento técnico (Ciclo 5)</label><label for="__tabbed_1_2">04/11/2026 — [Cliente] Validação do protótipo de telas</label><label for="__tabbed_1_3">16/11/2026 — [Cliente] Walkthrough do sistema (UC01, UC02, UC06)</label><label for="__tabbed_1_4">30/11/2026 — [Cliente] Apresentação final do sistema e UAT</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<h1 id="ata-alinhamento-tecnico-e-inicio-do-desenvolvimento-ciclo-5">Ata: Alinhamento Técnico e Início do Desenvolvimento (Ciclo 5)</h1>
+<p><strong>Tipo:</strong> Reunião Interna · <strong>Data:</strong> 30/10/2026 · <strong>Duração:</strong> ~1h08min<br />
+<strong>Tema:</strong> definição de tecnologias (exportação PDF, ORM), modelagem de dados inicial, perfis de acesso e fluxo de desenvolvimento (branches/PRs) para o início da codificação do backend e frontend.<br />
+<strong>Link do vídeo:</strong> <a href="https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FCall%20with%20Bryan%20and%205%20others-20261030_093246-Meeting%20Recording%2Emp4&amp;referrer=Teams%2ETEAMS-ELECTRON&amp;referrerScenario=RecapOpenInStreamButton%2Eview">Gravação da reunião</a></p>
+<h2 id="participantes">Participantes</h2>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gabriel Vieira Octacilio Pinheiro (condutor)</td>
+<td>Representante de desenvolvimento e time</td>
+</tr>
+<tr>
+<td>Pedro Luca Rocha Manera</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Lucas Peixoto Rodrigues</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>João Gabriel Rolim Veiga</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Jorge Andres Vasquez Vega</td>
+<td>Equipe de desenvolvimento (prototipação)</td>
+</tr>
+<tr>
+<td>Bryan Smith Rodrigues Cavalcante</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pautas">Pautas</h2>
+<ul>
+<li><strong>Exportação de PDF (Jinja2 + WeasyPrint):</strong> Gabriel apresentou a solução técnica para a exportação das fichas em PDF. A abordagem utiliza Jinja2 para renderizar templates HTML com dados dinâmicos e WeasyPrint para converter o HTML em PDF. Foram discutidas rotas para visualização e download do arquivo, além da possibilidade de assinatura via Gov.br (ou impressão e digitalização para quem não tem acesso digital). O protótipo de template foi validado.</li>
+<li><strong>Validação da prototipação (Figma):</strong> Jorge apresentou a primeira versão da prototipação. A equipe elogiou o resultado. Foram levantadas decisões provisórias a validar: login via e-mail/senha, perfil único vs. múltiplos perfis, e a necessidade de adicionar um campo para escolha do tipo de usuário (Administrador ou Secretaria) no fluxo de cadastro.</li>
+<li><strong>Definição de perfis de acesso:</strong> A equipe decidiu que haverá <strong>dois perfis</strong>: <strong>Administrador</strong> (pode criar/excluir outros perfis e realizar todos os fluxos) e <strong>Secretaria</strong> (apenas funções operacionais, sem gerenciar usuários). O perfil de "Coordenação" citado no Figma será tratado como sinônimo de Administrador. A modelagem será feita com um campo booleano (<code>is_admin</code>) na entidade <code>Usuario</code>.</li>
+<li><strong>Modelagem de dados (Entidade Usuário):</strong> Definiu-se que a entidade <code>Usuario</code> terá os campos: <code>id</code> (PK sequencial), <code>nome</code>, <code>email</code> (único), <code>senha</code> e <code>is_admin</code> (booleano). O <code>id</code> foi incluído para facilitar buscas e o histórico de edições. Não será utilizado CPF.</li>
+<li><strong>Tecnologia de ORM e Banco de Dados:</strong> A equipe utilizará <strong>SQLAlchemy</strong> como ORM, com migrations (provavelmente Alembic) para criação e alteração das tabelas. Discutiu-se que a modelagem será feita via código Python (classes), e não por um SGBD externo. A conexão com o banco será configurada via variáveis de ambiente (<code>.env</code>).</li>
+<li><strong>Casos de Uso priorizados (Ciclo 5):</strong> A equipe alinhou que o foco inicial será o <strong>UC01 (Gerenciar Autenticação)</strong> e o <strong>UC02 (Gerenciar Usuários Administrativos)</strong>. O backend desses casos é considerado simples e pode ser iniciado imediatamente. Como o backend é rápido, a equipe também pretende adiantar o <strong>UC06 (Gerenciar Estrutura Escolar - Turmas e Etapas)</strong>, que não depende de outros cadastros. O <strong>UC04 (Gerenciar Fichas de Matrícula)</strong> também foi citado como parte do escopo do ciclo.</li>
+<li><strong>Aplicação do DoD (Definition of Done):</strong> Revisou-se o DoD acordado. Alguns critérios não se aplicam a casos de uso (ex.: "critérios de aceitação" são do caso de uso, não do DoD). A validação com a cliente será feita em reunião específica. A equipe se comprometeu a aplicar o DoD aos casos de uso desenvolvidos.</li>
+<li><strong>Fluxo de desenvolvimento (Git):</strong> Ficou definido que:<ol>
+<li>Cada desenvolvedor criará uma <strong>branch</strong> a partir da <code>developer</code> com nome autoexplicativo (ex.: <code>feat/usuarios-turmas-etapas</code>).</li>
+<li>O desenvolvimento ocorrerá nessa branch.</li>
+<li>Ao final do ciclo, será aberto um <strong>PR (Pull Request)</strong> para a <code>developer</code>.</li>
+<li>Após testes, a <code>developer</code> será mergeada na <code>main</code> (ou branch principal) por Gabriel.</li>
+</ol>
+</li>
+<li><strong>Testes unitários:</strong> Gabriel solicitou que os desenvolvedores backend já escrevam <strong>testes unitários</strong> usando <strong>Pytest</strong>. A meta é cobrir 100% das funções, conforme orientação do professor. A equipe pode usar IA para auxiliar na geração dos testes.</li>
+<li><strong>Prazos e cronograma:</strong> A equipe está no <strong>Ciclo 5</strong>, com prazo até <strong>05/11</strong>. A meta é concluir os casos de uso 1, 2 e 4 até essa data. Para as <strong>issues do monitor</strong> (correções), a meta é <strong>07/11</strong> (sábado), com cada membro pegando no mínimo 2 issues para revisar.</li>
+</ul>
+<h2 id="decisoes">Decisões</h2>
+<ol>
+<li><strong>Exportação de PDF:</strong> adotar a stack <strong>Jinja2 + WeasyPrint</strong>, com templates HTML customizados para cada ficha. A assinatura será via Gov.br ou impressão/digitalização.</li>
+<li><strong>Perfis de acesso:</strong> implementar <strong>dois perfis</strong> (Administrador e Secretaria), modelados como um campo booleano <code>is_admin</code> na entidade <code>Usuario</code>. O Administrador pode gerenciar usuários; a Secretaria, não.</li>
+<li><strong>Modelagem da entidade <code>Usuario</code>:</strong> campos <code>id</code> (PK), <code>nome</code>, <code>email</code> (único), <code>senha</code> e <code>is_admin</code>. CPF não será utilizado.</li>
+<li><strong>ORM e banco:</strong> utilizar <strong>SQLAlchemy</strong> com migrations para o banco de dados. A modelagem é feita via classes Python, sem necessidade de desenhar tabelas manualmente em SGBD.</li>
+<li><strong>Escopo do Ciclo 5:</strong> focar no backend do <strong>UC01 (Autenticação)</strong> e <strong>UC02 (Gerenciar Usuários)</strong>, e adiantar o <strong>UC06 (Turmas e Etapas)</strong>, que é independente. O <strong>UC04 (Fichas)</strong> também integra o escopo.</li>
+<li><strong>Fluxo de Git:</strong> branches por funcionalidade a partir da <code>developer</code>, PRs ao final do ciclo, e merge para a branch principal somente após testes.</li>
+<li><strong>Testes unitários:</strong> obrigatórios para o backend, com <strong>Pytest</strong> e meta de 100% de cobertura.</li>
+<li><strong>Issues do monitor:</strong> cada membro deve pegar no mínimo <strong>2 issues</strong> para corrigir até <strong>07/11</strong>. As correções devem ser comunicadas no grupo.</li>
+<li><strong>DoD:</strong> aplicar o Definition of Done acordado, desconsiderando critérios que não se aplicam a casos de uso. A validação com a cliente será feita em reunião separada.</li>
+<li><strong>Reunião de validação com a cliente:</strong> Gabriel agendará uma reunião com a Letícia para validar a prototipação e os casos de uso de forma justificativa (não apenas "gostei/não gostei"), conforme orientação do professor.</li>
+</ol>
+<h2 id="tarefas-realizadas">Tarefas realizadas</h2>
+<ul>
+<li>Foi apresentada a solução de exportação de PDF (Jinja2 + WeasyPrint), conduziu as decisões de modelagem e fluxo de Git, e organizará as issues no GitHub.</li>
+<li>Foi apresentada a prototipação no Figma e concedido acesso de edição à equipe; Jorge ficou responsável por adicionar o campo de tipo de usuário no fluxo de cadastro.</li>
+<li>Também houve contribuição com a definição do ORM (SQLAlchemy), explicação sobre migrations e reforço da necessidade de testes unitários.</li>
+<li>João informou que já estava trabalhando no diagrama de banco (Draw.io) e se comprometeu a declarar as entidades <code>Usuario</code>, <code>Turma</code> e <code>Etapa</code> no código.</li>
+<li>Lucas participou das decisões e confirmou que iniciaria o desenvolvimento no dia seguinte (31/10).</li>
+</ul>
+<h2 id="pendencias">Pendências</h2>
+<ul>
+<li><strong>Gabriel:</strong> criar as issues de backend e frontend no GitHub, organizar a estrutura de pastas do repositório e enviar o arquivo <code>.zip</code> com o exemplo de backend para João.</li>
+<li><strong>Jorge:</strong> adicionar o campo de seleção de perfil (Administrador/Secretaria) no modal de cadastro de usuário no Figma.</li>
+<li><strong>João:</strong> finalizar o diagrama de banco e iniciar a declaração das entidades <code>Usuario</code>, <code>Turma</code> e <code>Etapa</code> no código (SQLAlchemy).</li>
+<li><strong>Pedro Lucas e Lucas Peixoto:</strong> iniciar o desenvolvimento do backend do UC01 e UC02.</li>
+<li><strong>Bryan e Jorge:</strong> iniciar o desenvolvimento do frontend das telas de login e cadastro de usuário, seguindo o Figma.</li>
+<li><strong>Equipe:</strong> corrigir as issues do monitor até <strong>07/11</strong> e escrever testes unitários (Pytest).</li>
+<li><strong>Gabriel:</strong> agendar reunião com a cliente para validação da prototipação e dos casos de uso.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<h1 id="ata-validacao-do-prototipo-e-alinhamento-para-inicio-do-backend">Ata: Validação do Protótipo e Alinhamento para Início do Backend</h1>
+<p><strong>Tipo:</strong> Reunião com a Cliente · <strong>Data:</strong> 04/11/2026 · <strong>Duração:</strong> ~55 min (parte do tempo foi conversa informal, omitida desta ata).<br />
+<strong>Tema:</strong> validação da prototipação das telas com a cliente e alinhamento para início do desenvolvimento do backend.<br />
+<strong>Link do vídeo:</strong> <a href="https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261104%5F194626%2DMeeting%20Recording%2Emp4&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2Efee94704%2D3f9c%2D4bf6%2Db694%2Deb1c112b5345">Gravação da reunião</a></p>
+<h2 id="participantes_1">Participantes</h2>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gabriel Vieira Octacilio Pinheiro (condutor)</td>
+<td>Representante de desenvolvimento e time</td>
+</tr>
+<tr>
+<td>Letícia Pretto</td>
+<td>Cliente/representante da creche</td>
+</tr>
+<tr>
+<td>Lucas Peixoto Rodrigues</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>João Gabriel Rolim Veiga</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Jorge Vasquez</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pautas_1">Pautas</h2>
+<ul>
+<li><strong>Prototipação concluída:</strong> Gabriel informou que as telas do sistema já foram desenhadas e apresentou a prototipação à cliente.</li>
+<li><strong>Início do backend:</strong> Gabriel perguntou se a equipe (Pedro Lucas e Lucas Peixoto) já podia iniciar o desenvolvimento do backend com base nos tipos de dados definidos.</li>
+<li><strong>Compartilhamento de material técnico:</strong> Gabriel mencionou o envio do arquivo <code>.zip</code> com modelagem do banco, esquemas e rotas até a controller, além de dois arquivos Markdown explicativos.</li>
+<li><strong>Prazo:</strong> meta de entregar o produto funcional até o dia 10/11.</li>
+<li><strong>Canal de comunicação:</strong> dúvidas sobre desenvolvimento devem ser enviadas no WhatsApp ou no grupo.</li>
+</ul>
+<h2 id="objeto-e-tipo-da-validacao">Objeto e tipo da validação</h2>
+<ul>
+<li><strong>Objeto avaliado:</strong> análise da prototipação concluída das telas do sistema, não o sistema implementado.</li>
+<li><strong>Recorte aprovado anteriormente:</strong> o MVP já havia sido aprovado em 06/10/2026 (<a href="../../doc-visao/10_backlog/">Validação do MVP</a>).</li>
+<li><strong>Participantes registrados:</strong> Gabriel Vieira Octacilio Pinheiro, Letícia Pretto, Lucas Peixoto Rodrigues, João Gabriel Rolim Veiga e Jorge Vasquez.</li>
+<li><strong>Resultado registrado:</strong> protótipo validado pela cliente.</li>
+<li><strong>Detalhes não recuperáveis desta ata:</strong> a ata não enumera todos os fluxos examinados, comentários individuais ou versões específicas das telas.</li>
+</ul>
+<h2 id="decisoes_1">Decisões</h2>
+<ol>
+<li><strong>Backend pode ser iniciado</strong> com base nos tipos de dado já definidos na prototipação.</li>
+<li><strong>Gabriel enviará o <code>.zip</code></strong> com modelagem de banco, esquemas e rotas para Lucas Peixoto e Pedro Lucas.</li>
+<li><strong>Lucas Peixoto e Pedro Lucas</strong> ficam responsáveis por iniciar o backend.</li>
+<li><strong>Prazo de entrega:</strong> dia 10/11.</li>
+<li><strong>Comunicação de dúvidas</strong> deve ser feita no WhatsApp ou no grupo.</li>
+</ol>
+<h2 id="tarefas-realizadas_1">Tarefas realizadas</h2>
+<ul>
+<li>Apresentação do protótipo concluído à cliente e alinhamento do início do backend com a equipe.</li>
+<li>A cliente validou o protótipo apresentado.</li>
+<li>Os responsáveis pelo backend confirmaram o início da implementação.</li>
+</ul>
+<h2 id="pendencias_1">Pendências</h2>
+<ul>
+<li><strong>Gabriel:</strong> enviar o <code>.zip</code> com modelagem do banco, esquemas e rotas para Lucas Peixoto e Pedro Lucas.</li>
+<li><strong>Lucas Peixoto e Pedro Lucas:</strong> iniciar o desenvolvimento do backend.</li>
+<li><strong>Equipe:</strong> buscar a entrega do produto funcional até o dia 10/11.</li>
+</ul>
+<h2 id="relacao-com-os-prototipos-complemento-de-29112026">Relação com os protótipos (complemento de 29/11/2026)</h2>
+<ul>
+<li><strong>Telas apresentadas:</strong> a ata não lista as telas. As figuras publicadas nos casos de uso foram exportadas do Figma em 14/11/2026, depois desta reunião.</li>
+<li><strong>Ajustes decorrentes:</strong> nenhum ajuste de tela foi registrado nesta reunião. O único ajuste de protótipo registrado em ata é o campo de tipo de conta no cadastro de usuário, pedido na reunião interna de 30/10/2026.</li>
+<li><strong>Diferenças conhecidas:</strong> as diferenças entre o protótipo e as decisões vigentes estão em <a href="../../doc-visao/casos-uso/#prototipos-e-validacao">Protótipos e validação</a>.</li>
+<li><strong>Para completar o registro:</strong> transcrever da gravação quais telas e fluxos foram mostrados e os comentários da cliente.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<h1 id="registro-walkthrough-pelo-sistema-e-checklists-funcionais-uc01-uc02-uc06">Registro: Walkthrough pelo Sistema e Checklists Funcionais (UC01, UC02, UC06)</h1>
+<p><strong>Tipo:</strong> Validação com a Cliente · <strong>Data:</strong> 16/11/2026<br />
+<strong>Tema:</strong> demonstração (<em>walkthrough</em>) pelo sistema implementado na Iteração 6 para autenticação (<code>UC01</code>), gerenciamento de usuários (<code>UC02</code>) e estrutura escolar (<code>UC06</code>), com validação dos checklists funcionais.<br />
+<strong>Evidências:</strong> <a href="../../doc-visao/registros-dod/">Registros de DoD e Checklists Funcionais</a></p>
+<h2 id="objeto-e-resultado">Objeto e resultado</h2>
+<ul>
+<li><strong>Objeto avaliado:</strong> funcionalidades implementadas na Iteração 6 (<code>UC01</code>, <code>UC02</code> e <code>UC06</code>) em execução.</li>
+<li><strong>Resultado:</strong> checklists funcionais validados com a representante da creche em 16/11/2026 (PDFs publicados nos registros de DoD).</li>
+<li><strong>Pendência complementar:</strong> vincular aos registros de DoD as evidências técnicas de testes de integração e verificação dos RNFs.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<h1 id="registro-apresentacao-do-sistema-completo-e-homologacao-uat">Registro: Apresentação do Sistema Completo e Homologação (UAT)</h1>
+<p><strong>Tipo:</strong> Reunião com a Cliente (Agendada) · <strong>Data:</strong> 30/11/2026<br />
+<strong>Tema:</strong> apresentação final do sistema completo integrado na branch <code>developer</code> (após os PRs <code>#145</code>, <code>#158</code> e <code>#159</code>) para validação dos fluxos de <code>UC04</code>, <code>UC05</code>, <code>UC07</code> e <code>UC08</code> e encaminhamento da homologação/piloto.</p>
+<h2 id="pauta-prevista">Pauta prevista</h2>
+<ul>
+<li>Demonstração completa da jornada de matrícula pela interface (<code>UC01</code>, <code>UC02</code>, <code>UC04</code>, <code>UC05</code>, <code>UC06</code>, <code>UC07</code> e <code>UC08</code>).</li>
+<li>Definição final com a cliente sobre retenção ou remoção do arquivo anterior na substituição de documentos (<code>UC05</code>, <code>RF15</code>).</li>
+<li>Coleta de aceite/homologação (UAT) e definição de suporte/manutenção para o piloto de 5 fichas.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/modal.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-caminho.js"></script>
+      
+    
+  </body>
+</html>

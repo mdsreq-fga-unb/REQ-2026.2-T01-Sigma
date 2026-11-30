@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -836,6 +836,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -843,7 +899,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1066,6 +1150,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#61-diagrama-de-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Diagrama de Atividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#7-regras-de-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1153,7 +1248,7 @@
 <li>O sistema solicita a confirmação do salvamento. (RN15, FA05)</li>
 <li>O ator confirma a operação. </li>
 <li>O sistema valida todos os campos obrigatórios, o vínculo com turma/etapa e verifica se não há conflitos de duplicidade. (RN02, RN06, RN07, FE01, FE02)</li>
-<li>O sistema registra o card do aluno e as fichas preenchidas no banco de dados em menos de 5 segundos para 95% dos salvamentos. (RNF08, RNF01, FE04)</li>
+<li>O sistema registra o card do aluno e as fichas preenchidas no banco de dados (meta de desempenho: menos de 5 segundos para 95% dos salvamentos). (RNF08, RNF01, FE04)</li>
 <li>O sistema altera o status da matrícula para ativa (mediante fichas completas e vínculo com turma/etapa) e exibe mensagem de sucesso. (RN01, RN02, RN03)</li>
 </ol>
 <p><strong>Sequência entre cadastro, preenchimento das fichas, vínculo com turma e ativação da matrícula (decisão registrada em 26/11/2026, alinhada ao protótipo):</strong></p>
@@ -1228,6 +1323,33 @@
 <li>Caso a persistência ultrapasse o tempo esperado de 5 segundos, o sistema exibe o indicativo <em>"A operação está demorando mais que o esperado"</em> e disponibiliza a opção de <strong>cancelar</strong> para tentar novamente ou continuar aguardando. (RNF08)</li>
 <li>Se o ator optar por cancelar ou ocorrer falha definitiva de conexão/erro no banco, o sistema interrompe a operação sem salvar dados parciais e exibe mensagem orientando a tentar novamente.</li>
 </ol>
+<h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
+<p>O diagrama a seguir representa os fluxos do <strong>recorte do MVP</strong> deste caso de uso: o fluxo principal de cadastro e preenchimento de fichas (<code>FP01</code>), a edição de fichas (<code>FA01</code>), a consulta ao histórico (<code>FA04</code>), a geração de PDF para assinatura (<code>FA05</code>) e as exceções <code>FE01</code> a <code>FE04</code>. <strong>Recorte:</strong> os fluxos <code>FA02</code> (Inativar Matrícula, <code>RF11</code>) e <code>FA03</code> (Reativar Matrícula, <code>RF12</code>) pertencem ao <strong>Pós-MVP</strong> e não integram o fluxo principal desta entrega. Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo.</p>
+<pre class="mermaid-caminho"><code>flowchart TD
+    inicio(( )) --&gt; e1["Acessar 'Novo Aluno' ou card existente"]
+    e1 --&gt; dc1{"Ação no card"}
+    dc1 -- "Novo cadastro (FP01)" --&gt; e2["Preencher dados, selecionar turma e salvar"]
+    e2 --&gt; d1{"Campos válidos e&lt;br/&gt;sem duplicidade? (RN06/RN07)"}
+    d1 -- não --&gt; fe12["FE01/FE02 - Exibir erros&lt;br/&gt;e impedir salvamento"]
+    d1 -- sim --&gt; d2{"Conexão e&lt;br/&gt;persistência OK? (RNF08)"}
+    d2 -- não --&gt; fe04["FE04 - Alerta de lentidão&lt;br/&gt;ou falha de salvamento"]
+    d2 -- sim --&gt; s1["Registrar card como 'Pendente'&lt;br/&gt;ou 'Ativo' se 5 fichas completas (RN03)"]
+    s1 --&gt; fim((( )))
+    dc1 -- "Editar ficha (FA01)" --&gt; d3{"Matrícula ativa&lt;br/&gt;ou pendente? (RN10)"}
+    d3 -- "inativa" --&gt; fe03["FE03 - Bloquear edição&lt;br/&gt;(reativação apenas Pós-MVP)"]
+    d3 -- sim --&gt; e3["Alterar ficha e confirmar salvamento (RN15)"]
+    e3 --&gt; s2["Gravar alteração e histórico (RF17)"]
+    s2 --&gt; fim
+    dc1 -- "Consultar histórico (FA04)" --&gt; s3["Listar edições por usuário e data (RF17)"]
+    s3 --&gt; fim
+    dc1 -- "Exportar PDF (FA05)" --&gt; s4["Gerar PDF da ficha para impressão/assinatura"]
+    s4 --&gt; fim
+
+    classDef ponto fill:#1a202c,stroke:#94a3b8
+    class inicio,fim ponto
+    class e1,e2,e3 cls_cp
+    class s1,s2,s3,s4 cls_uc
+    class fe12,fe03,fe04 cls_pos</code></pre>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
 <thead>
@@ -1336,7 +1458,7 @@
 <tr>
 <td><a href="../../8_requisitos/#req-rnf08">RNF08</a></td>
 <td>Tempo de Resposta para Salvar Ficha</td>
-<td>Garante salvamento em menos de 5 segundos para 95% das operações.</td>
+<td>Define a meta de desempenho de salvamento em menos de 5 segundos para 95% das operações (desvios pontuais não caracterizam falha de conexão).</td>
 </tr>
 </tbody>
 </table>
@@ -1494,7 +1616,7 @@
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figuras 1 a 15 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>Seção 9 deste arquivo (Figuras 1 a 15 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/unidade3/#__tabbed_1_2">ata</a>).</td>
 <td><strong>Registro histórico (19/10/2026):</strong> <em>Pendente de evidência</em> (protótipos ainda não concluídos nem validados à época). <strong>Reavaliação (05/11/2026):</strong> <em>Atendido</em> após 04/11 (ata não lista telas individuais, ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>). A situação "Ativo" das Figuras 2, 4 e 10 diverge da <code>RN03</code> (aviso na seção 9).</td>
 </tr>
 <tr>
@@ -1596,10 +1718,10 @@ essenciais ou contradições impeditivas em aberto.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/modal.js"></script>
       

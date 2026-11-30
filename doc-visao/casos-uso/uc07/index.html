@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -836,6 +836,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice de Reuniões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 1 — Concepção (24/08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../reunioes/ata1/" class="md-nav__link">
         
   
@@ -843,7 +899,35 @@
   <span class="md-ellipsis">
     
   
-    Reunião unidade 2
+    Unidade 2 — Elaboração (23/09 a 12/10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reunioes/unidade3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidade 3 — Construção e Transição (30/10 a 30/11)
   
 
     
@@ -1066,6 +1150,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#61-diagrama-de-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Diagrama de Atividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#7-regras-de-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1145,11 +1240,11 @@
 <ol>
 <li>O ator acessa a funcionalidade de alocação de alunos.</li>
 <li>O ator pesquisa o aluno desejado informando o nome completo ou parcial. (FE01)</li>
-<li>O sistema retorna os resultados correspondentes em menos de 2 segundos para 95% das requisições. (RNF06)</li>
+<li>O sistema retorna os resultados correspondentes (meta de desempenho: menos de 2 segundos para 95% das requisições). (RNF06)</li>
 <li>O ator seleciona o card de aluno a ser alterado.</li>
 <li>O sistema exibe a turma e a etapa atuais do aluno e confirma que a matrícula está ativa. (RN03, RN10, FE06)</li>
 <li>O ator pesquisa ou seleciona a nova turma.</li>
-<li>O sistema retorna as turmas disponíveis em menos de 2 segundos para 95% das requisições. (RNF07)</li>
+<li>O sistema retorna as turmas disponíveis (meta de desempenho: menos de 2 segundos para 95% das requisições). (RNF07)</li>
 <li>O sistema valida se a turma e a etapa de destino estão ativas e se a turma escolhida é diferente da atual. (RN11, FE02, FE03)</li>
 <li>O ator seleciona a opção "Salvar" ou "Confirmar". (FA01, FE04)</li>
 <li>O sistema registra a vinculação do aluno à turma no banco de dados. (RN02, FE05)</li>
@@ -1216,6 +1311,27 @@
 <li>O sistema identifica o status da matrícula. (RN10)</li>
 <li>O sistema impede a alocação ou a transferência e informa que a turma só pode ser definida ou alterada em matrículas que não estejam inativas.</li>
 </ol>
+<h2 id="61-diagrama-de-atividades">6.1 Diagrama de Atividades</h2>
+<p>O diagrama a seguir representa <strong>todos os fluxos</strong> deste caso de uso (integralmente no MVP): a alteração de turma de matrícula ativa (<code>FP01</code>), as buscas auxiliares de aluno (<code>FA01</code>) e de turma (<code>FA02</code>) e os fluxos de exceção (<code>FE01</code> a <code>FE06</code>). Ações do ator aparecem em azul, ações do sistema em verde e exceções/alternativos em amarelo.</p>
+<pre class="mermaid-caminho"><code>flowchart TD
+    inicio(( )) --&gt; e1["Acessar alocação/transferência e buscar aluno (FA01)"]
+    e1 --&gt; d1{"Aluno localizado?&lt;br/&gt;(FE01)"}
+    d1 -- não --&gt; fe01["FE01 - Nenhum aluno encontrado"]
+    d1 -- sim --&gt; d2{"Matrícula ativa?&lt;br/&gt;(RN02 / RN10)"}
+    d2 -- não --&gt; fe06["FE06 - Bloquear: matrícula não ativa"]
+    d2 -- sim --&gt; e2["Buscar e selecionar turma destino (FA02)"]
+    e2 --&gt; d3{"Turmas disponíveis e&lt;br/&gt;destino diferente? (FE02/FE03)"}
+    d3 -- não --&gt; fe23["FE02/FE03 - Sem turmas ou&lt;br/&gt;mesma turma atual"]
+    d3 -- sim --&gt; d4{"Campos válidos e&lt;br/&gt;gravação OK? (FE04/FE05)"}
+    d4 -- não --&gt; fe45["FE04/FE05 - Campos obrigatórios&lt;br/&gt;ou falha ao registrar alocação"]
+    d4 -- sim --&gt; s1["Atualizar vínculo de turma e&lt;br/&gt;registrar operação (RF13)"]
+    s1 --&gt; fim((( )))
+
+    classDef ponto fill:#1a202c,stroke:#94a3b8
+    class inicio,fim ponto
+    class e1,e2 cls_cp
+    class s1 cls_uc
+    class fe01,fe06,fe23,fe45 cls_pos</code></pre>
 <h2 id="7-regras-de-negocio">7. Regras de Negócio</h2>
 <table>
 <thead>
@@ -1296,12 +1412,12 @@
 <tr>
 <td><a href="../../8_requisitos/#req-rnf06">RNF06</a></td>
 <td>Tempo de Resposta ao Buscar Aluno</td>
-<td>Retorna informações do aluno em menos de 2s para 95% das buscas.</td>
+<td>Define a meta de desempenho de retorno de informações do aluno em menos de 2 segundos para 95% das buscas.</td>
 </tr>
 <tr>
 <td><a href="../../8_requisitos/#req-rnf07">RNF07</a></td>
 <td>Tempo de Resposta para Buscar Turmas</td>
-<td>Retorna informações de turmas em menos de 2s para 95% das buscas.</td>
+<td>Define a meta de desempenho de retorno de informações de turmas em menos de 2 segundos para 95% das buscas.</td>
 </tr>
 </tbody>
 </table>
@@ -1375,7 +1491,7 @@
 <td>DOR05</td>
 <td>Quando houver impacto na interface, existe protótipo ou wireframe suficientemente detalhado e validado para orientar os fluxos selecionados?</td>
 <td>☑ Atendido</td>
-<td>Seção 9 deste arquivo (Figura 1 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/ata1/">ata</a>).</td>
+<td>Seção 9 deste arquivo (Figura 1 — Figma) e análise da prototipação com a representante da creche em 04/11/2026 (<a href="../../../reunioes/unidade3/#__tabbed_1_2">ata</a>).</td>
 <td>A ata registra a prototipação como validada, mas não lista as telas apresentadas (ver <a href="../#prototipos-e-validacao">Protótipos e validação</a>).</td>
 </tr>
 <tr>
@@ -1476,10 +1592,10 @@ essenciais ou contradições impeditivas em aberto.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/modal.js"></script>
       
