@@ -11,6 +11,7 @@
   --color-primary-dark-muted: rgba(255, 255, 255, 0.72);
   --color-primary-dark-hover: rgba(255, 255, 255, 0.08);
   --color-primary-dark-border: rgba(255, 255, 255, 0.14);
+  --color-cloud: rgba(255, 255, 255, 0.28);
 
   --color-bg: #f4f6fb;
   --color-surface: #ffffff;
@@ -61,6 +62,7 @@
   --color-primary-hover: #6690f3;
   --color-primary-contrast: #ffffff;
   --color-primary-dark: #0e1f4a;
+  --color-cloud: rgba(255, 255, 255, 0.07);
 
   --color-bg: #0b1222;
   --color-surface: #141d31;

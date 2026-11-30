@@ -10,36 +10,39 @@
   color: var(--color-primary-dark-contrast);
 }
 
-.panel > :not(.circle) {
+/* Conteúdo acima das nuvens decorativas. */
+.panel > :not(.cloud) {
   position: relative;
 }
 
-.circle {
+.cloud {
   position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
+  height: auto;
   pointer-events: none;
 }
 
-.circleTop {
-  width: 420px;
-  height: 420px;
-  top: -110px;
-  right: -170px;
+.cloudTop {
+  width: 260px;
+  top: 100px;
+  right: -60px;
 }
 
-.circleBottom {
-  width: 360px;
-  height: 360px;
-  bottom: -150px;
-  left: -150px;
+.cloudSmall {
+  width: 110px;
+  top: 150px;
+  left: 50px;
 }
 
-.circleSmall {
-  width: 124px;
-  height: 124px;
-  right: 18px;
-  bottom: 88px;
+.cloudBottomLeft {
+  width: 240px;
+  bottom: 84px;
+  left: -70px;
+}
+
+.cloudBottomRight {
+  width: 150px;
+  bottom: 64px;
+  right: 30px;
 }
 
 .content {

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { IconLayers, IconLogOut, IconMoon, IconSun, IconUser, IconUsers } from "@/components/ui/Icons";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
+import { Cloud } from "./Cloud";
 import { Logo } from "./Logo";
 import { UserCard } from "./UserCard";
 import styles from "./Sidebar.module.css";
@@ -29,6 +30,9 @@ export function Sidebar() {
 
   return (
     <aside className={styles.sidebar}>
+      <Cloud className={`${styles.cloud} ${styles.cloudSmall}`} />
+      <Cloud className={`${styles.cloud} ${styles.cloudRight}`} />
+      <Cloud className={`${styles.cloud} ${styles.cloudLeft}`} />
       <Logo subtitle="Creche Estação Vida" />
 
       <nav className={styles.nav} aria-labelledby="menu-titulo">
