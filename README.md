@@ -10,10 +10,11 @@
 
 ## Acessar o produto
 
-Link: https://sigma-req.vercel.app/login
+**Link:** https://sigma-req.vercel.app/login
+
 **Credenciais especiais para o teste do professor:**
-usuário: email_professor@email.com
-senha: Senha_professor123!
+- **usuário:** email_professor@email.com
+- **senha:** Senha_professor123!
 
 ## Acessar Documentação
 
