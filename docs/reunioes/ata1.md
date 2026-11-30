@@ -212,7 +212,7 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - *Equipe:* *descobrir* o que o professor espera de "mapa" e "itens de trabalho".
     - *Equipe:* *retomar* a reunião depois do almoço, terminar a seção 10 e *gravar* o vídeo de apresentação da entrega.
 
-=== " 30/10/2026 - Reunião interna: alinhamento técnico e revisão do protótipo "
+=== "30/10/2026 - Alinhamento técnico e início do desenvolvimento (Ciclo 5)"
     # Ata: Alinhamento Técnico e Início do Desenvolvimento (Ciclo 5)
 
     **Tema:** definição de tecnologias (exportação PDF, ORM), modelagem de dados inicial, perfis de acesso e fluxo de desenvolvimento (branches/PRs) para o início da codificação do backend e frontend.
@@ -334,7 +334,16 @@ Tópico referente às reuniões que aconteceram durante o período da segunda un
     - **Equipe:** entregar o produto funcional até o dia 10.
     - **Equipe:** comunicar dúvidas de desenvolvimento no WhatsApp ou no grupo.
 
-=== "12/10/2026 - Ensaio da apresentação da Unidade 2 (gravação)"
+    ## Relação com os protótipos (complemento de 29/11/2026)
+
+    Complemento incluído na revisão da Issue #118. O registro original acima não foi alterado.
+
+    - **Telas apresentadas:** a ata não lista as telas. As figuras publicadas nos casos de uso foram exportadas do Figma em 14/11/2026, depois desta reunião, e não há registro de que sejam a mesma versão apresentada. A validação vale para a prototipação como um todo.
+    - **Ajustes decorrentes:** nenhum ajuste de tela foi registrado nesta reunião. O único ajuste de protótipo registrado em ata é o campo de tipo de conta no cadastro de usuário, pedido na reunião interna de 30/10/2026.
+    - **Diferenças conhecidas:** as diferenças entre o protótipo e as decisões vigentes estão em [Protótipos e validação](../doc-visao/casos-uso/index.md#prototipos-e-validacao).
+    - **Para completar o registro:** transcrever da gravação quais telas e fluxos foram mostrados e os comentários da cliente sobre cada um.
+
+=== "12/10/2026 - Ensaio da apresentação da Unidade 2"
 
     # Ata: Ensaio/Apresentação da Unidade 2 — Requisitos, DoR/DoD, Backlog e Casos de Uso
 

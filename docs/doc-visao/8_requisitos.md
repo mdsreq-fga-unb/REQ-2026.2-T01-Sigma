@@ -235,7 +235,7 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP1, CP2, CP8</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1, OE.2, OE.3</a></span>
       </div>
       <p class="catalogo-card__desc">
-        Cadastrar cards de alunos, preencher fichas socioeconômicas e termos escolares, editar dados, registrar histórico e exigir confirmação de salvamento.
+        Cadastrar cards de alunos, preencher fichas socioeconômicas e termos escolares, editar dados, registrar histórico e exigir confirmação de salvamento. <strong>MVP:</strong> <code>FP01</code>, <code>FA01</code>, <code>FA04</code>, <code>FA05</code>; <strong>Pós-MVP:</strong> inativação e reativação (<code>FA02</code>, <code>FA03</code>).
       </p>
       <div class="catalogo-card__attributes">
         <div class="catalogo-card__row">
@@ -244,8 +244,8 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
             <button type="button" class="chip chip--rf" data-modal-id="RF08" title="Clique para ver detalhes do RF08">RF08</button>
             <button type="button" class="chip chip--rf" data-modal-id="RF09" title="Clique para ver detalhes do RF09">RF09</button>
             <button type="button" class="chip chip--rf" data-modal-id="RF10" title="Clique para ver detalhes do RF10">RF10</button>
-            <button type="button" class="chip chip--rf" data-modal-id="RF11" title="Clique para ver detalhes do RF11">RF11</button>
-            <button type="button" class="chip chip--rf" data-modal-id="RF12" title="Clique para ver detalhes do RF12">RF12</button>
+            <button type="button" class="chip chip--rf" data-modal-id="RF11" title="Pós-MVP: Inativar matrícula (FA02)">RF11 (Pós-MVP)</button>
+            <button type="button" class="chip chip--rf" data-modal-id="RF12" title="Pós-MVP: Reativar matrícula (FA03)">RF12 (Pós-MVP)</button>
             <button type="button" class="chip chip--rf" data-modal-id="RF17" title="Clique para ver detalhes do RF17">RF17</button>
           </div>
         </div>
@@ -329,15 +329,15 @@ O painel a seguir apresenta os Casos de Uso do sistema, indicando o vínculo com
         <span><a href="../2_solucao/#23-caracteristicas-de-produto">CP7 - Turmas e Etapas</a></span> • <span><a href="../2_solucao/#22-objetivos-especificos-oe-do-produto">OE.1 - Organização Administrativa</a></span>
       </div>
       <p class="catalogo-card__desc">
-        Cadastrar novas etapas de ensino e turmas da creche, vincular turmas às suas respectivas etapas e gerenciar inativações com histórico.
+        Cadastrar novas etapas de ensino e turmas já vinculadas às suas respectivas etapas no MVP (<code>RF18</code>, <code>RF24</code>); operação separada de vínculo (<code>RF20</code>) e inativações (<code>RF19</code>) permanecem no Pós-MVP.
       </p>
       <div class="catalogo-card__attributes">
         <div class="catalogo-card__row">
           <span class="catalogo-card__label">Requisitos Funcionais (RF)</span>
           <div class="catalogo-card__chips">
             <button type="button" class="chip chip--rf" data-modal-id="RF18" title="Clique para ver detalhes do RF18">RF18 - Cadastrar Etapa</button>
-            <button type="button" class="chip chip--rf" data-modal-id="RF19" title="Clique para ver detalhes do RF19">RF19 - Inativar</button>
-            <button type="button" class="chip chip--rf" data-modal-id="RF20" title="Clique para ver detalhes do RF20">RF20 - Vincular</button>
+            <button type="button" class="chip chip--rf" data-modal-id="RF19" title="Pós-MVP: Inativar turma/etapa (FA04)">RF19 - Inativar (Pós-MVP)</button>
+            <button type="button" class="chip chip--rf" data-modal-id="RF20" title="Pós-MVP: Vincular turma à etapa separadamente (FA03)">RF20 - Vincular (Pós-MVP)</button>
             <button type="button" class="chip chip--rf" data-modal-id="RF24" title="Clique para ver detalhes do RF24">RF24 - Cadastrar Turma</button>
           </div>
         </div>
