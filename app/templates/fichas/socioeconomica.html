@@ -4,6 +4,9 @@
 {# ( ) ou (X), como no formulário impresso #}
 {% macro marca(marcado) %}<span class="marca">({{ "X" if marcado else " " }})</span>{% endmacro %}
 
+{# Linhas do quadro familiar quando ninguém foi informado (igual ao papel) #}
+{% set linhas_padrao = ["Pai", "Mãe", "Irmãos", "", "", "Outros", ""] %}
+
 {% block titulo %}Ficha Socioeconômica{% endblock %}
 
 {% block conteudo %}
@@ -31,7 +34,7 @@
 
     <div class="l">
       <span class="rot">Nº do NIS:</span><span class="v f2">{{ aluno.nis }}</span>
-      <span class="rot">ID</span><span class="v">{{ aluno.id }}</span>
+      <span class="rot">ID</span><span class="v f2">{{ aluno.id }}</span>
       <span class="rot">Data de nascimento:</span><span class="v f2">{{ aluno.data_nasc }}</span>
     </div>
 
@@ -47,7 +50,7 @@
 
     <p class="texto racas">
       Cor/Raça:
-      {% for r in aluno.racas %}<span>{{ marca(r.marcado) }} {{ r.rotulo }}</span>{% endfor %}
+      {% for r in aluno.racas %}<span>{{ marca(r.marcado) }} {{ r.rotulo }}</span> {% endfor %}
     </p>
 
     <div class="l">
@@ -98,11 +101,21 @@
     </div>
     <div class="opcao">{{ marca(moradia.situacao == "OCUPACAO_IRREGULAR") }} Ocupação Irregular</div>
 
-    <div class="pergunta">2) Qual o meio de transporte utilizado no percurso residência e creche?</div>
+    <div class="pergunta" style="margin-top: 0.5mm;">2) Qual o meio de transporte utilizado no percurso residência e creche?</div>
     <div class="opcao">{{ marca(transporte.meio == "NENHUM_A_PE_BICICLETA") }} Nenhum, a pé ou bicicleta</div>
     <div class="opcao">{{ marca(transporte.meio == "CARONA") }} Carona</div>
     <div class="opcao">{{ marca(transporte.meio == "TRANSPORTE_COLETIVO") }} Transporte coletivo (ônibus, fretado)</div>
     <div class="opcao">{{ marca(transporte.meio == "CARRO_MOTO_PROPRIO") }} Carro ou motocicleta próprio</div>
+
+    <div class="pergunta recuo" style="margin-top: 0.5mm;">
+      3) Relacionar no quadro abaixo todas as pessoas que fazem parte do núcleo familiar da criança,
+      especificando no espaço reservado a “Observações” as seguintes situações:
+    </div>
+    <ul class="regras">
+      <li>No caso de pais separados: informar se a separação é legalizada e tempo de separação</li>
+      <li>No caso de falecimento (pais): informar há quanto tempo.</li>
+      <li class="azul">Em caso de aposentadoria ou desemprego: informar a última função exercida e há quanto tempo</li>
+    </ul>
   </div>
 
   {{ rodape(logo) }}
@@ -112,17 +125,7 @@
 <div class="pagina">
   {{ cabecalho(logo) }}
 
-  <div class="moldura">
-    <div class="pergunta" style="margin-top: 0;">
-      3) Relacionar no quadro abaixo todas as pessoas que fazem parte do núcleo familiar da criança,
-      especificando no espaço reservado a “Observações” as seguintes situações:
-    </div>
-    <ul class="regras">
-      <li>No caso de pais separados: informar se a separação é legalizada e tempo de separação</li>
-      <li>No caso de falecimento (pais): informar há quanto tempo.</li>
-      <li>Em caso de aposentadoria ou desemprego: informar a última função exercida e há quanto tempo</li>
-    </ul>
-
+  <div class="moldura" style="padding-top: 2mm;">
     <table>
       <thead>
         <tr>
@@ -135,16 +138,26 @@
         </tr>
       </thead>
       <tbody>
-        {% for f in familiares %}
-        <tr>
-          <td class="comp">{{ f.componente }}</td>
-          <td>{{ f.idade }}</td>
-          <td>{{ f.estado_civil }}</td>
-          <td>{{ f.escolaridade }}</td>
-          <td>{{ f.profissao }}</td>
-          <td>{{ f.renda_mensal }}</td>
-        </tr>
-        {% endfor %}
+        {% if familiares %}
+          {% for f in familiares %}
+          <tr>
+            <td class="comp">{{ f.componente }}</td>
+            <td>{{ f.idade }}</td>
+            <td>{{ f.estado_civil }}</td>
+            <td>{{ f.escolaridade }}</td>
+            <td>{{ f.profissao }}</td>
+            <td>{{ f.renda_mensal }}</td>
+          </tr>
+          {% endfor %}
+          {# Completa com linhas em branco até 7, para o quadro manter o tamanho do papel #}
+          {% for _ in range(7 - familiares|length) %}
+          <tr><td class="comp"></td><td></td><td></td><td></td><td></td><td></td></tr>
+          {% endfor %}
+        {% else %}
+          {% for rotulo in linhas_padrao %}
+          <tr><td class="comp">{{ rotulo }}</td><td></td><td></td><td></td><td></td><td></td></tr>
+          {% endfor %}
+        {% endif %}
       </tbody>
     </table>
 
@@ -152,11 +165,11 @@
     <div class="obs"><span class="rot">Observações:</span> {{ observacoes_familia }}</div>
     {% endif %}
 
-    <div class="pergunta">
+    <div class="pergunta recuo">
       4. A família possui propriedades (imóveis, terrenos e propriedades rurais) além da moradia que reside?
     </div>
-    <div class="opcao" style="margin-left: 6mm;">{{ marca(outras_propriedades.possui_nao) }} Não</div>
-    <div class="opcao" style="margin-left: 6mm;">{{ marca(outras_propriedades.possui_sim) }} Sim. Relacione:</div>
+    <div class="opcao-forte" style="margin-top: 4mm;">{{ marca(outras_propriedades.possui_nao) }} Não</div>
+    <div class="opcao-forte">{{ marca(outras_propriedades.possui_sim) }} Sim.&nbsp; Relacione:</div>
     <div class="pauta">{{ outras_propriedades.relacao }}</div>
     <div class="pauta"></div>
   </div>
@@ -167,7 +180,7 @@
   </p>
 
   <div class="data-linha">
-    <b>{{ declaracao.local }}</b>{% if declaracao.local %},{% else %}<span class="sub" style="min-width: 40mm;"></span>,{% endif %}
+    <b>{{ declaracao.local or "Aguas Lindas de Goiás" }}</b>,
     <span class="sub">{{ declaracao.dia }}</span> de
     <span class="sub mes">{{ declaracao.mes }}</span> de
     <span class="sub ano">{{ declaracao.ano }}</span>.

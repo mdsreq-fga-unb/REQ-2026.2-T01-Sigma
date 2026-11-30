@@ -1,8 +1,11 @@
-{# Cabeçalho e rodapé do SEV, repetidos nas duas páginas. #}
+{# Cabeçalho, rodapé e marca d'água do SEV, repetidos em todas as páginas.
+   Imagens com caminho relativo: o service de PDF informa app/templates como base_url.
+   O parâmetro "logo" continua aceito por compatibilidade, mas o timbre usa o símbolo do modelo em papel. #}
 
-{% macro cabecalho(logo) %}
+{% macro cabecalho(logo=none) %}
+  <div class="marca-dagua"><img src="static/marca_dagua.jpg" alt=""></div>
   <div class="timbre">
-    <div class="timbre-logo">{% if logo %}<img src="{{ logo }}" alt="">{% endif %}</div>
+    <img class="timbre-logo" src="static/logo_sev.png" alt="">
     <div class="timbre-texto">
       <div>SEV - Sociedade Estação Vida</div>
       <div>Sociedade Civil sem fins lucrativos - CNPJ - 03.860.360/0001-51</div>
@@ -11,13 +14,12 @@
   </div>
 {% endmacro %}
 
-{% macro rodape(logo) %}
+{% macro rodape(logo=none) %}
   <div class="rodape">
-    <div class="rodape-logo">{% if logo %}<img src="{{ logo }}" alt="">{% endif %}</div>
+    <img class="rodape-logo" src="static/mascote.png" alt="">
     <div class="rodape-texto">
-      Centro Sociedade Estação Vida - Quadra 55 Conjunto "A" Lote 35 Setor 05, Águas Lindas de Goiás
-      CEP: 72910-565 – e-mail <span class="link">sev.sociedadeestacaovida@gmail.com</span> –
-      Telefone (61) 99360-1921 / (61) 98598 2680 – Instagram: Sociedade Estação Vida.
+      Centro Sociedade Estação Vida - Quadra 55 Conjunto "A" Lote 35 Setor 05, Águas Lindas de Goiás CEP: 72910-565 – e-mail:
+      <span class="link">sev.sociedadeestacaovida@gmail.com</span> – Telefone (61) 99360-1921/ (61) 98598 2680 – Instagram: Sociedade <i>Estação</i> vida.
     </div>
   </div>
 {% endmacro %}

@@ -1,69 +1,108 @@
-{% extends "fichas/base.html" %}
-{% from "fichas/_macros.html" import campo, opcao, assinatura %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+  {# Layout do modelo em papel "Termo de compromisso escolar".
+     Cabeçalho e rodapé são elementos "running" do WeasyPrint: repetem em todas as páginas.
+     Imagens com caminho relativo: o service de PDF informa app/templates como base_url. #}
+  <style>
+    @page {
+      size: A4; margin: 38mm 18mm 26mm 18mm;
+      @top-center { content: element(timbre); width: 100%; vertical-align: bottom; padding-bottom: 6mm; }
+      @bottom-center { content: element(rodape); width: 100%; vertical-align: top; padding-top: 3mm; }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.3; color: #000; margin: 0; }
 
-{% set em_branco = "______________________________" %}
+    /* Cabeçalho repetido */
+    .timbre { position: running(timbre); }
+    .timbre .topo { display: flex; align-items: center; padding-left: 12mm; }
+    .timbre img { width: 19mm; margin-right: 3mm; }
+    .timbre .texto { font-size: 7.5pt; line-height: 1.45; }
+    .timbre .texto .b { font-weight: bold; }
+    .timbre .linha { border-bottom: 0.8pt solid #999; margin: 2mm 0 0 0; }
 
-{% block titulo %}{{ titulo }}{% endblock %}
+    /* Rodapé repetido */
+    .rodape { position: running(rodape); display: flex; align-items: flex-end; margin-left: -12mm; }
+    .rodape img { width: 11mm; margin-right: 2mm; }
+    .rodape .texto { flex: 1; border-top: 0.8pt solid #000; padding-top: 2.5mm; font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 6.5pt; }
 
-{% block conteudo %}
-<h1>{{ titulo }}</h1>
-<p class="subtitulo">Ano letivo {{ ano_letivo }}</p>
+    h1 { text-align: center; font-size: 10pt; font-weight: bold; margin: 0 0 9mm 0; }
+    p { margin: 0 0 2.5mm 0; text-align: justify; orphans: 3; widows: 3; }
+    p.item { padding-left: 6mm; text-indent: -6mm; }
+    p.introduz { break-after: avoid; }
+    p.secao { font-weight: bold; }
+    .sub { text-decoration: underline; }
+    .b { font-weight: bold; }
+    .preenchido { display: inline-block; min-width: 70mm; border-bottom: 0.6pt solid #000; text-align: center; font-weight: normal; text-indent: 0; }
+    .preenchido.curto { min-width: 35mm; }
 
-<section>
-  <h2>Responsável</h2>
-  <div class="linha">
-    {{ campo("Nome", responsavel.nome) }}
-    {{ campo("CPF", responsavel.cpf|cpf) }}
+    /* Assinatura */
+    .acordo { margin: 8mm 0 0 7mm; break-inside: avoid; }
+    .acordo p { margin-bottom: 3mm; text-align: left; }
+    .acordo .v { display: inline-block; min-width: 90mm; border-bottom: 0.6pt solid #000; padding-left: 1mm; }
+    .acordo .v.data { min-width: 60mm; }
+
+    .lembrete { margin-top: 12mm; padding-left: 6mm; text-indent: -6mm; text-transform: uppercase; break-inside: avoid; }
+  </style>
+</head>
+<body>
+
+{% set em_branco = "" %}
+
+<div class="timbre">
+  <div class="topo">
+    <img src="static/logo_sev.png" alt="">
+    <div class="texto">
+      <div>SEV - Sociedade Estação Vida</div>
+      <div class="b">Sociedade Civil sem fins lucrativos - CNPJ - 03.860.360/0001-51</div>
+      <div>Quadra 55 Conjunto A Lote 35 Setor 05 – Águas Lindas/GO</div>
+      <div class="b">CENTRO SOCIEDADE ESTAÇÃO VIDA-SEV</div>
+    </div>
   </div>
-</section>
+  <div class="linha"></div>
+</div>
 
-<section>
-  <h2>Aluno(a)</h2>
-  <div class="linha">{{ campo("Nome", aluno.nome) }}</div>
-  <div class="linha">
-    {{ campo("Data de nascimento", aluno.data_nascimento|data, "data") }}
-    {{ campo("Ano/série", aluno.etapa) }}
-  </div>
-</section>
+<div class="rodape">
+  <img src="static/mascote.png" alt="">
+  <div class="texto">Sociedade Estação Vida-SEV - Quadra 55 Lote 35 Setor 05, Águas Lindas de Goiás CEP: 72910-565-Telefone (61) 9360-1921/</div>
+</div>
 
-<section>
-  <h2>Matrícula</h2>
-  <div class="opcoes">
-    <strong>Modalidade:</strong>
-    {% for item in modalidades %}{{ opcao(item.marcada, item.rotulo) }}{% endfor %}
-  </div>
-  <div class="opcoes">
-    <strong>Regime:</strong>
-    {% for item in regimes %}{{ opcao(item.marcada, item.rotulo) }}{% endfor %}
-  </div>
-</section>
+<h1>{{ (titulo or "Termo de compromisso escolar")|upper }}</h1>
 
-{# Normas: vêm do arquivo único app/templates/termos/compromisso_escolar.txt. #}
-<section class="texto-termo normas">
-  <h2>Termo</h2>
-  <p>
-    Eu, <span class="preenchido">{{ responsavel.nome or em_branco }}</span>, na condição de responsável
-    pelo(a) aluno(a) <span class="preenchido">{{ aluno.nome }}</span>, matriculado(a) no ano de
-    <span class="preenchido">{{ ano_letivo }}</span>, na modalidade de
-    <span class="preenchido">{{ modalidade or em_branco }}</span>, em
-    <span class="preenchido">{{ regime or em_branco }}</span> na Educação Infantil (creche e pré-escola)
-    nesta Unidade Escolar, estou CIENTE das exigências contidas neste termo, bem como das NORMAS E REGRAS
-    da escola, assumindo e firmando compromisso com a equipe gestora e pedagógica desta Unidade Escolar.
+<p>
+  Eu, <span class="preenchido">{{ responsavel.nome }}</span> na condição de responsável pelo (a) aluno (a)
+  <span class="preenchido">{{ aluno.nome }}</span>, matriculado (a) no ano de {{ ano_letivo }}.
+  Modalidade de <span class="preenchido curto">{{ modalidade }}</span>, em
+  {{ (regime or "tempo integral")|lower }} na Educação Infantil creche e pré-escola nesta Unidade escolar,
+  estou <span class="b">CIENTE</span> das exigências contidas neste termo bem como das
+  <span class="b">NORMAS E REGRAS</span> da escola, assumindo e firmando compromisso com a equipe gestora
+  e pedagógica desta unidade escolar.
+</p>
+
+{# Normas: vêm do arquivo único app/templates/termos/compromisso_escolar.txt.
+   Palavras em CAIXA ALTA saem em negrito, como no papel.
+   Itens numerados (1.1, 2.0, I –, Obs...) ganham recuo deslocado. #}
+{% for paragrafo in paragrafos_termo %}
+  {%- set primeira = paragrafo.split(" ")[0] -%}
+  {%- set eh_item = primeira[:1].isdigit() or primeira in ["I", "II", "III"] -%}
+  {%- set eh_secao = primeira.endswith(".0") -%}
+  <p class="{{ 'item' if eh_item }}{{ ' secao' if eh_secao }}{{ ' introduz' if paragrafo.endswith(':') }}">
+    {%- for w in paragrafo.split(" ") -%}
+      {%- if loop.first and w in ["Entrada:", "Saída:"] -%}<span class="sub">{{ w }}</span>
+      {%- elif w|length > 2 and w.isupper() and w not in ["III", "(ECA)", "ECA"] -%}<span class="b">{{ w }}</span>{%- else -%}{{ w }}{%- endif %} {% endfor -%}
   </p>
-  {% for paragrafo in paragrafos_termo %}
-  {# Parágrafo que termina em ":" introduz o seguinte: os dois ficam na mesma página. #}
-  <p{% if paragrafo.endswith(":") %} class="introduz"{% endif %}>{{ paragrafo }}</p>
-  {% endfor %}
-</section>
+{% endfor %}
 
-<section>
+<div class="acordo">
   <p>De acordo com o termo de compromisso,</p>
-  <div class="linha">
-    {{ campo("CPF", responsavel.cpf|cpf) }}
-    {{ campo("Data", data_assinatura|data, "data") }}
-  </div>
-  {{ assinatura("Assinatura do responsável") }}
-</section>
+  <p>Assinatura:<span class="v"></span></p>
+  <p>CPF:<span class="v">{{ responsavel.cpf|cpf }}</span></p>
+  <p>Data: <span class="v data">{{ data_assinatura|data }}</span></p>
+</div>
 
-<p class="lembrete">“{{ lembrete }}”</p>
-{% endblock %}
+<p class="lembrete"><span class="b">“LEMBRE-SE:</span> {{ lembrete or "O interesse em acompanhar a vida escolar dos seus filhos contribui para que eles aprendam mais, pois uma educação de qualidade começa em casa." }}”</p>
+
+</body>
+</html>
