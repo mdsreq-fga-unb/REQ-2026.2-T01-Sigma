@@ -2,6 +2,29 @@
 
 Esta página centraliza o acesso às versões anteriores dos documentos do projeto SIGMA, permitindo acompanhar a evolução e o amadurecimento dos artefatos ao longo das unidades e iterações sem poluir a barra de navegação principal.
 
+## Versão 3.5 — Incremento disponível do MVP e suas dependências (29/11/2026)
+
+Snapshots anteriores ao registro do incremento (Issue #124: MVP — apresentar o incremento efetivamente disponível e suas dependências):
+
+- [10. Mínimo Produto Viável (v2.4)](v3_4/10_backlog.md)
+- [10. Mínimo Produto Viável (v2.3, anterior à Issue #123)](v3_4/10_backlog_v2_3.md)
+- [4. Estratégias de Engenharia de Software (v3.4)](v3_4/4_estrategias.md)
+
+### Registro de alterações da versão 3.5
+
+| # | O que mudou | Por que mudou | Onde mudou |
+|---|---|---|---|
+| 1 | Nova seção 10.4, com o método da verificação: o sistema executado nos commits de 16/11 (`8082ea1`) e de 29/11 (`851d73e`), com dados fictícios e o registro de cada requisição | O cronograma registra planejamento, e PRs e telas não mostram que o fluxo funciona | [10.4](../doc-visao/10_backlog.md#104-incremento-disponivel-e-dependencias) |
+| 2 | Distinção entre testes automatizados, demonstração técnica, validação com a cliente e liberação para operação | São resultados diferentes, e um não substitui o outro | [10.4.1](../doc-visao/10_backlog.md#1041-resultados-de-verificacao) |
+| 3 | Incremento da entrega da Unidade 3: só a navegação com dados fictícios (mock) era demonstrável; com o backend real, o login respondia 503 de 15/11 a 20/11 | Não estava claro o que estava integrado e demonstrável em 16/11 | [10.4.2](../doc-visao/10_backlog.md#1042-incremento-na-entrega-da-unidade-3-16112026); [4.5.1, Iteração 7](../doc-visao/4_estrategias.md#451-resultados-por-iteracao) |
+| 4 | Jornada de 29/11 passo a passo, com a resposta do backend: login, usuários, estrutura escolar, card, fichas e PDFs funcionam pela tela; histórico, vínculo com a turma e documentos não; a busca funciona em parte | Indicar o estado real de cada passo da jornada, inclusive os que não funcionam | [10.4.3](../doc-visao/10_backlog.md#1043-jornada-no-incremento-atual-29112026) |
+| 5 | Mesma jornada no PR #145, ainda aberto: corrige histórico, vínculo, lista e documentos, mas precisa resolver as duas pontas de migração, a resposta 401 da troca de senha e a busca com maiúsculas antes de ser integrado | Mostrar o estado das correções em andamento das quais o piloto depende | [10.4.3](../doc-visao/10_backlog.md#correcoes-em-andamento-no-pr-145) |
+| 6 | Verificações realizadas e pendentes: 683 testes do backend, nenhum teste do frontend, sem testes de integração registrados e sem avaliação do sistema pela cliente | Relacionar o que foi demonstrado ao que ainda falta verificar | [10.4.4](../doc-visao/10_backlog.md#1044-verificacoes-realizadas-e-pendentes) |
+| 7 | Capacidades e condições de segurança, backup, suporte, ambiente e validação exigidas pelo piloto de cinco fichas e pela operação em 2027, com a situação de cada uma e as dependências do piloto | O piloto e a operação usam dados reais e exigem condições diferentes | [10.4.5](../doc-visao/10_backlog.md#1045-piloto-de-cinco-fichas-e-operacao-em-2027) |
+| 8 | 4.5.2 corrigida: a tela de documentos não chama o backend (a versão 3.3 dizia que usava as rotas); divergências do histórico e do vínculo confirmadas; novas divergências na lista de alunos | Manter o acompanhamento coerente com o resultado da execução | [4.5.2](../doc-visao/4_estrategias.md#452-situacao-de-cada-caso-de-uso-do-mvp-29112026) |
+| 9 | Pendências: divergências ampliadas; novos itens para o ambiente hospedado, o responsável pela manutenção e os defeitos de mensagens | Tornar visíveis as dependências do piloto e da operação | [4.5, Pendências](../doc-visao/4_estrategias.md#pendencias-identificadas) |
+| 10 | Situação dos casos de uso na 10.2.1 (criada pela Issue #123) alinhada ao resultado da verificação: UC05 implementada só no backend; divergências de UC04, UC07 e UC08 confirmadas, com a correção no PR #145 | Manter a página coerente depois da integração da Issue #123 | [10.2.1](../doc-visao/10_backlog.md#1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues) |
+
 ## Versão 3.4 — Alinhamento de diagramas, protótipos e fluxos às decisões vigentes (29/11/2026)
 
 Snapshots anteriores ao alinhamento (Issue #118: Representação — alinhar diagramas, protótipos e fluxos às decisões vigentes):
