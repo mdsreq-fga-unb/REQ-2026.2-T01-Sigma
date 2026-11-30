@@ -8,6 +8,13 @@
 
 **SIGMA (Sistema Integrado de Gestão de Matrículas)** é uma proposta de software desenvolvida no âmbito da disciplina de Requisitos de Software na Universidade de Brasília (UnB - FGA). O sistema foi concebido para atender às demandas de gestão da **Creche Estação Vida**, modernizando o processo de cadastro, preenchimento de fichas e organização de matrículas, atualmente realizado de maneira manual.
 
+## Acessar o produto
+
+Link: https://sigma-req.vercel.app/login
+**Credenciais especiais para o teste do professor:**
+usuário: email_professor@email.com
+senha: Senha_professor123!
+
 ## Acessar Documentação
 
 Link: https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-Sigma/
