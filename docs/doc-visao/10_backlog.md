@@ -159,12 +159,11 @@ O Docker chama o backend real desde 12/11 ([PR #65](https://github.com/mdsreq-fg
 | 9 | Consulta e busca | [UC08](casos-uso/uc08.md) | Lista de alunos, busca e filtros | `GET /alunos` 200 | **Parcial.** Veja abaixo. |
 | 10 | Documentos digitais | [UC05](casos-uso/uc05.md) | Aba "Documentos" | Nenhuma chamada | **Não funciona.** Veja abaixo. |
 
-**Passos que não funcionam pela tela:**
+**Passos que não funcionam pela tela** (na `developer`; as correções estão no [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145), ainda aberto; ver [Correções em andamento](#correcoes-em-andamento-no-pr-145)):
 
 - **Histórico de edições (passo 7):**
     - **Causa:** a tela envia `periodo=30_DIAS` ou `TODO`, `pagina` e `tamanhoPagina`. A rota espera `30d` ou `todos`, `page` e `page_size`.
     - **Backend:** o backend registra as alterações. Na API, a consulta com `periodo=todos` devolveu as 18 alterações feitas nos passos 4 e 5.
-    - **Correção:** está no [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145), ainda aberto.
 - **Associação à turma (passo 8):**
     - **Causa:** a tela envia `{"turmaId": ...}`, e a rota exige `{"id_turma": ...}` e recusa campos extras. A tela mostra "Field required".
     - **Backend:** com o corpo correto, enviado direto à API, o vínculo responde 200 e o card passa a "Ativo".
@@ -229,13 +228,36 @@ Esta demonstração registra uma execução feita pela equipe; ela não é um te
       <figcaption>Figura 5 – Código de 16/11 com o backend real: o login responde 503</figcaption>
     </figure>
 
+#### Correções em andamento no PR #145
+
+O [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145) (Bryan, aberto) recebeu em 29/11 a integração restante entre frontend e backend. A mesma jornada foi repetida no último commit do PR (`0d81384`, 29/11, que já inclui a `developer`). Os passos 1 a 6 continuam funcionando; nos demais:
+
+| Passo | Na `developer` (`851d73e`) | No PR #145 (`0d81384`) |
+|---|---|---|
+| 7. Histórico de edições | 422 | Funciona (`GET /alunos/{id}/historico?periodo=30d` 200). |
+| 8. Associação à turma | 422 | Funciona (`PATCH /alunos/{id}/turma` 200). Com as cinco fichas, o card passa a "Ativo" pela tela. |
+| 9. Consulta e busca | Parcial | O link "Abrir card", a data de nascimento, o filtro por turma e o tamanho da página funcionam. O total de cards no cabeçalho continua sem aparecer, e a busca deixa de achar termos com letra maiúscula ("Ana" não encontra "Ana Beatriz de Souza"; "ana" encontra). |
+| 10. Documentos digitais | Bloqueado na tela | Anexar (`POST` 201) e baixar (`GET` 200) funcionam. |
+
+Com o PR, a jornada completa passa a ser possível pela interface. Antes de integrá-lo, ainda é preciso resolver:
+
+- **Migrações:**
+    - Há duas pontas no Alembic, `a7c2e9d4f1b3` (PR #153) e `c2e5a7b9d1f3` (PR #145), as duas criadas a partir de `d8e9f0a1b2c3`.
+    - O `alembic upgrade head`, que o Docker executa ao subir, falha com "Multiple head revisions", e o backend não inicia. A verificação acima usou `alembic upgrade heads`.
+- **Troca da própria senha:**
+    - `SenhaAtualIncorretaError` ficou definida duas vezes em `app/core/exceptions.py`, e vale a segunda, que responde 401. Como o frontend trata todo 401 como sessão encerrada, quem erra a senha atual volta para a tela de login.
+    - A mesma operação ganhou dois tipos de auditoria (`ALTERACAO_SENHA` e `REDEFINICAO_SENHA`).
+- **Busca:** a comparação converte o nome para minúsculas, mas não o termo digitado. Os testes usam SQLite, que segue outro caminho do código, e não detectam o erro.
+- **Testes:** 691 passam e 2 falham (`test_inativar_card_aluno_marca_status_e_registra_historico` e `test_senha_atual_incorreta_retorna_400_com_codigo_e_nao_altera`).
+- **Outros:** continuam os defeitos das mensagens com acentos corrompidos, da situação da moradia e do total de cards. O PR também inclui o arquivo `docker_build.log`, gerado no build.
+
 ### 10.4.4 Verificações realizadas e pendentes
 
 | Verificação | Situação em 29/11/2026 | Referência |
 |---|---|---|
 | Testes automatizados do backend | 683 testes passam no commit `851d73e`. | Pytest, executado em 29/11 |
 | Testes automatizados do frontend | Não existem. | — |
-| Demonstração técnica da jornada | Realizada em 29/11. Os passos 1 a 6 funcionam, o 9 funciona em parte e os passos 7, 8 e 10 não funcionam. | [10.4.3](#1043-jornada-no-incremento-atual-29112026) |
+| Demonstração técnica da jornada | Realizada em 29/11 na `developer`: os passos 1 a 6 funcionam, o 9 funciona em parte e os passos 7, 8 e 10 não funcionam. Repetida no PR #145, aberto: com ele, todos os passos funcionam, exceto o total de cards e a busca com letra maiúscula. | [10.4.3](#1043-jornada-no-incremento-atual-29112026) |
 | Testes de integração e de regressão registrados (DoD) | Sem registro. | [4.5.3](4_estrategias.md#453-registro-das-etapas-do-ciclo) |
 | Validação com a cliente | O recorte do MVP (06/10) e os protótipos (04/11) foram analisados com a representante. O sistema implementado ainda não foi avaliado por ela. | [10.3](#103-validacao-do-mvp-com-o-stakeholder); [Protótipos e validação](casos-uso/index.md#prototipos-e-validacao) |
 | Homologação e aceite | Não iniciados. Estão previstos para a Iteração 9, até 01/12. | [6. Cronograma](6_cronograma.md) |
@@ -252,7 +274,7 @@ Mesmo o piloto guarda dados reais de crianças, por isso as condições de segur
 
 | Capacidade ou condição | Piloto (5 fichas) | Operação em 2027 | Situação em 29/11/2026 |
 |---|---|---|---|
-| Funcionalidades | Pela interface: login, card, cinco fichas, vínculo com a turma (para o card ficar "Ativo"), anexo dos documentos digitalizados e reabertura do card pela lista. | Todo o MVP pela interface. Inclui o histórico de edições (RF17), que mostra quem alterou cada ficha quando várias pessoas a editam. | Vínculo, documentos e histórico não funcionam pela tela, e o link da lista está quebrado ([10.4.3](#1043-jornada-no-incremento-atual-29112026)). |
+| Funcionalidades | Pela interface: login, card, cinco fichas, vínculo com a turma (para o card ficar "Ativo"), anexo dos documentos digitalizados e reabertura do card pela lista. | Todo o MVP pela interface. Inclui o histórico de edições (RF17), que mostra quem alterou cada ficha quando várias pessoas a editam. | Na `developer`, vínculo, documentos e histórico não funcionam pela tela, e o link da lista está quebrado ([10.4.3](#1043-jornada-no-incremento-atual-29112026)). O PR #145, aberto, corrige esses pontos, mas ainda não pode ser integrado ([Correções em andamento](#correcoes-em-andamento-no-pr-145)). |
 | Ambiente | Servidor acessível às secretárias, com os cuidados de produção, porque recebe dados reais. | Hospedagem definitiva em nuvem (estimativa de US$ 5/mês e 20 GB), paga pela creche. | Não há registro da escolha da hospedagem, prevista para a Iteração 8, nem de ambiente provisionado. O sistema só roda localmente ou pelo Docker. |
 | Segurança | <ul><li>HTTPS.</li><li>Chave JWT, senha do banco e senha do administrador próprias do ambiente.</li><li>`DEBUG` desligado.</li><li>Banco sem acesso externo.</li><li>Contas só para quem participa do piloto.</li></ul> | As mesmas medidas, mais revisão periódica das contas (inativar quem sai da creche) e atualização das dependências. | <ul><li>**Já existe:** senhas com Bcrypt, sessão por JWT e perfis de acesso (401 sem sessão e 403 para a secretária na lista de usuários, conferidos na API), além do bloqueio após 5 tentativas e da expiração da sessão, com testes automatizados.</li><li>**Falta:** o HTTPS, que depende da hospedagem.</li><li>**A ajustar:** o `docker-compose.yml` publica a porta 5432 do banco, e o `docker-compose.prod.yml` só desliga o `DEBUG`.</li></ul> |
 | Backup | Cópia do banco e dos arquivos de documentos (volume `documentos_data`) antes e depois da digitação, com uma restauração testada. Os originais em papel continuam arquivados. | Rotina diária automática, conforme a decisão da [4.4](4_estrategias.md#44-decisoes-de-arquitetura-seguranca-e-riscos), com cópia guardada fora do servidor e restauração testada periodicamente. | Não há rotina de backup no repositório. Os volumes do Docker mantêm os dados quando o container é recriado, mas não são cópias de segurança. Nenhuma restauração foi testada. |
@@ -261,7 +283,7 @@ Mesmo o piloto guarda dados reais de crianças, por isso as condições de segur
 
 **Dependências para o piloto**, na ordem em que uma depende da outra:
 
-1. Corrigir na interface o vínculo com a turma, a lista de alunos, os documentos e o histórico (este último no [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145)) e repetir a jornada da 10.4.3.
+1. Concluir o [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/145), que corrige na interface o histórico, o vínculo com a turma, a lista de alunos e os documentos. Antes, é preciso resolver as duas pontas de migração, a resposta 401 da troca de senha, a busca com maiúsculas e os testes que falham. Depois de integrá-lo à `developer`, repetir a jornada da 10.4.3.
 2. Provisionar o ambiente hospedado com a configuração de produção: HTTPS, segredos próprios e banco sem porta exposta.
 3. Criar a cópia de segurança do banco e dos documentos e testar a restauração.
 4. Combinar com a creche quem dá suporte durante o piloto e quem assume a manutenção depois.
@@ -279,4 +301,4 @@ Em 29/11, nenhum desses itens está concluído, e o prazo do piloto é 01/12. A 
 | [2.1](../versoes/v2_1/10_backlog.md) | 07/11/2026 | Reestruturação do backlog e correção dos cálculos de priorização (Issues #31 e #32). | Pedro Luca | Gabriel Octacilio |
 | [2.2](../versoes/v2_2/10_backlog.md) | 09/11/2026 | Conversão para critérios do MVP integrados ao Catálogo Unificado ([PR #63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-Sigma/pull/63)). | Pedro Luca | Equipe SIGMA |
 | [2.3](../versoes/v3_4/10_backlog.md) | 26/11/2026 | Correção da revisão da Visão: recorte do MVP não "dispensa" papel físico, exclusão de documentos fora do escopo e segurança apresentada como conjunto de medidas. | Equipe SIGMA | A definir |
-| **2.4 (Atual)** | 29/11/2026 | Nova seção 10.4: incremento disponível na entrega da Unidade 3 (16/11) e na base atual (29/11), verificado com o sistema em execução; tipos de verificação; condições do piloto de cinco fichas e da operação em 2027 e dependências do piloto (Issue #124). | Lucas Peixoto | A definir |
+| **2.4 (Atual)** | 29/11/2026 | Nova seção 10.4: incremento disponível na entrega da Unidade 3 (16/11) e na base atual (29/11), verificado com o sistema em execução; tipos de verificação; condições do piloto de cinco fichas e da operação em 2027 e dependências do piloto; resultado da mesma jornada no PR #145, aberto (Issue #124). | Lucas Peixoto | A definir |
