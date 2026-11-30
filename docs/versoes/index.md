@@ -23,6 +23,7 @@ Snapshots anteriores ao registro do incremento (Issue #124: MVP — apresentar o
 | 7 | Capacidades e condições de segurança, backup, suporte, ambiente e validação exigidas pelo piloto de cinco fichas e pela operação em 2027, com a situação de cada uma e as dependências do piloto | O piloto e a operação usam dados reais e exigem condições diferentes | [10.4.5](../doc-visao/10_backlog.md#1045-piloto-de-cinco-fichas-e-operacao-em-2027) |
 | 8 | 4.5.2 corrigida: a tela de documentos não chama o backend (a versão 3.3 dizia que usava as rotas); divergências do histórico e do vínculo confirmadas; novas divergências na lista de alunos | Manter o acompanhamento coerente com o resultado da execução | [4.5.2](../doc-visao/4_estrategias.md#452-situacao-de-cada-caso-de-uso-do-mvp-29112026) |
 | 9 | Pendências: divergências ampliadas; novos itens para o ambiente hospedado, o responsável pela manutenção e os defeitos de mensagens | Tornar visíveis as dependências do piloto e da operação | [4.5, Pendências](../doc-visao/4_estrategias.md#pendencias-identificadas) |
+| 10 | Situação dos casos de uso na 10.2.1 (criada pela Issue #123) alinhada ao resultado da verificação: UC05 implementada só no backend; divergências de UC04, UC07 e UC08 confirmadas, com a correção no PR #145 | Manter a página coerente depois da integração da Issue #123 | [10.2.1](../doc-visao/10_backlog.md#1021-ordem-de-execucao-recorte-por-fluxos-e-relacao-com-issues) |
 
 ## Versão 3.4 — Alinhamento de diagramas, protótipos e fluxos às decisões vigentes (29/11/2026)
 
