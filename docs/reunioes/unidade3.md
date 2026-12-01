@@ -129,24 +129,198 @@ Registros das reuniões técnicas, validações de protótipo, *walkthrough* do 
     - **Para completar o registro:** transcrever da gravação quais telas e fluxos foram mostrados e os comentários da cliente.
 
 === "16/11/2026 — [Cliente] Walkthrough do sistema (UC01, UC02, UC06)"
-    # Registro: Walkthrough pelo Sistema e Checklists Funcionais (UC01, UC02, UC06)
+    # Ata: Walkthrough pelo Sistema e Checklists Funcionais (UC01, UC02, UC06)
 
-    **Tipo:** Validação com a Cliente · **Data:** 16/11/2026  
-    **Tema:** demonstração (*walkthrough*) pelo sistema implementado na Iteração 6 para autenticação (`UC01`), gerenciamento de usuários (`UC02`) e estrutura escolar (`UC06`), com validação dos checklists funcionais.  
-    **Evidências:** [Registros de DoD e Checklists Funcionais](../doc-visao/registros-dod/index.md)
+    **Tipo:** Reunião com a Cliente · **Data:** 16/11/2026 · **Duração:** ~39 min.  
+    **Tema:** apresentação à cliente dos três primeiros casos de uso implementados (UC01, UC02 e UC06) e alinhamento interno sobre o checklist de DoR/DoD.  
+    **Link do vídeo:** [Gravação da reunião](https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261116%5F193716%2DMeeting%20Recording%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E19da3e69%2D9167%2D4fc2%2Dae1b%2Ddbb669f5e240)
 
-    ## Objeto e resultado
-    - **Objeto avaliado:** funcionalidades implementadas na Iteração 6 (`UC01`, `UC02` e `UC06`) em execução.
-    - **Resultado:** checklists funcionais validados com a representante da creche em 16/11/2026 (PDFs publicados nos registros de DoD).
-    - **Pendência complementar:** vincular aos registros de DoD as evidências técnicas de testes de integração e verificação dos RNFs.
+    ## Participantes
+
+    | Nome | Papel |
+    |---|---|
+    | Gabriel Vieira Octacilio Pinheiro (condutor) | Representante de desenvolvimento e time |
+    | Letícia Pretto | Cliente/representante da creche |
+    | Pedro Lucas Rocha Manera | Equipe de desenvolvimento |
+    | Lucas Peixoto Rodrigues | Equipe de desenvolvimento |
+    | João Gabriel Rolim Veiga | Equipe de desenvolvimento |
+    | Jorge Vasquez | Equipe de desenvolvimento |
+    | Bryan Smith Rodrigues Cavalcante | Equipe de desenvolvimento |
+
+    ## Pautas
+
+    - **Entrega dos três casos de uso:** Gabriel informou que os três módulos combinados com a cliente (UC01, UC02 e UC06) estão prontos e funcionando.
+    - **Mudança de cor:** a mudança de cor pedida pela cliente ainda não foi implementada; Gabriel a classificou como uma alteração simples.
+    - **Acesso ao sistema:** Gabriel enviaria o link do sistema à cliente para a demonstração.
+    - **Checklist de DoR/DoD (conversa interna):** Lucas tirou dúvidas sobre o preenchimento do checklist dos casos de uso validados.
+
+    ## Objeto e tipo da validação
+
+    - **Objeto avaliado:** sistema implementado, com os casos de uso 1, 2 e 6. Pela ata de 30/11, a reunião anterior apresentou os módulos de usuários e de turmas e etapas.
+    - **Resultado registrado:** na conversa interna, a equipe tratou os três casos de uso como validados pela cliente.
+
+    ## Conversa interna da equipe (após a demonstração)
+
+    - **Data de início dos casos de uso:** Lucas precisava informar no checklist a data em que a equipe começou a implementar os UC01, UC02 e UC06, mas ninguém lembrava. Ele usou 05/11 como valor provisório. Pedro disse que as datas que tinha colocado antes, com base nos commits, também eram estimadas, e que o certo é conferir pela reunião em que isso foi decidido. Pedro lembrou que foi para isso que pediu que todas as reuniões fossem registradas no GitHub Pages.
+    - **Responsável pela avaliação:** Lucas registrou a Letícia como representante e perguntou se o responsável pela avaliação deveria ser parte da equipe ou a equipe inteira. Como todos estavam presentes, ficou a equipe inteira.
+    - Pedro sugeriu pausar a gravação, e a reunião foi encerrada.
+
+    ## Decisões
+
+    1. **UC01, UC02 e UC06** foram considerados validados pela cliente.
+    2. **Mudança de cor** pedida pela cliente fica para implementação posterior.
+    3. **Responsável pela avaliação** no checklist de DoR/DoD: toda a equipe de desenvolvimento; representante da cliente: Letícia.
+    4. **Data de início** dos casos de uso deve ser confirmada pelas atas e gravações das reuniões, não estimada.
+
+    ## Tarefas realizadas
+
+    - Apresentação dos casos de uso 1, 2 e 6 à cliente.
+    - Preenchimento do checklist de DoR/DoD dos casos de uso validados (data de início ainda provisória).
+
+    ## Pendências
+
+    - **Equipe de desenvolvimento:** implementar a mudança de cor pedida pela cliente.
+    - **Lucas:** substituir a data provisória (05/11) no checklist pela data real de início, conferindo nas atas. A ata de 04/11 registra a liberação do início do backend nesse dia.
 
 === "30/11/2026 — [Cliente] Apresentação final do sistema e UAT"
-    # Registro: Apresentação do Sistema Completo e Homologação (UAT)
+    # Ata: Apresentação do Sistema Completo e Homologação (UAT)
 
-    **Tipo:** Reunião com a Cliente (Agendada) · **Data:** 30/11/2026  
+    **Tipo:** Reunião com a Cliente · **Data:** 30/11/2026  
     **Tema:** apresentação final do sistema completo integrado na branch `developer` (após os PRs `#145`, `#158` e `#159`) para validação dos fluxos de `UC04`, `UC05`, `UC07` e `UC08` e encaminhamento da homologação/piloto.
 
     ## Pauta prevista
     - Demonstração completa da jornada de matrícula pela interface (`UC01`, `UC02`, `UC04`, `UC05`, `UC06`, `UC07` e `UC08`).
     - Definição final com a cliente sobre retenção ou remoção do arquivo anterior na substituição de documentos (`UC05`, `RF15`).
     - Coleta de aceite/homologação (UAT) e definição de suporte/manutenção para o piloto de 5 fichas.
+
+    **Tipo:** Reunião com a Cliente · **Data:** 30/11/2026 · **Duração:** ~44 min (≈38 min com a cliente e ≈6 min de conversa interna da equipe; trechos informais foram omitidos desta ata).  
+    **Tema:** demonstração e validação, com a cliente, das funcionalidades implementadas de fichas, documentos digitais, alocação de alunos em turmas e consulta de registros; levantamento de melhorias.  
+    **Link do vídeo:** [Gravação da reunião](https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261130%5F195113%2DGrava%C3%A7%C3%A3o%20de%20Reuni%C3%A3o%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E59af1212%2D3284%2D451a%2D910b%2D7307937d3ca9)
+
+    ## Participantes
+
+    | Nome | Papel |
+    |---|---|
+    | Gabriel Vieira Octacilio Pinheiro (condutor) | Representante de desenvolvimento e time |
+    | Letícia Pretto | Cliente/representante da creche |
+    | Pedro Lucas Rocha Manera | Equipe de desenvolvimento |
+    | Lucas Peixoto Rodrigues | Equipe de desenvolvimento |
+    | João Gabriel Rolim Veiga | Equipe de desenvolvimento (entrou por volta dos 17 min) |
+    | Jorge Vasquez | Equipe de desenvolvimento |
+    | Bryan Smith Rodrigues Cavalcante | Equipe de desenvolvimento |
+
+    ## Pautas
+
+    - **Acesso da cliente ao sistema:** Gabriel enviou o link do sistema no WhatsApp e criou um usuário para a Letícia. O primeiro login falhou por divergência no e-mail cadastrado; após a correção, a cliente conseguiu entrar.
+    - **Retomada:** na reunião anterior foram apresentados os módulos de usuários e de turmas e etapas. Nesta reunião foram apresentados o caso de uso 4 (fichas de matrícula), o caso de uso 5 (documentos digitais), a alocação de alunos em turmas e a consulta de registros.
+    - **Roteiro de validação:** Gabriel percorreu o sistema em produção seguindo um checklist de cenários (fluxo principal, fluxos de exceção e regras), marcando o que funcionou e o que precisa de ajuste.
+    - **Visual:** confirmação com a cliente sobre o visual mais infantil (nuvens e tons mais claros) pedido anteriormente.
+    - **Uso futuro:** entrega do projeto na disciplina nesta semana e intenção da creche de usar o sistema no 1º semestre de 2027.
+
+    ## Objeto e tipo da validação
+
+    - **Objeto avaliado:** sistema implementado e publicado na nuvem (não mais o protótipo), acessado pela cliente com usuário próprio.
+    - **Forma:** demonstração guiada por Gabriel com usuário administrador, com a cliente acompanhando e podendo testar com o próprio login.
+    - **Resultado registrado:** a cliente validou as funcionalidades apresentadas e afirmou que, para a demanda atual de alunos da creche, o sistema já pode ser usado. Pediu duas melhorias e uma funcionalidade nova (ver Decisões).
+
+    ## Cenários demonstrados
+
+    ### Fichas de matrícula (UC04)
+
+    | Cenário | Resultado |
+    |---|---|
+    | Criar card de aluno com dados básicos (nome, nascimento, sexo, NIS com 11 dígitos, CPF, naturalidade, responsável, telefone) e etapa desejada | Funciona |
+    | Validação de CPF inválido | Funciona (erro exibido ao criar o card) |
+    | Listar, pesquisar por nome e filtrar alunos por turma | Funciona |
+    | Preencher fichas obrigatórias (socioeconômica, uso de imagem, saída, compromisso escolar e requerimento), com reaproveitamento dos dados pessoais já cadastrados | Funciona |
+    | Campos obrigatórios marcados com asterisco; impedir salvamento com obrigatórios em branco | Funciona |
+    | Salvar ficha, reabrir com os dados mantidos e status "preenchida" no card | Funciona |
+    | Baixar ficha em PDF no layout da ficha atual da creche, com espaços de assinatura | Funciona |
+    | Vincular aluno a uma turma da etapa informada no cadastro | Funciona |
+    | Editar ficha (ex.: endereço de QNM para QNO), com reflexo no histórico e no PDF | Funciona |
+    | Confirmar/cancelar antes de gravar; cancelar não salva nada | Funciona |
+    | Impedir CPF duplicado e bloquear edição de matrícula inativa | Funciona |
+    | Restringir fichas a usuários autenticados | Funciona |
+    | Mensagem de erro específica prevista no caso de uso | Parcial: aparece outra mensagem, sem prejuízo ao funcionamento |
+    | Inativar e reativar matrícula | Fora do MVP (pós-MVP) |
+
+    ### Documentos digitais (UC05)
+
+    | Cenário | Resultado |
+    |---|---|
+    | Anexar PDF arrastando o arquivo e escolhendo o tipo (ficha assinada ou documento entregue, ex.: certidão de nascimento); o item sai de "pendente" | Funciona |
+    | Substituir documento existente | Funciona |
+    | Baixar documento anexado e baixar as fichas | Funciona |
+    | Histórico do sistema (quem alterou, qual campo, valor anterior e novo), visível para todos os usuários | Funciona |
+    | Rejeitar arquivo fora do formato PDF (teste com `.txt`) | Funciona |
+    | Aceitar fotos em JPEG | Não implementado; pedido pela cliente nesta reunião |
+    | Falha no download: informar "arquivo indisponível" | Parcial: o download é interrompido, mas a mensagem exibida é "erro de conexão com o sistema" |
+    | Falha no upload/substituição sem registro parcial | Funciona, com a mesma ressalva de mensagem |
+    | Restringir upload/download a usuários autenticados e bloquear anexos em matrícula inativa | Regra registrada para o time de desenvolvimento |
+
+    ### Alocação de alunos em turmas
+
+    | Cenário | Resultado |
+    |---|---|
+    | Buscar aluno pelo nome e ver turma e etapa atuais | Funciona |
+    | Selecionar nova turma e transferir o aluno (teste da turma A para a turma B) | Funciona |
+    | Cancelar a alteração | Funciona |
+    | Aluno não encontrado | Funciona |
+    | Turma inativada não aparece como destino (teste inativando a turma A) | Funciona |
+    | Turma de destino igual à atual não pode ser escolhida (já vem selecionada) | Funciona |
+    | Impedir alteração em matrícula não ativa | Funciona |
+    | Aluno fica em exatamente uma turma e uma etapa; alocação inicial ocorre no cadastro do card | Funciona |
+
+    ### Consulta de registros
+
+    | Cenário | Resultado |
+    |---|---|
+    | Buscar aluno pelo nome completo ou por trecho do nome | Funciona |
+    | Informar quando nenhum registro é encontrado | Funciona |
+    | Retornar a lista em menos de 2 segundos | No limite: lentidão causada pelo plano gratuito da hospedagem |
+    | Bloquear acesso sem autenticação (após sair, acessar `/alunos` pela URL) | Funciona |
+    | Usuário com conta inativa não consegue entrar | Funciona |
+
+    ## Discussões
+
+    - **Lentidão do sistema:** Gabriel explicou que o sistema está hospedado em nuvem (Vercel) no plano gratuito, que suspende após alguns minutos (cerca de 5 a 10) sem uso, deixando a próxima interação mais lenta. Se a creche precisar, é possível migrar para um plano pago ou outra nuvem dedicada, decisão que fica para depois.
+    - **Fotos 3x4:** a cliente explicou que os responsáveis entregam as fotos em papel e a secretaria tira foto delas, por isso o sistema precisa aceitar JPEG além de PDF.
+    - **Validação de idade na matrícula:** a cliente sugeriu que cada turma tenha a faixa de idade (ano de nascimento) e que o sistema recuse a matrícula de um aluno cuja data de nascimento não se encaixe, evitando matricular uma criança na turma errada.
+    - **Visual:** a cliente aprovou o visual com nuvens e tons mais claros.
+    - **Documentos administrativos:** a cliente lembrou que, na primeira reunião, foi pedido o arquivamento digital de documentos administrativos da escola, além dos documentos de alunos: ofícios, memorandos, notas fiscais e comprovantes recebidos com frequência (ex.: entrega semanal de merenda, entrega de gás, atestados). Hoje tudo é arquivado em pastas físicas, e o sistema atual da creche atende só a parte de alunos. Gabriel disse não se lembrar desse pedido e que levará o assunto à equipe. Isso fica fora do escopo entregue na disciplina.
+    - **Uso pela creche:** a entrega na disciplina acontece nesta semana. A creche pretende começar a usar o sistema no 1º semestre de 2027, e a equipe fica à disposição para demandas futuras.
+
+    ## Conversa interna da equipe (após a saída da cliente)
+
+    - Ninguém da equipe se lembrava do pedido de documentos administrativos; Lucas considerou que pode ter sido citado na primeira reunião e passado despercebido pelo volume de informação.
+    - Lucas e Pedro avaliaram que a cliente validou o que foi feito, que não houve erros na demonstração e que o sistema está pronto para a apresentação na disciplina.
+    - Bryan apontou que, antes de propor uma solução para os documentos administrativos, é preciso saber se eles seguem um modelo fixo (como as fichas) ou se são avulsos, pois isso muda a solução.
+    - A equipe concordou que o escopo fechado com a cliente foi entregue e que novos pedidos ficam para uma eventual continuação.
+    - Pedro informou que o deploy está todo em seu nome; a equipe decidiu transferi-lo para a cliente após a disciplina, criando uma conta na Vercel para ela.
+    - Todas as issues do projeto foram fechadas.
+
+    ## Decisões
+
+    1. **Funcionalidades validadas:** fichas, documentos digitais, alocação em turmas e consulta de registros foram aceitas pela cliente como apresentadas.
+    2. **Aceitar JPEG** no anexo de documentos, além de PDF (para as fotos 3x4).
+    3. **Validação de idade na matrícula** registrada como melhoria: a turma deve ter faixa etária e o sistema deve recusar alunos fora dela.
+    4. **Documentos administrativos** (ofícios, memorandos, notas fiscais e comprovantes) ficam fora do escopo da disciplina; Gabriel levará a ideia ao grupo para avaliar continuidade.
+    5. **Hospedagem:** o sistema segue no plano gratuito; a migração para um plano pago fica para quando a creche precisar.
+    6. **Deploy:** será transferido para uma conta da cliente na Vercel ao fim da disciplina.
+
+    ## Tarefas realizadas
+
+    - Criação de usuário e acesso da cliente ao sistema publicado.
+    - Demonstração dos casos de uso de fichas, documentos digitais, alocação de alunos e consulta de registros, seguindo o checklist de cenários.
+    - Validação do visual com a cliente.
+    - Levantamento de duas melhorias (JPEG e validação de idade) e de uma funcionalidade nova (documentos administrativos).
+
+    ## Pendências
+
+    - **Equipe de desenvolvimento:** permitir anexos em JPEG.
+    - **Equipe de desenvolvimento:** implementar a validação de idade por turma na matrícula.
+    - **Equipe de desenvolvimento:** ajustar as mensagens de erro que diferem do caso de uso ("arquivo indisponível" no download e a mensagem marcada nas fichas).
+    - **Gabriel:** levar ao grupo a demanda de documentos administrativos e avaliar a continuidade do projeto.
+    - **Equipe:** se houver continuidade, confirmar com a cliente se os documentos administrativos seguem modelo fixo ou são avulsos.
+    - **Equipe:** gravar o vídeo da entrega e fazer a apresentação na disciplina.
+    - **Pedro e equipe:** transferir o deploy para uma conta da cliente na Vercel após a disciplina.
