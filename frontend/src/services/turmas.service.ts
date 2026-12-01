@@ -35,13 +35,3 @@ export async function criarTurma(payload: NovaTurmaPayload): Promise<Turma> {
   });
   return normalizarTurma(data);
 }
-
-export async function inativarTurma(id: string): Promise<Turma> {
-  const { data } = await api.patch<TurmaBackend>(`/turmas/${encodeURIComponent(id)}/inativar`);
-  return normalizarTurma(data);
-}
-
-export async function reativarTurma(id: string): Promise<Turma> {
-  const { data } = await api.patch<TurmaBackend>(`/turmas/${encodeURIComponent(id)}/reativar`);
-  return normalizarTurma(data);
-}

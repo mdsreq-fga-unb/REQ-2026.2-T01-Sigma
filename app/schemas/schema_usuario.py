@@ -52,6 +52,7 @@ class UsuarioResponse(BaseModel):
     email:EmailStr
     is_Admin:bool
     ativo:bool
+    criado_por: str | None = None
     created_at:datetime
     updated_at:datetime
 

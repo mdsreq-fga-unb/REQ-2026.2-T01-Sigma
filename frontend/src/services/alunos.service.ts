@@ -409,18 +409,6 @@ export async function listarHistorico(
   };
 }
 
-export async function inativarAluno(id: string): Promise<AlunoCard> {
-  if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A inativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/inativar`);
-  return mapAlunoVisaoGeral(data);
-}
-
-export async function reativarAluno(id: string): Promise<AlunoCard> {
-  if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "A reativação do aluno ainda não está disponível no backend." };
-  const { data } = await api.patch<AlunoVisaoGeralResponse>(`/alunos/${encodeURIComponent(id)}/reativar`);
-  return mapAlunoVisaoGeral(data);
-}
-
 export async function vincularTurma(id: string, turmaId: string): Promise<AlunoCard> {
   if (usandoApiMock) throw { status: 501, code: "ERRO_DESCONHECIDO", message: "O vínculo do aluno à turma ainda não está disponível no backend." };
   // O backend exige `transferir: true` para trocar a turma de um aluno já alocado (RF13).

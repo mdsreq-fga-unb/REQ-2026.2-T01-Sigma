@@ -64,15 +64,6 @@ export function useTurmasEtapas() {
 
   const recarregar = useCallback(() => carregar(aplicado), [carregar, aplicado]);
 
-  /** Atualiza uma linha após inativar/reativar, sem recarregar a página inteira. */
-  function substituirTurma(turma: Turma) {
-    setListagem((atual) =>
-      atual.status === "ok"
-        ? { ...atual, turmas: atual.turmas.map((t) => (t.id === turma.id ? turma : t)) }
-        : atual,
-    );
-  }
-
   return {
     termo,
     setTermo,
@@ -83,6 +74,5 @@ export function useTurmasEtapas() {
     buscar,
     limparBusca,
     recarregar,
-    substituirTurma,
   };
 }

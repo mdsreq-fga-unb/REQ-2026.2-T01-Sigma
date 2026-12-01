@@ -1,14 +1,9 @@
-from datetime import date
 from unittest.mock import patch
-import pytest
 from sqlalchemy.exc import OperationalError
 from app.core.security import create_access_token
-from app.models.aluno import Aluno, Raca, Sexo, StatusAluno
 from app.models.etapa import Etapa
 from app.models.ops import Operacao, Tipo
-from app.models.pessoa import Pessoa
-from app.models.responsavel import Responsavel
-from app.models.turma import StatusTurma, Turma, Turno
+from app.models.turma import StatusTurma, Turma
 
 
 def get_auth_headers(user) -> dict:
@@ -25,8 +20,6 @@ def test_rotas_etapas_e_turmas_exigem_autenticacao(client):
     assert client.post("/etapas", json={"nome": "Etapa 1"}).status_code == 401
     assert client.get("/turmas").status_code == 401
     assert client.post("/turmas", json={"nome": "Turma A", "id_etapa": 1}).status_code == 401
-    assert client.patch("/turmas/1/status").status_code == 401
-    assert client.patch("/turmas/1/inativar").status_code == 401
 
 
 # ----------------- TESTES DE ETAPAS (FP01, FP02 passo 2) -----------------
@@ -288,115 +281,9 @@ def test_listar_turmas_com_filtros_status_e_etapa(client, test_user, db_session)
     assert res_busca.json()[0]["nome"] == "Turma Inativa E1"
 
 
-def test_inativar_turma_sucesso_e_preserva_vinculos_alunos(client, test_user, db_session):
-    """Inativar turma muda somente o status; vínculos com alunos são preservados (RN12)."""
-    headers = get_auth_headers(test_user)
-    etapa = Etapa(nome="Etapa Matriz")
-    db_session.add(etapa)
-    db_session.commit()
-
-    turma = Turma(nome="Turma Flores", id_etapa=etapa.id, status=StatusTurma.ATIVO)
-    db_session.add(turma)
-    db_session.commit()
-
-    # Cria pessoa e responsável para o aluno
-    pessoa = Pessoa(nome="Mãe Joana", cpf="12345678901", data_nasc=date(1990, 1, 1))
-    db_session.add(pessoa)
-    db_session.flush()
-
-    resp = Responsavel(id_pessoa=pessoa.id, telefone="61999998888", email="mae@exemplo.com")
-    db_session.add(resp)
-    db_session.flush()
-
-    aluno = Aluno(
-        nome="Lucas Silva",
-        parentesco_responsavel="Mãe",
-        data_nasc=date(2022, 5, 10),
-        cpf="11122233344",
-        sexo=Sexo.MASCULINO,
-        raca=Raca.PARDO,
-        nacionalidade="Brasileira",
-        uf="DF",
-        logradouro="Rua 1",
-        cidade="Brasília",
-        cep="70000-000",
-        status=StatusAluno.ATIVO,
-        responsavel_id=resp.id,
-        turma_id=turma.id,
-    )
-    db_session.add(aluno)
-    db_session.commit()
-
-    # Inativa turma via PATCH /turmas/{codigo}/status
-    response = client.patch(f"/turmas/{turma.id}/status", headers=headers)
-    assert response.status_code == 200
-    data = response.json()
-    assert data["status"] == "INATIVO"
-    assert data["quantidadeAlunos"] == 1
-
-    # Verifica que no banco o status mudou para INATIVO
-    db_session.expire_all()
-    turma_db = db_session.query(Turma).filter(Turma.id == turma.id).first()
-    assert turma_db.status == StatusTurma.INATIVO
-
-    # RN12: O aluno continua com turma_id vinculado à turma inativada
-    aluno_db = db_session.query(Aluno).filter(Aluno.id == aluno.id).first()
-    assert aluno_db.turma_id == turma.id
-
-    # Auditoria
-    op = (
-        db_session.query(Operacao)
-        .filter(Operacao.tipo == Tipo.INATIVACAO_TURMA)
-        .order_by(Operacao.id.desc())
-        .first()
-    )
-    assert op is not None
-    assert op.id_user == test_user.id
-    assert f"ID {turma.id}" in op.descricao
-
-
-def test_inativar_turma_endpoint_compatibilidade_frontend(client, test_user, db_session):
-    """PATCH /turmas/{codigo}/inativar funciona com mesma lógica de status."""
-    headers = get_auth_headers(test_user)
-    etapa = Etapa(nome="Etapa Secundária")
-    db_session.add(etapa)
-    db_session.commit()
-
-    turma = Turma(nome="Turma Ventos", id_etapa=etapa.id, status=StatusTurma.ATIVO)
-    db_session.add(turma)
-    db_session.commit()
-
-    response = client.patch(f"/turmas/{turma.id}/inativar", headers=headers)
-    assert response.status_code == 200
-    assert response.json()["status"] == "INATIVO"
-
-
-def test_inativar_turma_ja_inativa_retorna_409(client, test_user, db_session):
-    """Inativar turma que já está com status inativo retorna 409 Conflict."""
-    headers = get_auth_headers(test_user)
-    etapa = Etapa(nome="Etapa Terceira")
-    db_session.add(etapa)
-    db_session.commit()
-
-    turma = Turma(nome="Turma Chuva", id_etapa=etapa.id, status=StatusTurma.INATIVO)
-    db_session.add(turma)
-    db_session.commit()
-
-    response = client.patch(f"/turmas/{turma.id}/status", headers=headers)
-    assert response.status_code == 409
-    assert "já está inativa" in response.json()["detail"].lower()
-
-
-def test_inativar_turma_inexistente_retorna_404(client, test_user):
-    """Tentativa de inativar turma inexistente retorna 404."""
-    headers = get_auth_headers(test_user)
-    response = client.patch("/turmas/99999/status", headers=headers)
-    assert response.status_code == 404
-
-
 def test_rotas_proibidas_fora_do_mvp_nao_existem(client, test_user, db_session):
     """
-    Garante que nenhuma rota de exclusão ou inativação de etapa exista.
+    Garante que nenhuma rota de exclusão ou inativação/reativação de turma ou etapa exista (fora do MVP).
     """
     headers = get_auth_headers(test_user)
     etapa = Etapa(nome="Etapa Proibida")
@@ -410,7 +297,10 @@ def test_rotas_proibidas_fora_do_mvp_nao_existem(client, test_user, db_session):
     assert client.delete(f"/turmas/{turma.id}", headers=headers).status_code in {404, 405}
     assert client.delete(f"/etapas/{etapa.id}", headers=headers).status_code in {404, 405}
 
-    # Nenhuma inativação de etapa permitida
+    # Nenhuma inativação ou reativação de turma/etapa permitida
+    assert client.patch(f"/turmas/{turma.id}/status", headers=headers).status_code in {404, 405}
+    assert client.patch(f"/turmas/{turma.id}/inativar", headers=headers).status_code in {404, 405}
+    assert client.patch(f"/turmas/{turma.id}/reativar", headers=headers).status_code in {404, 405}
     assert client.patch(f"/etapas/{etapa.id}/status", headers=headers).status_code in {404, 405}
     assert client.patch(f"/etapas/{etapa.id}/inativar", headers=headers).status_code in {404, 405}
 

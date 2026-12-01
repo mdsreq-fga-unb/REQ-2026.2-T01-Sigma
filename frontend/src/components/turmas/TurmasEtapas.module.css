@@ -115,14 +115,6 @@
   border-radius: 2px;
 }
 
-.acaoPerigo {
-  color: var(--color-danger);
-}
-
-.acaoSucesso {
-  color: var(--color-success);
-}
-
 /* ---------- Lista de etapas ---------- */
 .etapas {
   margin: 0;

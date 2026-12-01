@@ -21,18 +21,14 @@ export const MSG = {
   vinculoInativo: "Não é possível criar vínculos com turmas ou etapas inativas.", // FE05 (RN11)
   etapaCadastrada: "Etapa cadastrada com sucesso",
   turmaCadastrada: "Turma cadastrada com sucesso",
-  registroInativado: "Registro inativado com sucesso.",
-  turmaReativada: "Turma reativada com sucesso.",
 
   // UC04 – Gerenciar Fichas de Matrícula
   cardCriado: "Card criado com sucesso",
   fichaSalva: "Ficha salva com sucesso",
   fichaSalvaDetalhe: "alteração registrada no histórico",
-  cardInativado: "Card inativado",
-  cardReativado: "Card reativado",
   alunoVinculado: "Aluno vinculado à turma",
   cpfEmUso: "Já existe um aluno cadastrado com este CPF.", // FE02 (RN07)
-  matriculaInativa: "Este card está inativo e não pode ser editado. Reative o card para fazer alterações.", // FE03 (RN10)
+  matriculaInativa: "Este card está inativo e não pode ser editado.", // FE03 (RN10)
   fichaIncompleta: "Preencha todos os campos obrigatórios destacados.", // FE01 (RN06)
   falhaSalvar: "Não foi possível salvar. Verifique a conexão e tente novamente; nenhum dado foi gravado.", // FE04
   turmaIndisponivel: "Esta turma não está mais ativa. Escolha outra turma.", // RN11

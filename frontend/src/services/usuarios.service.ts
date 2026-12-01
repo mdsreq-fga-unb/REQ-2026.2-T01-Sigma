@@ -7,6 +7,7 @@ interface UsuarioBackend {
   email: string;
   is_Admin: boolean;
   ativo: boolean;
+  criado_por?: string | null;
   created_at?: string;
 }
 
@@ -25,7 +26,7 @@ function normalizarUsuario(usuario: UsuarioBackend): Usuario {
     perfil: usuario.is_Admin ? "ADMINISTRADOR" : "USUARIO",
     ativo: usuario.ativo,
     criadoEm: usuario.created_at ?? new Date().toISOString(),
-    criadoPor: null,
+    criadoPor: usuario.criado_por ?? null,
   };
 }
 

@@ -17,6 +17,10 @@ router = APIRouter(
 )
 
 
+def _serializar_usuario(usuario: Usuario, criado_por: str | None) -> UsuarioResponse:
+    return UsuarioResponse.model_validate(usuario).model_copy(update={"criado_por": criado_por})
+
+
 @router.post(
         "",
     response_model=UsuarioResponse,
@@ -44,7 +48,7 @@ def cadastrar_usuario(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Falha de conexão com o banco de dados",
         )
-    return usuario
+    return _serializar_usuario(usuario, admin.nome)
 
 
 
@@ -68,7 +72,13 @@ def listar_usuarios(
     itens, total = repository_usuario.listar_usuarios(
         db, offset=(pagina - 1) * tamanho, limite=tamanho
     )
-    return {"itens": itens, "total": total, "pagina": pagina, "tamanho": tamanho}
+    criadores = repository_usuario.mapa_criadores_usuarios(db, [u.id for u in itens])
+    return {
+        "itens": [_serializar_usuario(u, criadores.get(u.id)) for u in itens],
+        "total": total,
+        "pagina": pagina,
+        "tamanho": tamanho,
+    }
 
 
 @router.put(
@@ -128,7 +138,8 @@ def _alterar_status_usuario(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Falha de conexão com o banco de dados",
         )
-    return usuario
+    criado_por = repository_usuario.obter_criador_usuario(db, usuario.id)
+    return _serializar_usuario(usuario, criado_por)
 
 
 @router.patch(

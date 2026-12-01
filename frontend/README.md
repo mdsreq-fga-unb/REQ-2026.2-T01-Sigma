@@ -65,20 +65,18 @@ Essas variáveis já estão em `.env.development` (carregado por `npm run dev`).
 | Login / sessão / logout | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
 | Lista e busca de alunos (RF21) | `GET /alunos?busca=&status=&id_turma=&pagina=&tamanho=` |
 | Criar / abrir card (UC04) | `POST /alunos`, `GET /alunos/{id_aluno}` |
-| Inativar / reativar card (RF11, RF12) | `PATCH /alunos/{id_aluno}/inativar`, `PATCH /alunos/{id_aluno}/reativar` |
 | Vincular / transferir turma (RF13) | `PATCH /alunos/{id_aluno}/turma` `{ id_turma, transferir }` |
 | Histórico de edições (RF17) | `GET /alunos/{id_aluno}/historico` |
 | Fichas e termos (UC04) | `GET/PUT /matriculas/{id_matricula}/{requerimento\|socioeconomica\|termo-imagem\|termo-saida\|termo-compromisso}` e `.../pdf` |
 | Texto oficial do termo de imagem | `GET /termos/uso-imagem/texto` |
 | Documentos digitais (UC05) | `GET/POST /alunos/{id}/documentos`, `PUT /alunos/{id}/documentos/{id_doc}`, `GET .../{id_doc}/arquivo` |
 | Usuários (UC02) | `GET/POST /usuarios`, `PATCH /usuarios/{id}/inativar\|reativar`, `PUT /usuarios/redefinir-senha` |
-| Turmas e etapas (UC06) | `GET/POST /turmas`, `PATCH /turmas/{id}/inativar\|reativar`, `GET/POST /etapas` |
+| Turmas e etapas (UC06) | `GET/POST /turmas`, `GET/POST /etapas` |
 
 **Observações de contrato:**
 - A busca de alunos ignora maiúsculas, minúsculas e acentos (RF21) e devolve `total` (resultado do filtro) e `totalCadastrados` (todos os cards).
 - `PATCH /alunos/{id}/turma` exige `transferir: true` quando o aluno já tem turma; o frontend envia automaticamente.
 - Erros de negócio com distinção na tela (ex.: `MATRICULA_INATIVA`, `STATUS_INVALIDO`, `TURMA_INATIVA`, `FORMATO_INVALIDO`) chegam como `{ "detail": { "code": "...", "message": "..." } }`; os demais seguem o formato padrão do FastAPI (`detail` string ou lista de validação).
-- A reativação de turma existe no backend (`PATCH /turmas/{id}/reativar`) e é usada pelo modal de status.
 
 ## Scripts
 
