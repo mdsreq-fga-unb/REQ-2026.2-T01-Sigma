@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1284,26 +1284,383 @@
 </ul>
 </div>
 <div class="tabbed-block">
-<h1 id="registro-walkthrough-pelo-sistema-e-checklists-funcionais-uc01-uc02-uc06">Registro: Walkthrough pelo Sistema e Checklists Funcionais (UC01, UC02, UC06)</h1>
-<p><strong>Tipo:</strong> Validação com a Cliente · <strong>Data:</strong> 16/11/2026<br />
-<strong>Tema:</strong> demonstração (<em>walkthrough</em>) pelo sistema implementado na Iteração 6 para autenticação (<code>UC01</code>), gerenciamento de usuários (<code>UC02</code>) e estrutura escolar (<code>UC06</code>), com validação dos checklists funcionais.<br />
-<strong>Evidências:</strong> <a href="../../doc-visao/registros-dod/">Registros de DoD e Checklists Funcionais</a></p>
-<h2 id="objeto-e-resultado">Objeto e resultado</h2>
+<h1 id="ata-walkthrough-pelo-sistema-e-checklists-funcionais-uc01-uc02-uc06">Ata: Walkthrough pelo Sistema e Checklists Funcionais (UC01, UC02, UC06)</h1>
+<p><strong>Tipo:</strong> Reunião com a Cliente · <strong>Data:</strong> 16/11/2026 · <strong>Duração:</strong> ~39 min.<br />
+<strong>Tema:</strong> apresentação à cliente dos três primeiros casos de uso implementados (UC01, UC02 e UC06) e alinhamento interno sobre o checklist de DoR/DoD.<br />
+<strong>Link do vídeo:</strong> <a href="https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261116%5F193716%2DMeeting%20Recording%2Emp4&amp;ga=1&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2E19da3e69%2D9167%2D4fc2%2Dae1b%2Ddbb669f5e240">Gravação da reunião</a></p>
+<h2 id="participantes_2">Participantes</h2>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gabriel Vieira Octacilio Pinheiro (condutor)</td>
+<td>Representante de desenvolvimento e time</td>
+</tr>
+<tr>
+<td>Letícia Pretto</td>
+<td>Cliente/representante da creche</td>
+</tr>
+<tr>
+<td>Pedro Lucas Rocha Manera</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Lucas Peixoto Rodrigues</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>João Gabriel Rolim Veiga</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Jorge Vasquez</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Bryan Smith Rodrigues Cavalcante</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pautas_2">Pautas</h2>
 <ul>
-<li><strong>Objeto avaliado:</strong> funcionalidades implementadas na Iteração 6 (<code>UC01</code>, <code>UC02</code> e <code>UC06</code>) em execução.</li>
-<li><strong>Resultado:</strong> checklists funcionais validados com a representante da creche em 16/11/2026 (PDFs publicados nos registros de DoD).</li>
-<li><strong>Pendência complementar:</strong> vincular aos registros de DoD as evidências técnicas de testes de integração e verificação dos RNFs.</li>
+<li><strong>Entrega dos três casos de uso:</strong> Gabriel informou que os três módulos combinados com a cliente (UC01, UC02 e UC06) estão prontos e funcionando.</li>
+<li><strong>Mudança de cor:</strong> a mudança de cor pedida pela cliente ainda não foi implementada; Gabriel a classificou como uma alteração simples.</li>
+<li><strong>Acesso ao sistema:</strong> Gabriel enviaria o link do sistema à cliente para a demonstração.</li>
+<li><strong>Checklist de DoR/DoD (conversa interna):</strong> Lucas tirou dúvidas sobre o preenchimento do checklist dos casos de uso validados.</li>
+</ul>
+<h2 id="objeto-e-tipo-da-validacao_1">Objeto e tipo da validação</h2>
+<ul>
+<li><strong>Objeto avaliado:</strong> sistema implementado, com os casos de uso 1, 2 e 6. Pela ata de 30/11, a reunião anterior apresentou os módulos de usuários e de turmas e etapas.</li>
+<li><strong>Resultado registrado:</strong> na conversa interna, a equipe tratou os três casos de uso como validados pela cliente.</li>
+</ul>
+<h2 id="conversa-interna-da-equipe-apos-a-demonstracao">Conversa interna da equipe (após a demonstração)</h2>
+<ul>
+<li><strong>Data de início dos casos de uso:</strong> Lucas precisava informar no checklist a data em que a equipe começou a implementar os UC01, UC02 e UC06, mas ninguém lembrava. Ele usou 05/11 como valor provisório. Pedro disse que as datas que tinha colocado antes, com base nos commits, também eram estimadas, e que o certo é conferir pela reunião em que isso foi decidido. Pedro lembrou que foi para isso que pediu que todas as reuniões fossem registradas no GitHub Pages.</li>
+<li><strong>Responsável pela avaliação:</strong> Lucas registrou a Letícia como representante e perguntou se o responsável pela avaliação deveria ser parte da equipe ou a equipe inteira. Como todos estavam presentes, ficou a equipe inteira.</li>
+<li>Pedro sugeriu pausar a gravação, e a reunião foi encerrada.</li>
+</ul>
+<h2 id="decisoes_2">Decisões</h2>
+<ol>
+<li><strong>UC01, UC02 e UC06</strong> foram considerados validados pela cliente.</li>
+<li><strong>Mudança de cor</strong> pedida pela cliente fica para implementação posterior.</li>
+<li><strong>Responsável pela avaliação</strong> no checklist de DoR/DoD: toda a equipe de desenvolvimento; representante da cliente: Letícia.</li>
+<li><strong>Data de início</strong> dos casos de uso deve ser confirmada pelas atas e gravações das reuniões, não estimada.</li>
+</ol>
+<h2 id="tarefas-realizadas_2">Tarefas realizadas</h2>
+<ul>
+<li>Apresentação dos casos de uso 1, 2 e 6 à cliente.</li>
+<li>Preenchimento do checklist de DoR/DoD dos casos de uso validados (data de início ainda provisória).</li>
+</ul>
+<h2 id="pendencias_2">Pendências</h2>
+<ul>
+<li><strong>Equipe de desenvolvimento:</strong> implementar a mudança de cor pedida pela cliente.</li>
+<li><strong>Lucas:</strong> substituir a data provisória (05/11) no checklist pela data real de início, conferindo nas atas. A ata de 04/11 registra a liberação do início do backend nesse dia.</li>
 </ul>
 </div>
 <div class="tabbed-block">
-<h1 id="registro-apresentacao-do-sistema-completo-e-homologacao-uat">Registro: Apresentação do Sistema Completo e Homologação (UAT)</h1>
-<p><strong>Tipo:</strong> Reunião com a Cliente (Agendada) · <strong>Data:</strong> 30/11/2026<br />
+<h1 id="ata-apresentacao-do-sistema-completo-e-homologacao-uat">Ata: Apresentação do Sistema Completo e Homologação (UAT)</h1>
+<p><strong>Tipo:</strong> Reunião com a Cliente · <strong>Data:</strong> 30/11/2026<br />
 <strong>Tema:</strong> apresentação final do sistema completo integrado na branch <code>developer</code> (após os PRs <code>#145</code>, <code>#158</code> e <code>#159</code>) para validação dos fluxos de <code>UC04</code>, <code>UC05</code>, <code>UC07</code> e <code>UC08</code> e encaminhamento da homologação/piloto.</p>
 <h2 id="pauta-prevista">Pauta prevista</h2>
 <ul>
 <li>Demonstração completa da jornada de matrícula pela interface (<code>UC01</code>, <code>UC02</code>, <code>UC04</code>, <code>UC05</code>, <code>UC06</code>, <code>UC07</code> e <code>UC08</code>).</li>
 <li>Definição final com a cliente sobre retenção ou remoção do arquivo anterior na substituição de documentos (<code>UC05</code>, <code>RF15</code>).</li>
 <li>Coleta de aceite/homologação (UAT) e definição de suporte/manutenção para o piloto de 5 fichas.</li>
+</ul>
+<p><strong>Tipo:</strong> Reunião com a Cliente · <strong>Data:</strong> 30/11/2026 · <strong>Duração:</strong> ~44 min (≈38 min com a cliente e ≈6 min de conversa interna da equipe; trechos informais foram omitidos desta ata).<br />
+<strong>Tema:</strong> demonstração e validação, com a cliente, das funcionalidades implementadas de fichas, documentos digitais, alocação de alunos em turmas e consulta de registros; levantamento de melhorias.<br />
+<strong>Link do vídeo:</strong> <a href="https://unbbr-my.sharepoint.com/personal/242004706_aluno_unb_br/_layouts/15/stream.aspx?id=%2Fpersonal%2F242004706%5Faluno%5Funb%5Fbr%2FDocuments%2FGrava%C3%A7%C3%B5es%2FMeeting%20with%20Gabriel%20Vieira%20Octacilio%20Pinheiro%2D20261130%5F195113%2DGrava%C3%A7%C3%A3o%20de%20Reuni%C3%A3o%2Emp4&amp;ga=1&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2E59af1212%2D3284%2D451a%2D910b%2D7307937d3ca9">Gravação da reunião</a></p>
+<h2 id="participantes_3">Participantes</h2>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gabriel Vieira Octacilio Pinheiro (condutor)</td>
+<td>Representante de desenvolvimento e time</td>
+</tr>
+<tr>
+<td>Letícia Pretto</td>
+<td>Cliente/representante da creche</td>
+</tr>
+<tr>
+<td>Pedro Lucas Rocha Manera</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Lucas Peixoto Rodrigues</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>João Gabriel Rolim Veiga</td>
+<td>Equipe de desenvolvimento (entrou por volta dos 17 min)</td>
+</tr>
+<tr>
+<td>Jorge Vasquez</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+<tr>
+<td>Bryan Smith Rodrigues Cavalcante</td>
+<td>Equipe de desenvolvimento</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pautas_3">Pautas</h2>
+<ul>
+<li><strong>Acesso da cliente ao sistema:</strong> Gabriel enviou o link do sistema no WhatsApp e criou um usuário para a Letícia. O primeiro login falhou por divergência no e-mail cadastrado; após a correção, a cliente conseguiu entrar.</li>
+<li><strong>Retomada:</strong> na reunião anterior foram apresentados os módulos de usuários e de turmas e etapas. Nesta reunião foram apresentados o caso de uso 4 (fichas de matrícula), o caso de uso 5 (documentos digitais), a alocação de alunos em turmas e a consulta de registros.</li>
+<li><strong>Roteiro de validação:</strong> Gabriel percorreu o sistema em produção seguindo um checklist de cenários (fluxo principal, fluxos de exceção e regras), marcando o que funcionou e o que precisa de ajuste.</li>
+<li><strong>Visual:</strong> confirmação com a cliente sobre o visual mais infantil (nuvens e tons mais claros) pedido anteriormente.</li>
+<li><strong>Uso futuro:</strong> entrega do projeto na disciplina nesta semana e intenção da creche de usar o sistema no 1º semestre de 2027.</li>
+</ul>
+<h2 id="objeto-e-tipo-da-validacao_2">Objeto e tipo da validação</h2>
+<ul>
+<li><strong>Objeto avaliado:</strong> sistema implementado e publicado na nuvem (não mais o protótipo), acessado pela cliente com usuário próprio.</li>
+<li><strong>Forma:</strong> demonstração guiada por Gabriel com usuário administrador, com a cliente acompanhando e podendo testar com o próprio login.</li>
+<li><strong>Resultado registrado:</strong> a cliente validou as funcionalidades apresentadas e afirmou que, para a demanda atual de alunos da creche, o sistema já pode ser usado. Pediu duas melhorias e uma funcionalidade nova (ver Decisões).</li>
+</ul>
+<h2 id="cenarios-demonstrados">Cenários demonstrados</h2>
+<h3 id="fichas-de-matricula-uc04">Fichas de matrícula (UC04)</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Criar card de aluno com dados básicos (nome, nascimento, sexo, NIS com 11 dígitos, CPF, naturalidade, responsável, telefone) e etapa desejada</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Validação de CPF inválido</td>
+<td>Funciona (erro exibido ao criar o card)</td>
+</tr>
+<tr>
+<td>Listar, pesquisar por nome e filtrar alunos por turma</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Preencher fichas obrigatórias (socioeconômica, uso de imagem, saída, compromisso escolar e requerimento), com reaproveitamento dos dados pessoais já cadastrados</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Campos obrigatórios marcados com asterisco; impedir salvamento com obrigatórios em branco</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Salvar ficha, reabrir com os dados mantidos e status "preenchida" no card</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Baixar ficha em PDF no layout da ficha atual da creche, com espaços de assinatura</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Vincular aluno a uma turma da etapa informada no cadastro</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Editar ficha (ex.: endereço de QNM para QNO), com reflexo no histórico e no PDF</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Confirmar/cancelar antes de gravar; cancelar não salva nada</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Impedir CPF duplicado e bloquear edição de matrícula inativa</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Restringir fichas a usuários autenticados</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Mensagem de erro específica prevista no caso de uso</td>
+<td>Parcial: aparece outra mensagem, sem prejuízo ao funcionamento</td>
+</tr>
+<tr>
+<td>Inativar e reativar matrícula</td>
+<td>Fora do MVP (pós-MVP)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="documentos-digitais-uc05">Documentos digitais (UC05)</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anexar PDF arrastando o arquivo e escolhendo o tipo (ficha assinada ou documento entregue, ex.: certidão de nascimento); o item sai de "pendente"</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Substituir documento existente</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Baixar documento anexado e baixar as fichas</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Histórico do sistema (quem alterou, qual campo, valor anterior e novo), visível para todos os usuários</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Rejeitar arquivo fora do formato PDF (teste com <code>.txt</code>)</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Aceitar fotos em JPEG</td>
+<td>Não implementado; pedido pela cliente nesta reunião</td>
+</tr>
+<tr>
+<td>Falha no download: informar "arquivo indisponível"</td>
+<td>Parcial: o download é interrompido, mas a mensagem exibida é "erro de conexão com o sistema"</td>
+</tr>
+<tr>
+<td>Falha no upload/substituição sem registro parcial</td>
+<td>Funciona, com a mesma ressalva de mensagem</td>
+</tr>
+<tr>
+<td>Restringir upload/download a usuários autenticados e bloquear anexos em matrícula inativa</td>
+<td>Regra registrada para o time de desenvolvimento</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alocacao-de-alunos-em-turmas">Alocação de alunos em turmas</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buscar aluno pelo nome e ver turma e etapa atuais</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Selecionar nova turma e transferir o aluno (teste da turma A para a turma B)</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Cancelar a alteração</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Aluno não encontrado</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Turma inativada não aparece como destino (teste inativando a turma A)</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Turma de destino igual à atual não pode ser escolhida (já vem selecionada)</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Impedir alteração em matrícula não ativa</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Aluno fica em exatamente uma turma e uma etapa; alocação inicial ocorre no cadastro do card</td>
+<td>Funciona</td>
+</tr>
+</tbody>
+</table>
+<h3 id="consulta-de-registros">Consulta de registros</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buscar aluno pelo nome completo ou por trecho do nome</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Informar quando nenhum registro é encontrado</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Retornar a lista em menos de 2 segundos</td>
+<td>No limite: lentidão causada pelo plano gratuito da hospedagem</td>
+</tr>
+<tr>
+<td>Bloquear acesso sem autenticação (após sair, acessar <code>/alunos</code> pela URL)</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Usuário com conta inativa não consegue entrar</td>
+<td>Funciona</td>
+</tr>
+</tbody>
+</table>
+<h2 id="discussoes">Discussões</h2>
+<ul>
+<li><strong>Lentidão do sistema:</strong> Gabriel explicou que o sistema está hospedado em nuvem (Vercel) no plano gratuito, que suspende após alguns minutos (cerca de 5 a 10) sem uso, deixando a próxima interação mais lenta. Se a creche precisar, é possível migrar para um plano pago ou outra nuvem dedicada, decisão que fica para depois.</li>
+<li><strong>Fotos 3x4:</strong> a cliente explicou que os responsáveis entregam as fotos em papel e a secretaria tira foto delas, por isso o sistema precisa aceitar JPEG além de PDF.</li>
+<li><strong>Validação de idade na matrícula:</strong> a cliente sugeriu que cada turma tenha a faixa de idade (ano de nascimento) e que o sistema recuse a matrícula de um aluno cuja data de nascimento não se encaixe, evitando matricular uma criança na turma errada.</li>
+<li><strong>Visual:</strong> a cliente aprovou o visual com nuvens e tons mais claros.</li>
+<li><strong>Documentos administrativos:</strong> a cliente lembrou que, na primeira reunião, foi pedido o arquivamento digital de documentos administrativos da escola, além dos documentos de alunos: ofícios, memorandos, notas fiscais e comprovantes recebidos com frequência (ex.: entrega semanal de merenda, entrega de gás, atestados). Hoje tudo é arquivado em pastas físicas, e o sistema atual da creche atende só a parte de alunos. Gabriel disse não se lembrar desse pedido e que levará o assunto à equipe. Isso fica fora do escopo entregue na disciplina.</li>
+<li><strong>Uso pela creche:</strong> a entrega na disciplina acontece nesta semana. A creche pretende começar a usar o sistema no 1º semestre de 2027, e a equipe fica à disposição para demandas futuras.</li>
+</ul>
+<h2 id="conversa-interna-da-equipe-apos-a-saida-da-cliente">Conversa interna da equipe (após a saída da cliente)</h2>
+<ul>
+<li>Ninguém da equipe se lembrava do pedido de documentos administrativos; Lucas considerou que pode ter sido citado na primeira reunião e passado despercebido pelo volume de informação.</li>
+<li>Lucas e Pedro avaliaram que a cliente validou o que foi feito, que não houve erros na demonstração e que o sistema está pronto para a apresentação na disciplina.</li>
+<li>Bryan apontou que, antes de propor uma solução para os documentos administrativos, é preciso saber se eles seguem um modelo fixo (como as fichas) ou se são avulsos, pois isso muda a solução.</li>
+<li>A equipe concordou que o escopo fechado com a cliente foi entregue e que novos pedidos ficam para uma eventual continuação.</li>
+<li>Pedro informou que o deploy está todo em seu nome; a equipe decidiu transferi-lo para a cliente após a disciplina, criando uma conta na Vercel para ela.</li>
+<li>Todas as issues do projeto foram fechadas.</li>
+</ul>
+<h2 id="decisoes_3">Decisões</h2>
+<ol>
+<li><strong>Funcionalidades validadas:</strong> fichas, documentos digitais, alocação em turmas e consulta de registros foram aceitas pela cliente como apresentadas.</li>
+<li><strong>Aceitar JPEG</strong> no anexo de documentos, além de PDF (para as fotos 3x4).</li>
+<li><strong>Validação de idade na matrícula</strong> registrada como melhoria: a turma deve ter faixa etária e o sistema deve recusar alunos fora dela.</li>
+<li><strong>Documentos administrativos</strong> (ofícios, memorandos, notas fiscais e comprovantes) ficam fora do escopo da disciplina; Gabriel levará a ideia ao grupo para avaliar continuidade.</li>
+<li><strong>Hospedagem:</strong> o sistema segue no plano gratuito; a migração para um plano pago fica para quando a creche precisar.</li>
+<li><strong>Deploy:</strong> será transferido para uma conta da cliente na Vercel ao fim da disciplina.</li>
+</ol>
+<h2 id="tarefas-realizadas_3">Tarefas realizadas</h2>
+<ul>
+<li>Criação de usuário e acesso da cliente ao sistema publicado.</li>
+<li>Demonstração dos casos de uso de fichas, documentos digitais, alocação de alunos e consulta de registros, seguindo o checklist de cenários.</li>
+<li>Validação do visual com a cliente.</li>
+<li>Levantamento de duas melhorias (JPEG e validação de idade) e de uma funcionalidade nova (documentos administrativos).</li>
+</ul>
+<h2 id="pendencias_3">Pendências</h2>
+<ul>
+<li><strong>Equipe de desenvolvimento:</strong> permitir anexos em JPEG.</li>
+<li><strong>Equipe de desenvolvimento:</strong> implementar a validação de idade por turma na matrícula.</li>
+<li><strong>Equipe de desenvolvimento:</strong> ajustar as mensagens de erro que diferem do caso de uso ("arquivo indisponível" no download e a mensagem marcada nas fichas).</li>
+<li><strong>Gabriel:</strong> levar ao grupo a demanda de documentos administrativos e avaliar a continuidade do projeto.</li>
+<li><strong>Equipe:</strong> se houver continuidade, confirmar com a cliente se os documentos administrativos seguem modelo fixo ou são avulsos.</li>
+<li><strong>Equipe:</strong> gravar o vídeo da entrega e fazer a apresentação na disciplina.</li>
+<li><strong>Pedro e equipe:</strong> transferir o deploy para uma conta da cliente na Vercel após a disciplina.</li>
 </ul>
 </div>
 </div>
@@ -1365,10 +1722,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/modal.js"></script>
       
