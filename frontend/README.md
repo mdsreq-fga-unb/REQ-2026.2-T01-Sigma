@@ -65,7 +65,6 @@ Essas variáveis já estão em `.env.development` (carregado por `npm run dev`).
 | Login / sessão / logout | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
 | Lista e busca de alunos (RF21) | `GET /alunos?busca=&status=&id_turma=&pagina=&tamanho=` |
 | Criar / abrir card (UC04) | `POST /alunos`, `GET /alunos/{id_aluno}` |
-| Inativar / reativar card (RF11, RF12) | `PATCH /alunos/{id_aluno}/inativar`, `PATCH /alunos/{id_aluno}/reativar` |
 | Vincular / transferir turma (RF13) | `PATCH /alunos/{id_aluno}/turma` `{ id_turma, transferir }` |
 | Histórico de edições (RF17) | `GET /alunos/{id_aluno}/historico` |
 | Fichas e termos (UC04) | `GET/PUT /matriculas/{id_matricula}/{requerimento\|socioeconomica\|termo-imagem\|termo-saida\|termo-compromisso}` e `.../pdf` |

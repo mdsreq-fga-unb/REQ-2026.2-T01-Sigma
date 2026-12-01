@@ -38,28 +38,6 @@
   gap: 10px;
 }
 
-/* "Inativar card": ação destrutiva em texto vermelho, como no protótipo. */
-.inativar {
-  min-height: 40px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--color-danger);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.inativar:hover {
-  background: var(--color-danger-bg);
-}
-
-.inativar:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--color-focus);
-}
-
 .aviso {
   margin-bottom: 16px;
 }

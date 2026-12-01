@@ -9,7 +9,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useToast } from "@/components/ui/Toast";
 import { isoParaData } from "@/lib/alunos";
 import { MSG } from "@/lib/mensagens";
-import { inativarAluno, obterAluno, reativarAluno } from "@/services/alunos.service";
+import { obterAluno } from "@/services/alunos.service";
 import {
   baixarPdfRequerimento,
   baixarPdfSocioeconomica,
@@ -18,7 +18,6 @@ import {
   baixarPdfTermoSaida,
 } from "@/services/fichas.service";
 import type { AlunoCard } from "@/types";
-import { ConfirmacaoModal } from "../ConfirmacaoModal";
 import { mensagemErroAluno } from "../erros";
 import { AlunoCardContext } from "./AlunoCardContext";
 import { VincularTurmaModal } from "./VincularTurmaModal";
@@ -46,7 +45,7 @@ const PDF_DA_ABA: Partial<Record<string, (idMatricula: string) => Promise<void>>
 };
 
 type Carga = { status: "carregando" } | { status: "erro"; mensagem: string } | { status: "ok"; card: AlunoCard };
-type Modal = "reativar" | "inativar" | "vincular" | null;
+type Modal = "vincular" | null;
 
 /** "Nascida em 12/03/2024 · Turma A · Berçário · Ano letivo 2026" */
 function subtitulo(card: AlunoCard): string {
@@ -164,14 +163,9 @@ export function AlunoCardShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className={styles.acoes}>
-          {inativo ? (
-            <Button onClick={() => setModal("reativar")}>Reativar card</Button>
-          ) : (
+          {!inativo && (
             <>
-              <Button variant="danger" onClick={() => setModal("inativar")}>
-              Inativar card
-            </Button>
-            <Button variant="secondary" onClick={() => setModal("vincular")}>
+              <Button variant="secondary" onClick={() => setModal("vincular")}>
                 Vincular à turma
               </Button>
               {/* Baixa o PDF da ficha/termo da aba aberta; nas demais abas fica desabilitado. */}
@@ -193,8 +187,7 @@ export function AlunoCardShell({ children }: { children: ReactNode }) {
         // UC04 FE03 / RN10: card inativo é somente consulta.
         <div className={styles.aviso}>
           <Alert variant="warning">
-            Este card está inativo. As fichas ficam disponíveis apenas para consulta e nenhuma ação pode ser feita até a
-            reativação.
+            Este card está inativo. As fichas ficam disponíveis apenas para consulta.
           </Alert>
         </div>
       )}
@@ -225,37 +218,6 @@ export function AlunoCardShell({ children }: { children: ReactNode }) {
       </nav>
 
       {children}
-
-      {modal === "inativar" && (
-        <ConfirmacaoModal
-          titulo={`Inativar o card de ${card.aluno.nome}?`}
-          descricao="O card fica somente consulta até ser reativado. Os dados e o histórico não são apagados."
-          rotuloConfirmar="Inativar card"
-          rotuloEnviando="Inativando..."
-          variante="danger"
-          onConfirmar={async () => {
-            atualizar(await inativarAluno(card.id));
-            setModal(null);
-            toast(MSG.cardInativado, "alteração registrada no histórico");
-          }}
-          onClose={() => setModal(null)}
-        />
-      )}
-
-      {modal === "reativar" && (
-        <ConfirmacaoModal
-          titulo={`Reativar o card de ${card.aluno.nome}?`}
-          descricao="O card volta a ficar ativo e as fichas podem ser editadas novamente."
-          rotuloConfirmar="Reativar card"
-          rotuloEnviando="Reativando..."
-          onConfirmar={async () => {
-            atualizar(await reativarAluno(card.id));
-            setModal(null);
-            toast(MSG.cardReativado, "alteração registrada no histórico");
-          }}
-          onClose={() => setModal(null)}
-        />
-      )}
 
       {modal === "vincular" && (
         <VincularTurmaModal
