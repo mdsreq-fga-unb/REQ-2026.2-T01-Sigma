@@ -806,20 +806,17 @@ def test_pdf_tem_todas_as_secoes_e_a_forma_escolhida_marcada(client, matricula_t
     texto = texto_do_pdf(pdf)
 
     for trecho in (
+        # Layout do modelo em papel: texto corrido e opções no formato ( ) / (X).
         "Termo de Autorização de Saída do Aluno",
-        "Ano letivo 2026",
-        "RESPONSÁVEL LEGAL",  # títulos de seção saem em caixa alta
-        "ALUNO(A)",
-        "SAÍDA DA ESCOLA",
-        "PESSOAS AUTORIZADAS A BUSCAR O ALUNO",
+        "Na condição de responsável legal eu",
+        "Saída da Escola:",
         "Maria das Graças Souza",
         "Ana Beatriz de Souza",
-        "10/05/2022",  # nascimento em dd/mm/aaaa
         "Maternal I",
         "Integral",  # período
-        "☐ Responsáveis (pai/mãe)",
-        "☐ Transporte escolar",
-        "☒ Outros",
+        "( ) Responsáveis (pai/mãe)",
+        "( ) Transporte escolar",
+        "(X) Outros",
         "Vizinha, quando o transporte atrasar",
         "João Carlos de Souza",
         "Avô",
@@ -828,9 +825,7 @@ def test_pdf_tem_todas_as_secoes_e_a_forma_escolhida_marcada(client, matricula_t
         "Se outra pessoa for buscar a criança, a escola precisa ser avisada com antecedência.",
         "Águas Lindas de Goiás",  # local fixo, da configuração
         "09/03/2026",
-        "Assinatura do responsável legal",
-        "Página 1 de 1",
-        "Gerado em",
+        "Responsável legal",
     ):
         assert normalizar(trecho) in texto, trecho
 
@@ -843,7 +838,9 @@ def test_pdf_usa_o_local_da_configuracao(client, matricula_termos, auth_termos, 
     texto = texto_do_pdf(client.get(_url(matricula_termos, "/pdf"), headers=auth_termos).content)
 
     assert "Brasília" in texto
-    assert "Águas Lindas de Goiás" not in texto.replace("Sociedade Estação Vida", "")
+    assert "Brasília, " in texto
+    # O timbre e o rodapé trazem o endereço fixo da creche; só a linha de local/data muda.
+    assert "Águas Lindas de Goiás, " not in texto
 
 
 @pular_sem_pdf
@@ -853,9 +850,9 @@ def test_pdf_sem_termo_salvo_sai_em_branco_com_as_opcoes_desmarcadas(client, mat
     assert res.status_code == 200
     texto = texto_do_pdf(res.content)
     assert "Ana Beatriz de Souza" in texto
-    assert "☐ Responsáveis (pai/mãe)" in texto and "☐ Transporte escolar" in texto and "☐ Outros" in texto
-    assert "☒" not in texto
-    assert "Assinatura do responsável legal" in texto
+    assert "( ) Responsáveis (pai/mãe)" in texto and "( ) Transporte escolar" in texto and "( ) Outros" in texto
+    assert "(X)" not in texto
+    assert "Responsável legal" in texto
 
 
 @pytest.mark.parametrize("id_matricula", [0, -1, 2_147_483_648, 10**20])

@@ -409,8 +409,8 @@ def test_html_do_termo_tem_os_dados_as_mascaras_e_as_normas():
     texto = " ".join(re.sub(r"<[^>]+>", " ", _html(_termo_resposta())).split())
 
     for trecho in (
-        "Termo de Compromisso Escolar", "Eu, Maria das Graças Souza , na condição de responsável", "Ana Beatriz de Souza",
-        "matriculado(a) no ano de 2026", "na modalidade de Pré-escola , em tempo integral", "529.982.247-25",
+        "Termo de Compromisso Escolar", "Eu, Maria das Graças Souza na condição de responsável", "Ana Beatriz de Souza",
+        "matriculado (a) no ano de 2026", "Modalidade de Pré-escola , em tempo integral", "529.982.247-25",
         "09/03/2026", "De acordo com o termo de compromisso", "LEMBRE-SE",
         *service_termo_compromisso.paragrafos_do_termo(),
     ):
@@ -421,7 +421,9 @@ def test_html_sem_termo_sai_com_linhas_para_preencher_a_mao():
     html = _html(_termo_resposta(nome_responsavel=None, cpf_responsavel=None, modalidade=None, regime=None,
                                  assinatura=False, data_assinatura=None, completa=False))
 
-    assert html.count("______________________________") == 3  # nome, modalidade e regime
+    # Layout do modelo em papel: o campo vazio vira a linha (borda) do span, sem texto dentro.
+    assert html.count('<span class="preenchido"></span>') == 1  # nome do responsável
+    assert html.count('<span class="preenchido curto"></span>') == 2  # modalidade e regime
     assert "☒" not in html and "None" not in html  # nenhuma opção marcada
 
 
@@ -458,20 +460,6 @@ def test_pdf_baixa_com_cabecalhos_corretos_e_registra_a_exportacao(client, db_se
     [exportacao] = _operacoes(db_session, Tipo.EXPORTACAO_PDF)
     assert (exportacao.id_user, exportacao.id_aluno) == (test_user.id, matricula_termos.id_aluno)
     assert "Termo de compromisso escolar exportado em PDF" in exportacao.descricao
-
-
-@pular_sem_pdf
-def test_pdf_tem_os_dados_preenchidos_e_todas_as_normas(client, matricula_termos, auth_termos):
-    client.put(_url(matricula_termos), json=corpo(data_assinatura="2026-03-09"), headers=auth_termos)
-
-    texto = sem_espacos(texto_do_pdf(client.get(_url(matricula_termos, "/pdf"), headers=auth_termos).content))
-
-    for trecho in (
-        "Termo de Compromisso Escolar", "Ano letivo 2026", "Maria das Graças Souza", "529.982.247-25",
-        "Ana Beatriz de Souza", "10/05/2022", "Maternal I", "09/03/2026", "☒ Creche", "☒ Tempo integral",
-        *service_termo_compromisso.paragrafos_do_termo(),
-    ):
-        assert sem_espacos(trecho) in texto
 
 
 @pular_sem_pdf

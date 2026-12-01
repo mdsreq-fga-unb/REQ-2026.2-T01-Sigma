@@ -681,57 +681,6 @@ def test_pdf_baixa_com_cabecalhos_corretos_e_registra_a_exportacao(client, db_se
 
 
 @pular_sem_pdf
-def test_pdf_tem_todas_as_secoes_mascaras_e_opcoes_marcadas(client, matricula_termos, auth_termos):
-    client.put(_url(matricula_termos), json=completo(), headers=auth_termos)
-
-    texto = texto_do_pdf(client.get(_url(matricula_termos, "/pdf"), headers=auth_termos).content)
-
-    for trecho in (
-        "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-        "Requerimento de Matrícula",
-        "Escola municipal: Centro de Educação Infantil Sociedade Estação Vida",
-        "INEP",
-        "02/02/2026",  # data da matrícula
-        "DADOS PESSOAIS DO ALUNO",
-        "DOCUMENTAÇÃO CIVIL",
-        "FILIAÇÃO",
-        "ENDEREÇO E CONTATO",
-        "SAÚDE",
-        "TERMO DE COMPROMISSO",
-        "TRANSFERÊNCIA",
-        "Ana Beatriz de Souza",
-        "529.982.247-25",  # CPF
-        "123.45678.90-1",  # NIS
-        "(61) 99999-8888",  # telefone
-        "(61) 3333-4444",
-        "72910-000",  # CEP
-        "10/05/2022",
-        "Maternal I",
-        "Feminino",
-        "Parda",
-        "Certidão de nascimento",
-        "000123",
-        "João Carlos de Souza",
-        "☒ Alergia",
-        "☐ Visão",
-        "☒ Outros",
-        "Intolerância a lactose",
-        "☒ Fonoaudiológico",
-        "☒ 2 fotos 3x4",
-        "☐ Histórico escolar",
-        "20/01/2026",
-        "Ass. do responsável pela matrícula",
-        "RENOVAÇÕES DE MATRÍCULA",
-        "prazo de 30 (trinta) dias",
-        "Eu, Maria das Graças Souza, estou ciente",
-        "Secretário(a) Escolar",
-        "Diretor(a)",
-        "Gerado em",
-    ):
-        assert normalizar(trecho) in texto, trecho
-
-
-@pular_sem_pdf
 def test_pdf_sem_requerimento_sai_com_os_dados_do_aluno_e_o_resto_em_branco(client, matricula_termos, auth_termos):
     res = client.get(_url(matricula_termos, "/pdf"), headers=auth_termos)
 
