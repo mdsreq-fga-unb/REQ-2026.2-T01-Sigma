@@ -43,6 +43,9 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+        - name: mermaid-caminho
+          class: mermaid-caminho
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -59,6 +62,11 @@ markdown_extensions:
 extra_css:
   - stylesheets/custom.css
 
+extra_javascript:
+  - javascripts/modal.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid-caminho.js
+
 nav:
   - Início: index.md
 
@@ -70,10 +78,11 @@ nav:
       - 5 Engenharia de Requisitos: doc-visao/5_requisitos.md
       - 6 Cronograma e entregas: doc-visao/6_cronograma.md
       - 7 Interação entre Equipe e Cliente: doc-visao/7_interacao.md
-      - 8 Requisitos: doc-visao/8_requisitos.md
+      - 8 Catálogo Unificado de Requisitos: doc-visao/8_requisitos.md
       - 9 DoR & DoD: doc-visao/9_dor_dod.md
-      - 10 Backlog do produto: doc-visao/10_backlog.md
+      - 10 MVP: doc-visao/10_backlog.md
       - 11 Lições Aprendidas: doc-visao/11_licoes.md
+      - 12 Registros de DoD: doc-visao/registros-dod/index.md
 
   #- Casos de Uso: doc-visao/casos-uso/index.md
 
@@ -82,9 +91,10 @@ nav:
     - Atividade 4: atividades/atividade_4.md
     - atividade 5: atividades/atividade_5.md
   - Atas de Reunião:
-
-    - Reunião unidade 2: reunioes/ata1.md
-    # - Reunião unidade 1: reunioes/ata2.md
+    - Índice de Reuniões: reunioes/index.md
+    - Unidade 1 — Concepção (24/08): reunioes/unidade1.md
+    - Unidade 2 — Elaboração (23/09 a 12/10): reunioes/ata1.md
+    - Unidade 3 — Construção e Transição (30/10 a 30/11): reunioes/unidade3.md
 
   - Especificação:
     - Casos de Uso: doc-visao/casos-uso/index.md
