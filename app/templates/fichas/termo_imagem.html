@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+  {# Layout do modelo em papel "Termo de Autorização de Uso de Imagem". Uma página só.
+     Imagens com caminho relativo: o service de PDF informa app/templates como base_url. #}
+  <style>
+    @page { size: A4; margin: 8mm 18mm 8mm 18mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11pt; line-height: 1.25; color: #000; margin: 0; }
+    .pagina { position: relative; height: 280mm; }
+
+    /* Cabeçalho */
+    .timbre { display: flex; align-items: center; padding-left: 9mm; }
+    .timbre img { width: 19mm; margin-right: 3mm; }
+    .timbre .texto { font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 8pt; line-height: 1.3; }
+    .conveniada { font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 8pt; margin: 3mm 0 0 0; text-indent: 5mm; padding-bottom: 1mm; border-bottom: 0.8pt solid #000; }
+
+    h1 { text-align: center; font-size: 11pt; font-weight: bold; margin: 5mm 0 9mm 0; }
+    p { margin: 0 0 2.5mm 0; text-align: justify; }
+
+    /* Campo sublinhado no meio do texto */
+    .v { display: inline-block; border-bottom: 0.6pt solid #000; min-width: 25mm; text-align: center; text-indent: 0; line-height: 1.1; }
+    .v.g { min-width: 72mm; } .v.m { min-width: 42mm; } .v.p { min-width: 9mm; }
+    .linha { display: flex; align-items: flex-end; margin: 0 0 2.5mm 0; }
+    .linha .v { flex: 1; margin-right: 1mm; }
+
+    .data { text-align: right; margin: 9mm 0 12mm 0; }
+    .assinatura { width: 66mm; margin-left: auto; text-align: right; }
+    .assinatura .tr { border-top: 0.6pt solid #000; margin-bottom: 1mm; }
+
+    /* Rodapé */
+    .rodape { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; }
+    .rodape img { width: 11mm; margin-right: 2mm; }
+    .rodape .texto { flex: 1; border-top: 0.8pt solid #000; padding-top: 2.5mm; text-align: center; font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 6.5pt; line-height: 1.3; }
+  </style>
+</head>
+<body>
+<div class="pagina">
+
+  <div class="timbre">
+    <img src="static/logo_sev.png" alt="">
+    <div class="texto">
+      <div>SEV - Sociedade Estação Vida</div>
+      <div>Sociedade Civil sem fins lucrativos - CNPJ - 03.860.360/0001-51</div>
+      <div>Quadra 55 Conjunto A Lote 35 Setor 05 – Águas Lindas/GO.</div>
+    </div>
+  </div>
+  <div class="conveniada">Centro de Educacional Sociedade Estação Vida – Conveniada com a Prefeitura Municipal de Águas Lindas.</div>
+
+  <h1>{{ titulo or "Termo de Autorização de Uso de Imagem – Aluno Menor de Idade" }}</h1>
+
+  <div class="linha">
+    Responsável Legal&nbsp;<span class="v">{{ responsavel.nome }}</span>
+    nacionalidade&nbsp;<span class="v" style="flex: 0 0 22mm;">{{ responsavel.nacionalidade }}</span>
+  </div>
+  <div class="linha">
+    RG<span class="v">{{ responsavel.rg }}</span>EstadoCivil<span class="v">{{ responsavel.estado_civil }}</span>CPF<span class="v" style="flex: 1.4;">{{ responsavel.cpf|cpf }}</span>
+  </div>
+  <div class="linha">Residente na&nbsp;<span class="v">{{ responsavel.residente_em }}</span></div>
+
+  {# Texto integral do modelo em papel. #}
+  <p>
+    Representante legal do(a) aluno(a) <span class="v g">{{ aluno.nome }}</span>,
+    nascido(a) aos <span class="v m">{{ aluno.data_nascimento|data }}</span>,
+    menor de idade, aluno(a) do Centro de Educação Infantil Sociedade Estação Vida,
+    <b>{{ "NÃO AUTORIZO" if autoriza == false else "AUTORIZO" }}</b>, o uso da imagem do(a) meu(minha) filho (a),
+    em todo e qualquer material entre fotos e documentos, para ser utilizada em campanhas promocionais e
+    institucional do Centro de Educação Infantil Sociedade Estação Vida, localizada na Quadra 55 conjunto “A”
+    lote 35 Setor 5 Águas Lindas, inscrita no CNPJ sob o nº 03.860.360/0001-51, sejam essas destinadas à
+    divulgação ao público em geral e/ou apenas para alunos da escola. A presente autorização é concedida a título
+    gratuito, abrangendo o uso da imagem acima mencionada em todo território nacional e no exterior, sob qualquer
+    forma e meios, ou seja, em destaques: I – out-door; II – bus-door, folhetos em geral (encartes, mala-direta,
+    catálogo, etc.); III – folder de apresentação; IV – anúncios em revistas e jornais em geral; V – home page;
+    VI – cartazes; VII – back-light; VIII – mídia eletrônica (painéis, vídeo-tapes, televisão, cinema, programa
+    para rádio, entre outros). Por esta ser a expressão da minha vontade declaro que autorizo o uso acima descrito
+    da imagem de meu filho, sem que nada haja a ser reclamado a título de direitos conexos à sua imagem ou a
+    qualquer outro, e assino a presente autorização em 02(duas) vias de igual teor e forma.
+  </p>
+
+  <div class="data">
+    {{ local or "Águas Lindas" }},
+    {% if data %}{{ data|data }}{% else %}<span class="v p"></span>de <span class="v m"></span> de {{ ano_letivo }}{% endif %}
+  </div>
+
+  <div class="assinatura">
+    <div class="tr"></div>
+    Responsável legal
+  </div>
+
+  <div class="rodape">
+    <img src="static/mascote.png" alt="">
+    <div class="texto">
+      Escola Municipal Sociedade Estação Vida-EMSEV - Quadra 55 Lote 35 Setor 05, Águas Lindas de Goiás CEP: 72910-000 –
+      e-mail: emsevida@gmail.com – Telefone (61) 9360-1921/ (61) 9132-9846 – Facebook: Escola Municipal Sociedade Estação Vida –
+      Orkut: Escola Municipal Sociedade Estação Vida.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 48px;
+  overflow: hidden;
+  background: var(--color-primary-dark);
+  color: var(--color-primary-dark-contrast);
+}
+
+/* Conteúdo acima das nuvens decorativas. */
+.panel > :not(.cloud) {
+  position: relative;
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.cloudTop {
+  width: 260px;
+  top: 100px;
+  right: -60px;
+}
+
+.cloudSmall {
+  width: 110px;
+  top: 150px;
+  left: 50px;
+}
+
+.cloudBottomLeft {
+  width: 240px;
+  bottom: 84px;
+  left: -70px;
+}
+
+.cloudBottomRight {
+  width: 150px;
+  bottom: 64px;
+  right: 30px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.headline {
+  max-width: 400px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2f6bf2;
+  color: #fff;
+}
+
+.footer {
+  font-size: 13px;
+  color: var(--color-primary-dark-muted);
+}

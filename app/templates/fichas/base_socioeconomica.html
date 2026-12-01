@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{% block titulo %}Ficha{% endblock %}</title>
+  {# Sem nada externo: imagens vêm de app/templates/static (base_url do service de PDF). #}
+  <style>
+    @page { size: A4; margin: 8mm 17mm 8mm 17mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+      font-size: 10.5pt; color: #000; line-height: 1.2; margin: 0;
+    }
+
+    /* Cada página é um bloco de altura fixa: o rodapé fica sempre embaixo */
+    .pagina { position: relative; height: 280mm; }
+    .pagina + .pagina { page-break-before: always; }
+
+    /* Marca d'água (mascote clareado), atrás de tudo */
+    .marca-dagua { position: absolute; left: 0; right: 0; top: 52mm; text-align: center; z-index: -1; }
+    .marca-dagua img { width: 148mm; }
+
+    /* Cabeçalho (timbre) */
+    .timbre { display: flex; align-items: center; padding-bottom: 1.5mm; border-bottom: 0.8pt solid #000; margin: 0 0 7mm 0; }
+    .timbre-logo { width: 19mm; height: auto; margin-right: 3mm; }
+    .timbre-texto { font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 8pt; line-height: 1.25; }
+
+    /* Rodapé */
+    .rodape { position: absolute; left: 0; right: 0; bottom: 0; border-top: 0.8pt solid #000; padding-top: 1.5mm; display: flex; align-items: flex-start; }
+    .rodape-logo { width: 9mm; height: auto; margin-right: 2mm; }
+    .rodape-texto { font-family: "Times New Roman", "Liberation Serif", serif; font-weight: bold; font-size: 6.5pt; line-height: 1.35; padding-top: 2mm; }
+    .rodape .link { color: #1a3fa0; text-decoration: underline; }
+
+    /* Títulos */
+    .titulo { text-align: center; font-weight: bold; text-decoration: underline; color: #1f3b8f; font-size: 10.5pt; margin: 0 0 4mm 0; }
+    .creche { font-size: 8.5pt; margin: 0 0 1.5mm 0; }
+
+    /* Moldura do formulário */
+    .moldura { border: 0.8pt solid #000; padding: 0 1.5mm 2mm 1.5mm; }
+    .moldura-titulo { text-align: center; font-weight: bold; margin: 0 0 1.5mm 0; }
+
+    /* Linha de campos: rótulo em negrito + espaço sublinhado */
+    .l { display: flex; align-items: flex-end; margin: 0 0 2.6mm 0; font-weight: bold; }
+    .l .rot { white-space: nowrap; margin-right: 0.5mm; }
+    .l .v { flex: 1; border-bottom: 0.6pt solid #555; min-height: 1.2em; padding-left: 1mm; margin-right: 1.5mm; overflow: hidden; font-weight: normal; }
+    .l .v:last-child { margin-right: 0; }
+    .l .f2 { flex: 2; } .l .f3 { flex: 3; } .l .f4 { flex: 4; } .l .f5 { flex: 5; }
+    .l .curto { flex: 0 0 14mm; }
+
+    p.texto { margin: 0 0 2.6mm 0; font-weight: bold; text-align: justify; }
+    .marca { white-space: pre; }
+    .racas span { white-space: nowrap; }
+
+    /* Perguntas e opções */
+    .pergunta { font-weight: bold; margin: 4mm 0 0.5mm 0; }
+    .pergunta.recuo { padding-left: 5mm; text-indent: -5mm; text-align: justify; }
+    .opcao { margin: 0 0 0.3mm 4mm; font-size: 9pt; }
+    .opcao .l { margin: 0; font-weight: normal; }
+    .opcao .l .v { flex: 0 0 40mm; }
+
+    ul.regras { margin: 0.5mm 0 1mm 0; padding-left: 5mm; text-align: justify; }
+    ul.regras li { margin-bottom: 0.3mm; }
+    ul.regras li.azul { color: #1f3b8f; }
+
+    /* Tabela do núcleo familiar */
+    table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm 0; background: rgba(255,255,255,0.6); }
+    th, td { border: 0.6pt solid #000; padding: 0 1.5mm; height: 6mm; font-size: 9pt; }
+    th { font-size: 7.5pt; text-align: center; font-weight: bold; color: #1f3b8f; text-transform: uppercase; }
+    td.comp { width: 21%; text-align: center; color: #1f3b8f; }
+    .obs { margin: 0 0 3mm 0; }
+    .obs .rot { font-weight: bold; }
+
+    /* Propriedades: linhas pautadas */
+    .opcao-forte { font-weight: bold; margin: 0 0 0 5mm; }
+    .pauta { border-bottom: 0.6pt solid #000; min-height: 5mm; padding-left: 1mm; }
+    .pauta:first-of-type { margin-top: 6mm; }
+
+    /* Declaração e assinatura */
+    .alerta { text-align: justify; margin: 3mm 0 5mm 0; }
+    .data-linha { text-align: center; margin: 0 0 7mm 0; }
+    .data-linha .sub { display: inline-block; min-width: 12mm; border-bottom: 0.6pt solid #000; text-align: center; }
+    .data-linha .sub.mes { min-width: 24mm; } .data-linha .sub.ano { min-width: 24mm; }
+    .assinatura { text-align: center; }
+    .assinatura .nome { min-height: 5mm; margin-bottom: 0.5mm; }
+    .assinatura .traco { border-top: 0.6pt solid #000; width: 72mm; margin: 0 auto 4mm auto; }
+    .assinatura .bloco { margin-bottom: 7mm; }
+  </style>
+</head>
+<body>
+  {% block conteudo %}{% endblock %}
+</body>
+</html>

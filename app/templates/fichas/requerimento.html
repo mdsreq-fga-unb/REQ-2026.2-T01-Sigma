@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+  {# Layout do modelo em papel "REQUERIMENTO DE MATRÍCULA" da Prefeitura.
+     Imagens com caminho relativo: o service de PDF informa app/templates como base_url. #}
+  <style>
+    @page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Calibri, Carlito, "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 8pt; color: #000; line-height: 1.2; margin: 0; }
+    .pagina + .pagina { page-break-before: always; }
+
+    /* Cabeçalho */
+    .topo { display: flex; align-items: center; margin: 4mm 0 2mm 6mm; }
+    .topo img { width: 50mm; }
+    .secretaria { flex: 1; margin-left: 4mm; text-align: center; color: #2e74b5; font-weight: bold; font-size: 8.5pt; }
+    .secretaria .faixa { border-bottom: 2.2pt solid #00b050; margin: 7mm 4mm 0 12mm; }
+    .titulo { text-align: center; font-weight: bold; text-decoration: underline; font-size: 8pt; margin: 0 0 4mm 0; }
+    .escola { margin: 0 0 1.5mm 6mm; font-weight: bold; font-size: 8pt; }
+    .inep { margin: 0 0 2mm 6mm; font-weight: bold; font-size: 11pt; }
+    .escola .v, .inep .v { display: inline-block; border-bottom: 0.8pt solid #000; min-width: 66mm; font-weight: normal; }
+    .inep .v { min-width: 38mm; font-size: 9pt; }
+
+    /* Caixas */
+    .caixa { border: 0.7pt solid #000; padding: 1mm 1.8mm 3mm 1.8mm; margin-bottom: 4mm; }
+    .caixa-titulo { text-align: center; font-weight: bold; text-decoration: underline; font-size: 8pt; margin: 0 0 1.5mm 0; }
+
+    /* Linhas: rótulo em caixa alta + valor sublinhado */
+    .l { display: flex; align-items: flex-end; margin: 0 0 2.4mm 0; text-transform: uppercase; }
+    .l .r { white-space: nowrap; margin-right: 0.5mm; }
+    .l .v { flex: 1; border-bottom: 0.6pt solid #000; min-height: 1.15em; padding-left: 1mm; margin-right: 2mm; text-transform: none; overflow: hidden; white-space: nowrap; }
+    .l .v:last-child { margin-right: 0; }
+    .l .f2 { flex: 2; } .l .f3 { flex: 3; } .l .f4 { flex: 4; }
+    .l .c { flex: 0 0 12mm; } .l .m { flex: 0 0 22mm; }
+    .l .t { white-space: nowrap; margin-right: 3mm; }
+    .marca { white-space: pre; }
+
+    /* Opções em grade (saúde) */
+    .grade { display: flex; flex-wrap: wrap; text-transform: uppercase; margin: 0 0 1mm 0; }
+    .grade span { flex: 0 0 25%; margin-bottom: 2.4mm; white-space: nowrap; }
+    .pauta { border-bottom: 0.6pt solid #000; height: 4.2mm; margin-bottom: 1.8mm; }
+    .obs { display: flex; align-items: flex-end; margin-bottom: 1.8mm; }
+    .obs .v { flex: 1; border-bottom: 0.6pt solid #000; min-height: 1.15em; padding-left: 1mm; }
+
+    /* Renovações: 2 colunas de caixinhas */
+    .renov { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .renov .bx { flex: 0 0 48.5%; border: 0.7pt solid #000; padding: 1mm 2mm 2mm 2mm; margin-bottom: 1.2mm; text-align: center; font-size: 6.8pt; }
+    .renov .bx .e { text-align: left; margin-bottom: 1.5mm; }
+    .renov .bx .ass { font-size: 8pt; margin: 1.5mm 0 4mm 0; }
+    .renov .bx .tr { border-top: 0.6pt solid #000; width: 75%; margin: 0 auto; }
+    .sub { display: inline-block; border-bottom: 0.6pt solid #000; min-width: 7mm; text-align: center; }
+    .sub.ano { min-width: 10mm; }
+
+    .texto { text-align: justify; margin: 0 0 2mm 0; }
+    .texto .v { display: inline-block; border-bottom: 0.6pt solid #000; min-width: 120mm; font-weight: bold; }
+    .docs { display: flex; flex-wrap: wrap; text-transform: uppercase; }
+    .docs .rot { flex: 0 0 22mm; }
+    .docs .lista { flex: 1; display: flex; flex-wrap: wrap; }
+    .docs .col { flex: 0 0 50%; margin-bottom: 2mm; white-space: nowrap; }
+
+    .assinaturas { display: flex; justify-content: space-around; margin-top: 9mm; font-size: 9pt; text-align: center; }
+    .assinaturas .tr { border-top: 0.6pt solid #000; width: 55mm; margin: 0 auto 2.5mm auto; }
+  </style>
+</head>
+<body>
+
+{# ( ) ou (X), como no formulário impresso #}
+{% macro marca(marcado) %}<span class="marca">({{ "X" if marcado else " " }})</span>{% endmacro %}
+
+{% set sexo = (pessoais.sexo or "")|upper %}
+{% set raca = (pessoais.raca or "")|upper %}
+{% set certidao = (documentacao.tipo_certidao or "")|upper %}
+
+{# ===================== PÁGINA 1 ===================== #}
+<div class="pagina">
+  <div class="topo">
+    <img src="static/logo_prefeitura.jpg" alt="">
+    <div class="secretaria">SECRETARIA MUNICIPAL DE EDUCAÇÃO<div class="faixa"></div></div>
+  </div>
+
+  <div class="titulo">{{ (titulo or "Requerimento de Matrícula")|upper }}</div>
+  <div class="escola">ESCOLA MUNICIPAL: <span class="v">{{ nome_creche }}</span></div>
+  <div class="inep">INEP:<span class="v"></span></div>
+
+  <div class="caixa">
+    <div class="caixa-titulo">DADOS PESSOAIS DO ALUNO</div>
+
+    <div class="l">
+      <span class="r">Ano de escolaridade:</span><span class="v f2">{{ matricula.ano_escolaridade }}</span>
+      <span class="r">Turma:</span><span class="v">{{ matricula.turma }}</span>
+      <span class="r">Ano letivo:</span><span class="v">{{ ano_letivo }}</span>
+      <span class="r">Data da matrícula:</span><span class="v">{{ matricula.data_matricula|data }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Nome do aluno:</span><span class="v">{{ pessoais.nome }}</span>
+      <span class="r">Sexo: M {{ marca(sexo.startswith("M")) }} F {{ marca(sexo.startswith("F")) }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Nº do NIS:</span><span class="v">{{ pessoais.nis|nis }}</span>
+      <span class="r">Data de nasc.:</span><span class="v">{{ pessoais.data_nascimento|data }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Naturalidade:</span><span class="v f3">{{ pessoais.naturalidade }}</span>
+      <span class="r">UF:</span><span class="v c">{{ pessoais.uf }}</span>
+      <span class="r">Nacionalidade:</span><span class="v">{{ pessoais.nacionalidade }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Cor/raça:&nbsp;</span>
+      {% for rot in ["Branca", "Preta", "Parda", "Amarela", "Indígena", "Não declarada"] %}
+        <span class="t">{{ marca(raca == rot|upper) }} {{ rot }}</span>
+      {% endfor %}
+    </div>
+    <div class="l">
+      <span class="r">Nº RG:</span><span class="v f2">{{ documentacao.rg }}</span>
+      <span class="r">Org/emissor:</span><span class="v">{{ documentacao.orgao_emissor }}</span>
+      <span class="r">UF:</span><span class="v c">{{ documentacao.uf_rg }}</span>
+      <span class="r">Data expedição:</span><span class="v">{{ documentacao.data_expedicao|data }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Cert/civil&nbsp;&nbsp;</span>
+      <span class="t">{{ marca("NASC" in certidao) }} Cert.nasc.</span>
+      <span class="t">{{ marca("CASA" in certidao) }} Cert. casamento</span>
+      <span class="r">Nº do termo:</span><span class="v f2">{{ documentacao.num_termo }}</span>
+      <span class="r">FL:</span><span class="v">{{ documentacao.folha }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Livro:</span><span class="v">{{ documentacao.livro }}</span>
+      <span class="r">Data da emissão da cert.:</span><span class="v">{{ documentacao.data_emissao_certidao|data }}</span>
+      <span class="r">Nº doc/estrag:</span><span class="v">{{ documentacao.documento_estrangeiro }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Nome do cartório:</span><span class="v f4">{{ documentacao.nome_cartorio }}</span>
+      <span class="r">UF:</span><span class="v c">{{ documentacao.uf_cartorio }}</span>
+      <span class="r">Nº CPF:</span><span class="v f2">{{ pessoais.cpf|cpf }}</span>
+    </div>
+    <div class="l"><span class="r">Nome do pai:</span><span class="v">{{ filiacao.pai.nome }}</span></div>
+    <div class="l"><span class="r">Nome da mãe:</span><span class="v">{{ filiacao.mae.nome }}</span></div>
+    <div class="l">
+      <span class="r">Local de trabalho do pai:</span><span class="v f2">{{ filiacao.pai.local_trabalho }}</span>
+      <span class="r">Fone:</span><span class="v">{{ filiacao.pai.telefone_trabalho|telefone }}</span>
+    </div>
+    <div class="l">
+      <span class="r">Local de trabalho da mãe:</span><span class="v f2">{{ filiacao.mae.local_trabalho }}</span>
+      <span class="r">Fone:</span><span class="v">{{ filiacao.mae.telefone_trabalho|telefone }}</span>
+    </div>
+    <div class="l"><span class="r">Escolaridade do pai:</span><span class="v">{{ filiacao.pai.escolaridade }}</span></div>
+    <div class="l"><span class="r">Escolaridade da mãe:</span><span class="v">{{ filiacao.mae.escolaridade }}</span></div>
+    <div class="l">
+      <span class="r">Endereço:</span>
+      <span class="v f3">
+        {%- set partes = [endereco.logradouro, ("nº " ~ endereco.numero) if endereco.numero, endereco.bairro, endereco.cidade, endereco.uf, endereco.cep|cep if endereco.cep] -%}
+        {{ partes|select|join(", ") }}
+      </span>
+      <span class="r">Fone:</span><span class="v">{{ endereco.telefone|telefone }}</span>
+    </div>
+    <div class="l"><span class="r">Ass. do responsável pela matrícula:</span><span class="v"></span></div>
+  </div>
+
+  <div class="caixa">
+    <div class="caixa-titulo">PROBLEMA DE SAÚDE</div>
+    <div class="grade">
+      {% for item in saude.problemas %}<span>{{ marca(item.marcada) }} {{ item.rotulo }}</span>{% endfor %}
+    </div>
+    <div class="obs">OBS:<span class="v">{{ saude.observacao_problemas }}</span></div>
+    <div class="pauta"></div>
+  </div>
+</div>
+
+{# ===================== PÁGINA 2 ===================== #}
+<div class="pagina">
+  <div class="caixa" style="margin-top: 8mm;">
+    <div class="caixa-titulo">ACOMPANHAMENTO MÉDICO</div>
+    <div class="grade">
+      {% for item in saude.acompanhamentos %}<span>{{ marca(item.marcada) }} {{ item.rotulo }}</span>{% endfor %}
+    </div>
+    <div class="obs">OBS:<span class="v">{{ saude.observacao_acompanhamentos }}</span></div>
+    <div class="pauta"></div>
+  </div>
+
+  {# Renovações não são gravadas no sistema: caixas em branco para preencher à mão, como no papel. #}
+  <div class="renov">
+    {% for _ in range(linhas_renovacao or 6) %}
+    <div class="bx">
+      <div class="e">MATRÍCULA RENOVADA EM: <span class="sub"></span>/<span class="sub"></span>/<span class="sub ano"></span></div>
+      PARA O <span class="sub"></span> ANO
+      <div class="ass">ASS. DO RESPONSÁVEL:</div>
+      <div class="tr"></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="caixa">
+    <div class="caixa-titulo">TRANSFERÊNCIA</div>
+    <div class="l">
+      <span class="r">Data do pedido:</span><span class="v">{{ transferencia.data_pedido|data }}</span>
+      <span class="r">Data da entrega:</span><span class="v">{{ transferencia.data_entrega|data }}</span>
+    </div>
+    <div class="l" style="font-size: 9pt;"><span class="r">Nome do responsável:</span><span class="v">{{ transferencia.nome_responsavel }}</span></div>
+    <div class="l" style="margin-bottom: 0;"><span class="r">Ass. do responsável:</span><span class="v"></span></div>
+  </div>
+
+  <div class="caixa">
+    <div class="caixa-titulo">TERMO DE COMPROMISSO</div>
+    <p class="texto">
+      Eu, <span class="v">{{ compromisso.nome_responsavel }}</span> estou ciente que devo entregar os documentos,
+      abaixo relacionados no prazo de 30 (trinta) dias, e que por falta dos mesmos a matrícula do(a) aluno(a) estará incompleta.
+    </p>
+    <div class="docs">
+      <span class="rot">Documentos:</span>
+      <div class="lista">
+        {% for item in compromisso.documentos %}<span class="col">{{ marca(item.marcada) }} {{ item.rotulo }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="assinaturas">
+    <div><div class="tr"></div>Secretário(a) Escolar</div>
+    <div><div class="tr"></div>Diretor(a)</div>
+  </div>
+</div>
+
+</body>
+</html>
