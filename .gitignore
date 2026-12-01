@@ -1,17 +1,17 @@
-
 .venv/
 
 __pycache__/
+**/__pycache__/
 *.py[cod]
 
 .pytest_cache/
 
 .env
 
-
 .vscode/
 .idea/
 
+site/
 
 .DS_Store
 Thumbs.db
@@ -42,6 +42,4 @@ AGENTS.md
 # Diversos
 .vercel
 *.pem
-.DS_Store
-Thumbs.db
 uploads/
