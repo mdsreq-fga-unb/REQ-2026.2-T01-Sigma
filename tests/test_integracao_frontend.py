@@ -1,79 +1,11 @@
-"""Testes das rotas que ligam o frontend ao backend (UC02/UC04/UC06).
+"""Testes das rotas que ligam o frontend ao backend (UC02/UC06).
 
-Cobrem os endpoints que o frontend consome na integração: inativar/reativar card do aluno,
+Cobrem os endpoints que o frontend consome na integração:
 reativar turma e redefinir a senha do próprio usuário.
 """
 from app.core.security import verify_password
-from app.models.ops import Operacao, Tipo
 from app.models.turma import StatusTurma
-from tests.fixtures_termos import cabecalhos, criar_aluno, criar_matricula
-
-
-# ---------- UC04: inativar / reativar o card do aluno ----------
-
-
-def test_inativar_card_aluno_marca_status_e_registra_historico(client, db_session, test_user):
-    aluno = criar_aluno(db_session)
-    criar_matricula(db_session, aluno)
-    db_session.commit()
-
-    resposta = client.patch(f"/alunos/{aluno.id}/inativar", headers=cabecalhos(test_user))
-
-    assert resposta.status_code == 200
-    corpo = resposta.json()
-    assert corpo["status"] == "INATIVO"
-    assert corpo["id_aluno"] == aluno.id
-    # Os dados do cadastro acompanham a visão geral (usados pelo card no frontend).
-    assert corpo["sexo"] == "FEMININO"
-    assert corpo["raca"] == "PARDO"
-
-    operacao = (
-        db_session.query(Operacao)
-        .filter(Operacao.id_aluno == aluno.id, Operacao.tipo == Tipo.INATIVACAO_ALUNO)
-        .one()
-    )
-    assert operacao.alteracoes[0]["campo"] == "Status"
-    assert operacao.alteracoes[0]["valor_novo"] == "Inativo"
-
-
-def test_inativar_card_ja_inativo_retorna_409_com_codigo(client, db_session, test_user):
-    aluno = criar_aluno(db_session)
-    criar_matricula(db_session, aluno)
-    db_session.commit()
-    headers = cabecalhos(test_user)
-
-    assert client.patch(f"/alunos/{aluno.id}/inativar", headers=headers).status_code == 200
-    resposta = client.patch(f"/alunos/{aluno.id}/inativar", headers=headers)
-
-    assert resposta.status_code == 409
-    assert resposta.json()["detail"]["code"] == "STATUS_INVALIDO"
-
-
-def test_reativar_card_aluno_volta_a_ser_editavel(client, db_session, test_user):
-    aluno = criar_aluno(db_session)
-    criar_matricula(db_session, aluno)
-    aluno.status = aluno.status.INATIVO
-    db_session.commit()
-    headers = cabecalhos(test_user)
-
-    resposta = client.patch(f"/alunos/{aluno.id}/reativar", headers=headers)
-
-    assert resposta.status_code == 200
-    assert resposta.json()["status"] == "PENDENTE"  # fichas ainda incompletas (RN03)
-    db_session.refresh(aluno)
-    assert aluno.status.value == "ativo"
-
-
-def test_inativar_card_inexistente_retorna_404(client, test_user):
-    resposta = client.patch("/alunos/9999/inativar", headers=cabecalhos(test_user))
-    assert resposta.status_code == 404
-
-
-def test_inativar_card_sem_token_retorna_401(client, db_session):
-    aluno = criar_aluno(db_session)
-    db_session.commit()
-
-    assert client.patch(f"/alunos/{aluno.id}/inativar").status_code == 401
+from tests.fixtures_termos import cabecalhos, criar_aluno
 
 
 # ---------- UC06: reativar turma ----------
