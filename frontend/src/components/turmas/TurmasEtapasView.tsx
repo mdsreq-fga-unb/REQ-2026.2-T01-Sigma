@@ -6,8 +6,6 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { MSG } from "@/lib/mensagens";
-import type { Turma } from "@/types";
-import { AlterarStatusTurmaModal, type AcaoStatusTurma } from "./AlterarStatusTurmaModal";
 import { BuscaEstrutura } from "./BuscaEstrutura";
 import { EtapasList, EtapasListSkeleton } from "./EtapasList";
 import { NenhumResultado } from "./NenhumResultado";
@@ -20,10 +18,9 @@ import styles from "./TurmasEtapas.module.css";
 type ModalAberto =
   | { tipo: "nova-turma" }
   | { tipo: "nova-etapa" }
-  | { tipo: "status"; turma: Turma; acao: AcaoStatusTurma }
   | null;
 
-// UC06 – Gerenciar Estrutura Escolar (RF18, RF19, RF20, RF24) e UC08 FP02/FA02 – Buscar turmas e etapas (RF22)
+// UC06 – Gerenciar Estrutura Escolar (RF18, RF20, RF24) e UC08 FP02/FA02 – Buscar turmas e etapas (RF22)
 export function TurmasEtapasView() {
   const toast = useToast();
   const estado = useTurmasEtapas();
@@ -43,12 +40,6 @@ export function TurmasEtapasView() {
     setModal(null);
     toast(mensagem);
     void estado.recarregar();
-  }
-
-  function onStatusAlterado(turma: Turma, acao: AcaoStatusTurma) {
-    estado.substituirTurma(turma);
-    setModal(null);
-    toast(acao === "INATIVAR" ? MSG.registroInativado : MSG.turmaReativada);
   }
 
   /** Sem busca ativa, lista vazia significa "nada cadastrado"; com busca, é o FA02 do UC08. */
@@ -104,14 +95,7 @@ export function TurmasEtapasView() {
             ) : turmas.length === 0 ? (
               vazio("turma")
             ) : (
-              <>
-                <TurmasTable
-                  turmas={turmas}
-                  onInativar={(turma) => setModal({ tipo: "status", turma, acao: "INATIVAR" })}
-                  onReativar={(turma) => setModal({ tipo: "status", turma, acao: "REATIVAR" })}
-                />
-                <p className={styles.nota}>Turmas inativas mantêm os alunos vinculados e continuam aparecendo na busca.</p>
-              </>
+              <TurmasTable turmas={turmas} />
             )}
           </section>
 
@@ -126,7 +110,7 @@ export function TurmasEtapasView() {
             ) : (
               <>
                 <EtapasList etapas={etapas} />
-                <p className={styles.nota}>Toda turma precisa estar vinculada a uma etapa ativa.</p>
+                <p className={styles.nota}>Toda turma precisa estar vinculada a uma etapa.</p>
               </>
             )}
           </section>
@@ -146,14 +130,6 @@ export function TurmasEtapasView() {
       )}
       {modal?.tipo === "nova-turma" && (
         <NovaTurmaModal onClose={fecharModal} onCriada={() => onCadastrado(MSG.turmaCadastrada)} />
-      )}
-      {modal?.tipo === "status" && (
-        <AlterarStatusTurmaModal
-          turma={modal.turma}
-          acao={modal.acao}
-          onClose={fecharModal}
-          onAlterada={onStatusAlterado}
-        />
       )}
     </>
   );

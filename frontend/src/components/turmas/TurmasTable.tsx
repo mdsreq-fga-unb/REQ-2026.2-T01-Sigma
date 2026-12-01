@@ -6,8 +6,6 @@ import styles from "./TurmasEtapas.module.css";
 
 interface TurmasTableProps {
   turmas: Turma[];
-  onInativar: (turma: Turma) => void;
-  onReativar: (turma: Turma) => void;
 }
 
 const COLUNAS = ["Turma", "Etapa", "Alunos", "Status", "Ações"];
@@ -20,8 +18,8 @@ export function hrefAlunosDaTurma(turma: Turma): string {
   return `/alunos?turma=${encodeURIComponent(turma.id)}`;
 }
 
-// UC06 – listagem de turmas (RF19, RF22). Turmas inativas continuam na busca (RN12).
-export function TurmasTable({ turmas, onInativar, onReativar }: TurmasTableProps) {
+// UC06 – listagem de turmas (RF22).
+export function TurmasTable({ turmas }: TurmasTableProps) {
   return (
     <TableFrame>
       <tbody>
@@ -40,25 +38,6 @@ export function TurmasTable({ turmas, onInativar, onReativar }: TurmasTableProps
                   <Link href={hrefAlunosDaTurma(turma)} className={styles.acao} aria-label={`Ver alunos da ${turma.nome}`}>
                     Ver alunos
                   </Link>
-                  {ativa ? (
-                    <button
-                      type="button"
-                      className={`${styles.acao} ${styles.acaoPerigo}`}
-                      onClick={() => onInativar(turma)}
-                      aria-label={`Inativar ${turma.nome}`}
-                    >
-                      Inativar
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className={`${styles.acao} ${styles.acaoSucesso}`}
-                      onClick={() => onReativar(turma)}
-                      aria-label={`Reativar ${turma.nome}`}
-                    >
-                      Reativar
-                    </button>
-                  )}
                 </div>
               </td>
             </tr>

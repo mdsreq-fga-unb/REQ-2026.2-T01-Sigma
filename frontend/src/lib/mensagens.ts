@@ -21,8 +21,6 @@ export const MSG = {
   vinculoInativo: "Não é possível criar vínculos com turmas ou etapas inativas.", // FE05 (RN11)
   etapaCadastrada: "Etapa cadastrada com sucesso",
   turmaCadastrada: "Turma cadastrada com sucesso",
-  registroInativado: "Registro inativado com sucesso.",
-  turmaReativada: "Turma reativada com sucesso.",
 
   // UC04 – Gerenciar Fichas de Matrícula
   cardCriado: "Card criado com sucesso",

@@ -71,13 +71,12 @@ Essas variáveis já estão em `.env.development` (carregado por `npm run dev`).
 | Texto oficial do termo de imagem | `GET /termos/uso-imagem/texto` |
 | Documentos digitais (UC05) | `GET/POST /alunos/{id}/documentos`, `PUT /alunos/{id}/documentos/{id_doc}`, `GET .../{id_doc}/arquivo` |
 | Usuários (UC02) | `GET/POST /usuarios`, `PATCH /usuarios/{id}/inativar\|reativar`, `PUT /usuarios/redefinir-senha` |
-| Turmas e etapas (UC06) | `GET/POST /turmas`, `PATCH /turmas/{id}/inativar\|reativar`, `GET/POST /etapas` |
+| Turmas e etapas (UC06) | `GET/POST /turmas`, `GET/POST /etapas` |
 
 **Observações de contrato:**
 - A busca de alunos ignora maiúsculas, minúsculas e acentos (RF21) e devolve `total` (resultado do filtro) e `totalCadastrados` (todos os cards).
 - `PATCH /alunos/{id}/turma` exige `transferir: true` quando o aluno já tem turma; o frontend envia automaticamente.
 - Erros de negócio com distinção na tela (ex.: `MATRICULA_INATIVA`, `STATUS_INVALIDO`, `TURMA_INATIVA`, `FORMATO_INVALIDO`) chegam como `{ "detail": { "code": "...", "message": "..." } }`; os demais seguem o formato padrão do FastAPI (`detail` string ou lista de validação).
-- A reativação de turma existe no backend (`PATCH /turmas/{id}/reativar`) e é usada pelo modal de status.
 
 ## Scripts
 
