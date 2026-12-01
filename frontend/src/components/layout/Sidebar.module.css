@@ -11,6 +11,35 @@
   overflow-y: auto;
 }
 
+/* Conteúdo acima das nuvens decorativas. */
+.sidebar > :not(.cloud) {
+  position: relative;
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.cloudSmall {
+  width: 72px;
+  bottom: 340px;
+  left: 50px;
+}
+
+.cloudRight {
+  width: 110px;
+  bottom: 290px;
+  right: 0;
+}
+
+.cloudLeft {
+  width: 150px;
+  bottom: 210px;
+  left: -40px;
+}
+
 .nav {
   margin-top: 28px;
 }
@@ -94,6 +123,9 @@
     width: 100%;
     height: auto;
     gap: 12px;
+  }
+  .cloud {
+    display: none;
   }
   .nav {
     margin-top: 8px;

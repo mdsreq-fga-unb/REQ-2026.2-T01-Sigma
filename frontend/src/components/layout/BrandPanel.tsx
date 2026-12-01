@@ -1,4 +1,5 @@
 import { IconCheck } from "@/components/ui/Icons";
+import { Cloud } from "./Cloud";
 import { Logo } from "./Logo";
 import styles from "./BrandPanel.module.css";
 
@@ -11,9 +12,10 @@ const DESTAQUES = [
 export function BrandPanel() {
   return (
     <aside className={styles.panel}>
-      <span className={`${styles.circle} ${styles.circleTop}`} aria-hidden="true" />
-      <span className={`${styles.circle} ${styles.circleBottom}`} aria-hidden="true" />
-      <span className={`${styles.circle} ${styles.circleSmall}`} aria-hidden="true" />
+      <Cloud className={`${styles.cloud} ${styles.cloudTop}`} />
+      <Cloud className={`${styles.cloud} ${styles.cloudSmall}`} />
+      <Cloud className={`${styles.cloud} ${styles.cloudBottomLeft}`} />
+      <Cloud className={`${styles.cloud} ${styles.cloudBottomRight}`} />
 
       <Logo subtitle="Sistema Integrado de Gestão de Matrículas" />
 

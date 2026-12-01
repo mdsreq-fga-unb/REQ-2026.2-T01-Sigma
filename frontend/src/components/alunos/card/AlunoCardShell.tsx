@@ -9,7 +9,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useToast } from "@/components/ui/Toast";
 import { isoParaData } from "@/lib/alunos";
 import { MSG } from "@/lib/mensagens";
-import { obterAluno, reativarAluno } from "@/services/alunos.service";
+import { inativarAluno, obterAluno, reativarAluno } from "@/services/alunos.service";
 import {
   baixarPdfRequerimento,
   baixarPdfSocioeconomica,
@@ -46,7 +46,7 @@ const PDF_DA_ABA: Partial<Record<string, (idMatricula: string) => Promise<void>>
 };
 
 type Carga = { status: "carregando" } | { status: "erro"; mensagem: string } | { status: "ok"; card: AlunoCard };
-type Modal = "reativar" | "vincular" | null;
+type Modal = "reativar" | "inativar" | "vincular" | null;
 
 /** "Nascida em 12/03/2024 · Turma A · Berçário · Ano letivo 2026" */
 function subtitulo(card: AlunoCard): string {
@@ -168,7 +168,10 @@ export function AlunoCardShell({ children }: { children: ReactNode }) {
             <Button onClick={() => setModal("reativar")}>Reativar card</Button>
           ) : (
             <>
-              <Button variant="secondary" onClick={() => setModal("vincular")}>
+              <Button variant="danger" onClick={() => setModal("inativar")}>
+              Inativar card
+            </Button>
+            <Button variant="secondary" onClick={() => setModal("vincular")}>
                 Vincular à turma
               </Button>
               {/* Baixa o PDF da ficha/termo da aba aberta; nas demais abas fica desabilitado. */}
@@ -222,6 +225,22 @@ export function AlunoCardShell({ children }: { children: ReactNode }) {
       </nav>
 
       {children}
+
+      {modal === "inativar" && (
+        <ConfirmacaoModal
+          titulo={`Inativar o card de ${card.aluno.nome}?`}
+          descricao="O card fica somente consulta até ser reativado. Os dados e o histórico não são apagados."
+          rotuloConfirmar="Inativar card"
+          rotuloEnviando="Inativando..."
+          variante="danger"
+          onConfirmar={async () => {
+            atualizar(await inativarAluno(card.id));
+            setModal(null);
+            toast(MSG.cardInativado, "alteração registrada no histórico");
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
 
       {modal === "reativar" && (
         <ConfirmacaoModal

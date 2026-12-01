@@ -60,3 +60,12 @@ export async function reativarUsuario(id: string): Promise<Usuario> {
   const { data } = await api.patch<UsuarioBackend>(`/usuarios/${encodeURIComponent(id)}/reativar`);
   return normalizarUsuario(data);
 }
+
+interface RedefinirSenhaPayload {
+  senha_atual: string;
+  nova_senha: string;
+}
+
+export async function redefinirSenha(payload: RedefinirSenhaPayload): Promise<void> {
+  await api.put("/usuarios/redefinir-senha", payload);
+}
