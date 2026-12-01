@@ -226,3 +226,24 @@ def test_tamanho_acima_de_100_retorna_422(client, admin_headers):
 def test_pagina_zero_retorna_422(client, admin_headers):
     res = client.get("/usuarios?pagina=0", headers=admin_headers)
     assert res.status_code == 422
+
+
+def test_criado_por_retornado_no_cadastro_listagem_e_alteracao_status(client, admin_user, admin_headers):
+    criado = client.post("/usuarios", json=_payload(email="criado@estacaovida.org.br"), headers=admin_headers)
+    assert criado.status_code == 201
+    dados_criado = criado.json()
+    assert dados_criado["criado_por"] == admin_user.nome
+
+    listagem = client.get("/usuarios?pagina=1&tamanho=20", headers=admin_headers)
+    assert listagem.status_code == 200
+    por_id = {u["id"]: u for u in listagem.json()["itens"]}
+    assert por_id[dados_criado["id"]]["criado_por"] == admin_user.nome
+    assert por_id[admin_user.id]["criado_por"] is None
+
+    inativado = client.patch(f"/usuarios/{dados_criado['id']}/inativar", headers=admin_headers)
+    assert inativado.status_code == 200
+    assert inativado.json()["criado_por"] == admin_user.nome
+
+    reativado = client.patch(f"/usuarios/{dados_criado['id']}/reativar", headers=admin_headers)
+    assert reativado.status_code == 200
+    assert reativado.json()["criado_por"] == admin_user.nome
