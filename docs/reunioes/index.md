@@ -13,4 +13,4 @@ Esta seção reúne os registros das reuniões realizadas pela equipe SIGMA com 
 | 30/10/2026 | Unidade 3 — Construção | Interna | Alinhamento técnico, perfis, ORM e início do desenvolvimento (Ciclo 5) | Equipe SIGMA | [Unidade 3 — 30/10](unidade3.md#__tabbed_1_1) |
 | 04/11/2026 | Unidade 3 — Construção | Cliente | Validação do protótipo de telas (Figma) e início do backend | Letícia Pretto e equipe SIGMA | [Unidade 3 — 04/11](unidade3.md#__tabbed_1_2) |
 | 16/11/2026 | Unidade 3 — Construção | Cliente | Walkthrough do sistema e checklists funcionais (`UC01`, `UC02`, `UC06`) | Representante da creche e equipe SIGMA | [Unidade 3 — 16/11](unidade3.md#__tabbed_1_3) |
-| 30/11/2026 | Unidade 3 — Transição | Cliente | Apresentação final do sistema completo e UAT *(agendada)* | Representante da creche e equipe SIGMA | [Unidade 3 — 30/11](unidade3.md#__tabbed_1_4) |
+| 30/11/2026 | Unidade 3 — Transição | Cliente | Apresentação final do sistema completo e UAT | Representante da creche e equipe SIGMA | [Unidade 3 — 30/11](unidade3.md#__tabbed_1_4) |
