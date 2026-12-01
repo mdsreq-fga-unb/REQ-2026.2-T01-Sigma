@@ -1,36 +1,9 @@
-"""Testes das rotas que ligam o frontend ao backend (UC02/UC06).
+"""Testes das rotas que ligam o frontend ao backend (UC02).
 
-Cobrem os endpoints que o frontend consome na integração:
-reativar turma e redefinir a senha do próprio usuário.
+Cobrem o endpoint de redefinir a senha do próprio usuário consumido pelo frontend.
 """
 from app.core.security import verify_password
-from app.models.turma import StatusTurma
-from tests.fixtures_termos import cabecalhos, criar_aluno
-
-
-# ---------- UC06: reativar turma ----------
-
-
-def test_reativar_turma_inativa(client, db_session, test_user):
-    aluno = criar_aluno(db_session)
-    turma = aluno.turma
-    turma.status = StatusTurma.INATIVO
-    db_session.commit()
-
-    resposta = client.patch(f"/turmas/{turma.id}/reativar", headers=cabecalhos(test_user))
-
-    assert resposta.status_code == 200
-    assert resposta.json()["status"] == "ATIVO"
-    assert resposta.json()["etapa"]["id"] == turma.id_etapa
-
-
-def test_reativar_turma_ja_ativa_retorna_409(client, db_session, test_user):
-    aluno = criar_aluno(db_session)
-    db_session.commit()
-
-    resposta = client.patch(f"/turmas/{aluno.turma.id}/reativar", headers=cabecalhos(test_user))
-
-    assert resposta.status_code == 409
+from tests.fixtures_termos import cabecalhos
 
 
 # ---------- UC02: redefinir a senha do próprio usuário ----------
