@@ -138,7 +138,8 @@ def test_tudo_que_o_html_usa_existe_em_app_templates(template, contexto):
     html = service_pdf.renderizar_html(template, contexto())
 
     referencias = re.findall(r'(?:href|src)="([^"]+)"', html)
-    assert "fichas/fichas.css" in referencias and "static/logo.png" in referencias
+    # Os termos seguem o modelo em papel: CSS inline e o timbre da SEV (logo + mascote).
+    assert "static/logo_sev.png" in referencias and "static/mascote.png" in referencias
     for referencia in referencias:
         assert (service_pdf.PASTA_TEMPLATES / referencia).is_file(), referencia
     for fonte in ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"):

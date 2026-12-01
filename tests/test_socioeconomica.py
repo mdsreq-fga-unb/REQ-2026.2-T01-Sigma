@@ -990,7 +990,10 @@ def test_template_do_pdf_tem_todas_as_secoes_e_nenhum_recurso_externo(client, te
     assert "(X) Alugado" in " ".join(html.split()).replace("<span class=\"marca\">", "").replace("</span>", "")
     assert html.count('class="pagina"') == 2
     assert "http://" not in html and "https://" not in html
-    assert "<img" not in html  # sem logo.png, nenhuma imagem é referenciada
+    # O timbre do modelo em papel usa imagens locais (app/templates/static), nunca externas.
+    import re
+    for imagem in re.findall(r'<img[^>]*src="([^"]+)"', html):
+        assert (service_pdf.PASTA_TEMPLATES / imagem).is_file(), imagem
 
 
 def test_template_escapa_html_digitado_nos_campos(client, test_user, db_session, matricula):
